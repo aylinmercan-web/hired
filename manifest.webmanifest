@@ -1,0 +1,16 @@
+{
+  "name": "Hired",
+  "short_name": "Hired",
+  "description": "Yazılım mülakatına hazırlık: JavaScript, React, Java ve SQL soruları, prova ve kod alıştırmaları.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a2540",
+  "theme_color": "#0a2540",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hired</title>
+<meta name="description" content="Yazılım mülakatına hazırlık: JavaScript, React, Java ve SQL soruları, prova ve kod alıştırmaları.">
+<meta name="theme-color" content="#0a2540">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--s1:#0e2f52;--s2:#133a63;--line:#25507d;--ink:#fff;--mut:#a8c2dc;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7fe3b4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+h1{font-weight:300;font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.logo{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:800;font-size:clamp(40px,9vw,56px);letter-spacing:-.03em;margin-bottom:4px}
+.logo .cur{color:var(--pink);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.logo .cur{animation:none}}
+.brand{display:flex;align-items:center;gap:16px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.mark{flex:none;width:clamp(56px,13vw,72px);height:auto;filter:drop-shadow(0 8px 16px #0006)}
+.brand .logo{margin:0;line-height:1}
+.brand .slogan{margin:6px 0 0}
+.slogan{margin:0 0 8px;color:var(--sky);font-size:17px;font-weight:600}
+.sub{color:var(--mut);margin:0 0 22px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;background:none;border:0;padding:12px 12px;min-height:44px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--sky);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);margin:18px 0 22px;box-shadow:0 18px 40px -20px #000a}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.tag{border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;white-space:nowrap}
+.f3{background:var(--pink);color:#2a0612}.f2{background:var(--sky);color:#06223a}.f1{background:#dfe8f1;color:#173450}
+.topic{border:1px solid var(--line);color:var(--ink)}
+.q{font-size:clamp(20px,4.2vw,25px);line-height:1.3;font-weight:600;margin:0;text-wrap:pretty}
+.ans{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:17px}
+.ans[hidden]{display:none}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:#0004;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#061a2f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:10px 0}
+pre code{background:none;padding:0;font-size:14px;line-height:1.5}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.big{border:0;border-radius:12px;min-height:52px;padding:10px;font-weight:600;font-size:16px}
+.show{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.r0{background:var(--pink);color:#2a0612}.r1{background:#f3d27a;color:#3a2a00}.r2{background:var(--ok);color:#06301c}
+.hint{font-size:13px;color:var(--mut);margin-top:10px}
+.meters h2,.sec h2{font-size:17px;margin:0 0 12px;font-weight:600}
+.m{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.bar{height:12px;background:var(--s2);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.num{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+input[type=search]{width:100%;font:inherit;font-size:16px;background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;margin-bottom:14px}
+details{background:var(--s1);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .tag{flex:none}
+details .ans{margin:0 16px;padding-bottom:16px;font-size:16px}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--s2);border:1px solid var(--line);align-self:center}
+.dot.s0{background:var(--pink);border:0}.dot.s1{background:#f3d27a;border:0}.dot.s2{background:var(--ok);border:0}
+.count{color:var(--mut);font-size:14px;margin-bottom:10px}
+.sec{margin-bottom:30px}
+.grid{width:100%;border-collapse:collapse;font-size:15px}
+.grid th,.grid td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.grid th:first-child,.grid td:first-child{text-align:left}
+.grid th{color:var(--mut);font-weight:400;font-size:13px}
+.big-stat{font-size:clamp(34px,8vw,48px);font-weight:300;line-height:1}
+.src{border:1px solid var(--sky);color:var(--sky)}
+.got{border:1px solid var(--ok);color:var(--ok)}
+.askrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.askbtn{background:none;border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600}
+.mini{background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;color:var(--mut)}
+textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;display:block}
+select{min-height:44px}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.try{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.lbl{display:block;font-size:14px;font-weight:400;color:var(--mut);margin:12px 0 6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ai{background:var(--sky);color:#06223a;border:0;border-radius:12px;min-height:48px;padding:10px 16px;font-weight:600}
+.ai[disabled],.big[disabled]{opacity:.6;cursor:default}
+.mic{background:none;border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px;color:var(--ink)}
+.mic[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+.live{font-size:14px;color:var(--mut);font-style:italic}
+.eval{margin-top:16px;background:var(--s2);border-radius:14px;padding:16px}
+.score{font-size:44px;font-weight:300;line-height:1.05}
+.score small{font-size:16px;color:var(--mut)}
+.eval h3{font-size:15px;margin:14px 0 4px;font-weight:600}
+.eval ul{margin:0;padding-left:20px}
+.fu{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.sug{outline:3px solid var(--ink);outline-offset:2px}
+.err{color:var(--pink);font-size:14px;margin:6px 0}
+.err:empty{display:none}
+.addbtn{border-color:var(--sky);color:var(--sky);margin-bottom:6px}
+.addform{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.addform label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
+.addform label>select,.addform label>textarea{margin-top:4px}
+.addform .ai{margin-bottom:12px}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.addform .check{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
+.check input{width:20px;height:20px;margin:0}
+.simbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mut);font-size:15px}
+.timer{font-variant-numeric:tabular-nums;font-size:22px;color:var(--ink);font-weight:600}
+.timer.low{color:var(--pink)}
+.actions.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.link{background:none;border:0;color:var(--sky);text-decoration:underline;padding:8px 0;min-height:44px}
+.res .ans{margin:0 16px;padding-bottom:16px}
+.res .actions{margin-top:12px}
+.pt{flex:none;min-width:3.4em;text-align:center;border-radius:6px;padding:2px 6px;font-weight:700;font-size:13px}
+.p2{background:var(--ok);color:#06301c}.p1{background:#f3d27a;color:#3a2a00}.p0{background:var(--pink);color:#2a0612}
+.mine{border:1px solid #f3d27a;color:#f3d27a}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.ans h3.lbl{margin-top:0}
+.prow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;min-height:52px;font-size:16px}
+.prow>span:nth-child(3){flex:1}
+.code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.55;background:#061a2f;tab-size:2;white-space:pre;overflow-x:auto;min-height:240px}
+.runbox{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--s2);border-left:4px solid var(--line)}
+.runbox.good{border-left-color:var(--ok)}.runbox.bad{border-left-color:var(--pink)}
+.tests{list-style:none;padding:0;margin:10px 0 0}
+.tests li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.tests li>span{display:inline-block;min-width:3.6em;font-weight:700;margin-right:6px}
+.tests .ok>span{color:var(--ok)}.tests .no>span{color:var(--pink)}
+.tests li div{margin-top:4px;color:var(--mut)}
+.rt td,.rt th{text-align:left}
+.tables{margin:12px 0}
+.tables .ans{margin:0 16px;padding-bottom:12px}
+.reset{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--mut)}
+.danger{background:var(--pink);color:#2a0612;border:0;font-weight:600}
+.empty{color:var(--mut);padding:20px 0}
+footer{color:var(--mut);font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){.m{grid-template-columns:minmax(0,1fr) auto}.m .bar{grid-column:1/-1;grid-row:2}.grid{font-size:14px}.grid th,.grid td{padding:9px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#133a63"/><rect x="30" y="28" width="15" height="64" rx="3" fill="#fff"/><rect x="66" y="28" width="15" height="64" rx="3" fill="#fff"/><rect x="30" y="53" width="51" height="13" fill="#fff"/><rect x="87" y="83" width="18" height="9" rx="2" fill="#ff5c8a"/></svg>
+    <div><h1 class="logo">Hired<span class="cur" aria-hidden="true">_</span></h1>
+    <p class="slogan">If you get tired, you'll be hired.</p></div>
+  </header>
+  <p class="sub" id="sub">Yazılım mülakatına hazırlık · JavaScript, React, Java ve SQL</p>
+  <button class="askbtn addbtn" id="install" type="button" hidden>Uygulama olarak yükle</button>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="calis" id="t-calis">Çalış</button>
+    <button role="tab" data-v="mulakat" id="t-mulakat">Prova</button>
+    <button role="tab" data-v="kod" id="t-kod">Kod yazma</button>
+    <button role="tab" data-v="liste" id="t-liste">Sorular</button>
+    <button role="tab" data-v="ilerleme" id="t-ilerleme">İlerleme</button>
+  </nav>
+  <div class="row" id="fTopic" aria-label="Konu"></div>
+  <div class="row" id="fFreq" aria-label="Sıklık"></div>
+  <div class="row" id="fSrc" aria-label="Kaynak"></div>
+
+  <section id="v-calis">
+    <article class="card" id="card" aria-live="polite"></article>
+    <div class="meters" id="meters"></div>
+  </section>
+
+  <section id="v-mulakat" hidden>
+    <div id="sim"></div>
+  </section>
+
+  <section id="v-kod" hidden>
+    <div id="kod"></div>
+  </section>
+
+  <section id="v-liste" hidden>
+    <button class="askbtn addbtn" id="addOpen" type="button">+ Kendi sorunu ekle</button>
+    <p class="hint" id="addMsg" aria-live="polite"></p>
+    <form id="addForm" class="addform" hidden>
+      <div class="frow">
+        <label>Konu<select id="nT"><option value="js">JavaScript</option><option value="react">React</option><option value="java">Java</option><option value="sql">SQL</option></select></label>
+        <label>Sıklık<select id="nF"><option value="3">Mutlaka çıkar</option><option value="2" selected>Sık çıkar</option><option value="1">Ara sıra</option></select></label>
+      </div>
+      <label>Soru<textarea id="nQ" rows="2"></textarea></label>
+      <label>Cevap<textarea id="nA" rows="5"></textarea></label>
+      <button class="ai" type="button" id="nDraft" hidden>Cevabı yapay zekâ taslaklasın</button>
+      <label class="check"><input type="checkbox" id="nAsked"> Bu soru bana mülakatta soruldu</label>
+      <p class="err" id="nErr" aria-live="polite"></p>
+      <div class="row"><button class="big show" type="submit">Kaydet</button><button class="reset" type="button" id="addCancel">Vazgeç</button></div>
+    </form>
+    <input type="search" id="search" placeholder="Soru veya cevapta ara…" aria-label="Ara">
+    <div class="count" id="lcount"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="v-ilerleme" hidden>
+    <div id="prog"></div>
+  </section>
+
+  <footer id="foot">Sıklık etiketleri, yaygın mülakat derlemelerine dayanan bir tahmindir; şirkete ve pozisyona göre değişir. "Kod yazma" bölümündeki SQL alıştırmaları açık kaynak sql.js (SQLite, MIT lisansı) ile tarayıcında çalışır. "Ders notumda var" etiketli sorular WorkinTech Java ders notlarından ve JavaScript Notion notlarından derlendi. <span id="sync"></span></footer>
+</div>
+
+<script>
+{
+const DATA = {
+js: [
+[3,"var, let ve const arasındaki fark nedir?","`var` fonksiyon kapsamlıdır, hoisting'de `undefined` ile başlar ve aynı kapsamda yeniden tanımlanabilir. `let` ve `const` blok kapsamlıdır ve tanımlandıkları satırdan önce erişilemez (TDZ). `const` yeniden atanamaz, ama tuttuğu nesnenin içi değiştirilebilir."],
+[3,"== ile === arasındaki fark nedir?","`==` karşılaştırmadan önce tip dönüşümü yapar: `'5' == 5` → true, `null == undefined` → true. `===` hem tipi hem değeri karşılaştırır, dönüşüm yapmaz. Pratikte hep `===` kullanılır."],
+[3,"Closure nedir? Bir örnek ver.","Bir fonksiyonun, tanımlandığı kapsamdaki değişkenlere o kapsam bittikten sonra da erişebilmesidir.\n```function sayac() {\n  let n = 0;\n  return () => ++n;\n}\nconst s = sayac();\ns(); s(); // 2```\nGizli (private) durum tutmak, callback'ler ve fabrika fonksiyonları için kullanılır."],
+[3,"Hoisting nedir?","Tanımlamaların, kod çalışmadan önce kapsamın başına alınmış gibi davranmasıdır. `var` değişkenleri `undefined` olarak, function declaration'lar gövdeleriyle birlikte yukarı taşınır. `let`/`const` da taşınır ama tanımlandıkları satıra kadar TDZ'dedir; erişim ReferenceError verir."],
+[3,"Event loop nasıl çalışır?","JavaScript tek thread'lidir. Senkron kod call stack'te çalışır; setTimeout, fetch gibi işler tarayıcıya/Node'a devredilir. Stack boşaldığında önce microtask kuyruğunun tamamı (Promise `then`, queueMicrotask), sonra macrotask kuyruğundan bir görev (setTimeout, I/O) alınır. Döngü böyle devam eder."],
+[3,"Promise nedir? Durumları nelerdir?","Gelecekte tamamlanacak asenkron bir işlemin sonucunu temsil eden nesnedir. Üç durumu var: pending (bekliyor), fulfilled (başarılı), rejected (hatalı). Sonuç `then`, hata `catch`, her durumda çalışacak kod `finally` ile ele alınır. Bir kez sonuçlanınca durumu değişmez."],
+[3,"async/await nedir, Promise'ten farkı ne?","Promise'lerin üstüne kurulmuş daha okunaklı bir sözdizimidir. `async` fonksiyon her zaman Promise döner; `await`, Promise çözülene kadar o fonksiyonun devamını bekletir (thread'i bloklamaz). Hatalar `try/catch` ile yakalanır. Bağımsız işleri paralel yapmak için `await Promise.all([...])` kullanılır."],
+[3,"this anahtar kelimesi neye göre belirlenir?","Fonksiyonun nasıl çağrıldığına göre: `obj.metot()` → `obj`; düz çağrı → strict modda `undefined`, değilse global nesne; `new` ile → yeni oluşan nesne; `call/apply/bind` → verilen değer. Arrow function'ın kendi `this`'i yoktur, tanımlandığı dış kapsamınkini kullanır."],
+[3,"Arrow function ile normal function farkları nelerdir?","Arrow function'ın kendi `this`'i ve `arguments`'ı yoktur, dış kapsamdan alır. `new` ile çağrılamaz, `prototype`'ı yoktur. Bu yüzden callback'lerde kullanışlıdır ama `this` gereken nesne metotları için uygun değildir."],
+[3,"null ile undefined arasındaki fark nedir?","`undefined`: değişken tanımlanmış ama değer atanmamış (ya da fonksiyon bir şey döndürmemiş). `null`: geliştiricinin bilinçli olarak 'değer yok' demesi. `typeof undefined` → 'undefined', `typeof null` → 'object' (dildeki tarihî bir hata). `null == undefined` true, `===` ile false."],
+[3,"Prototype ve prototypal inheritance nedir?","Her nesnenin gizli bir `[[Prototype]]` bağlantısı vardır. Bir özellik nesnede bulunamazsa prototip zincirinde yukarı doğru aranır. Kalıtım bu zincirle sağlanır; `class` ve `extends` de arka planda bunu kullanır. `Object.create(proto)` ile doğrudan prototip atanabilir."],
+[3,"map, filter, reduce ve forEach arasındaki farklar?","`map`: her elemanı dönüştürüp aynı uzunlukta yeni dizi döner. `filter`: koşulu sağlayanlardan yeni dizi döner. `reduce`: diziyi tek bir değere indirger (toplam, nesne vb.). `forEach`: sadece dolaşır, `undefined` döner. Hiçbiri orijinal diziyi kendiliğinden değiştirmez."],
+[3,"Primitive ve reference tipler arasındaki fark nedir?","Primitive'ler (string, number, boolean, null, undefined, symbol, bigint) değer olarak kopyalanır ve değiştirilemez. Nesneler, diziler ve fonksiyonlar referans olarak tutulur: `const b = a` dediğinde ikisi aynı nesneyi gösterir, birindeki değişiklik diğerinde de görünür."],
+[3,"Shallow copy ile deep copy farkı nedir?","Shallow copy (`{...obj}`, `Object.assign`, `arr.slice()`) sadece ilk seviyeyi kopyalar; iç içe nesneler hâlâ paylaşılır. Deep copy her seviyeyi kopyalar; modern yolu `structuredClone(obj)`. `JSON.parse(JSON.stringify(obj))` fonksiyonları, Date'i ve undefined'ı bozduğu için sınırlıdır."],
+[3,"Event bubbling, capturing ve event delegation nedir?","Bir olay önce yukarıdan hedefe iner (capturing), sonra hedeften yukarı doğru kabarır (bubbling). Dinleyiciler varsayılan olarak bubbling'de çalışır. Event delegation: her çocuğa ayrı dinleyici koymak yerine üst elemana tek dinleyici koyup `event.target` ile hangi elemanın tetiklediğini anlamaktır; sonradan eklenen elemanlarda da çalışır."],
+[3,"Bu kod ne yazdırır?\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');","`A D C B`. Önce senkron kod çalışır (A, D). Sonra microtask kuyruğu boşaltılır (Promise → C). En son macrotask çalışır (setTimeout → B). Sürenin 0 ms olması sırayı değiştirmez."],
+[3,"Debounce ve throttle nedir, farkı ne?","Debounce: olay art arda tetiklendiğinde, son tetiklemeden X ms geçince fonksiyon bir kez çalışır (arama kutusu, pencere boyutlandırma). Throttle: olay ne kadar tetiklenirse tetiklensin fonksiyon X ms'de en fazla bir kez çalışır (scroll, fare hareketi)."],
+[3,"Spread ve rest operatörü (...) nedir?","Aynı sözdizimi, iki iş. Spread açar: `[...a, ...b]`, `{...obj, yeni: 1}`, `fn(...args)`. Rest toplar: `function f(...args)` kalan argümanları dizi yapar; `const {a, ...diger} = obj` kalan özellikleri nesne yapar."],
+[3,"Destructuring nedir?","Dizi veya nesneden değerleri tek satırda değişkenlere açmaktır: `const {ad, yas = 18} = kisi;`, `const [ilk, ikinci] = dizi;`. Varsayılan değer, yeniden adlandırma (`{ad: isim}`) ve fonksiyon parametrelerinde kullanım desteklenir. Değişken takası: `[a, b] = [b, a]`."],
+[3,"Truthy ve falsy değerler nelerdir?","Falsy olanlar sadece şunlardır: `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined`, `NaN`. Geri kalan her şey truthy'dir; `'0'`, `'false'`, `[]` ve `{}` dahil."],
+[2,"call, apply ve bind arasındaki fark nedir?","Üçü de `this`'i elle belirler. `call(thisArg, a, b)` fonksiyonu hemen, argümanları tek tek vererek çalıştırır. `apply(thisArg, [a, b])` hemen, argümanları dizi olarak verir. `bind(thisArg, a)` çalıştırmaz; `this`'i sabitlenmiş yeni bir fonksiyon döner."],
+[2,"Promise.all, allSettled, race ve any farkları?","`all`: hepsi başarılıysa sonuç dizisi döner; biri hata verirse hemen reject olur. `allSettled`: hepsinin bitmesini bekler, her birinin durumunu döner, reject olmaz. `race`: ilk sonuçlanan (başarılı ya da hatalı) kazanır. `any`: ilk başarılı olan kazanır; hepsi hata verirse AggregateError."],
+[2,"Callback hell nedir, nasıl çözülür?","İç içe geçmiş asenkron callback'lerin okunamaz, piramit şeklinde bir koda dönüşmesidir; hata yönetimi de zorlaşır. Çözüm: Promise zincirleri, async/await ve kodu küçük, isimli fonksiyonlara bölmek."],
+[2,"Currying nedir?","Birden çok argüman alan bir fonksiyonu, her seferinde tek argüman alan fonksiyonlar zincirine dönüştürmektir: `topla(a)(b)(c)`. Bazı argümanları önceden sabitlemek (partial application) ve fonksiyon kompozisyonu için kullanılır."],
+[2,"Higher-order function nedir?","Başka bir fonksiyonu argüman olarak alan veya fonksiyon döndüren fonksiyondur. `map`, `filter`, `setTimeout`, `addEventListener` örnektir. Closure ile birlikte JavaScript'te fonksiyonel programlamanın temelidir."],
+[2,"IIFE nedir, neden kullanılır?","Immediately Invoked Function Expression: tanımlandığı anda çalışan fonksiyon: `(function () { ... })();`. Modüllerden önce değişkenleri global kapsamdan izole etmek için kullanılırdı. Bugün ES modülleri ve blok kapsamı bu ihtiyacı büyük ölçüde azalttı."],
+[2,"Strict mode nedir?","`'use strict'` ile açılan, sessiz hataları gerçek hataya çeviren moddur: tanımlanmamış değişkene atama hata verir, düz fonksiyon çağrısında `this` `undefined` olur, aynı isimli iki parametre yasaklanır. ES modülleri ve class'lar otomatik olarak strict çalışır."],
+[2,"typeof ile instanceof farkı nedir?","`typeof` değerin temel tipini string olarak döner ('string', 'number', 'object', 'function'...). `instanceof` bir nesnenin prototip zincirinde verilen constructor'ın prototype'ı olup olmadığına bakar: `[] instanceof Array` → true. Dizi kontrolü için en güvenlisi `Array.isArray()`."],
+[2,"NaN nedir, nasıl kontrol edilir?","'Not a Number': geçersiz sayısal işlemin sonucudur (`'abc' * 2`). Tipi yine de number'dır ve kendisine bile eşit değildir: `NaN === NaN` → false. Kontrol için `Number.isNaN(x)` kullanılır; global `isNaN` önce dönüşüm yaptığı için `isNaN('abc')` true döner."],
+[2,"localStorage, sessionStorage ve cookie farkı nedir?","localStorage: kalıcıdır, yaklaşık 5–10 MB, sadece tarayıcıda kalır. sessionStorage: sekme kapanınca silinir. Cookie: küçüktür (~4 KB), her HTTP isteğiyle sunucuya gider; son kullanma tarihi ve `HttpOnly`, `Secure`, `SameSite` gibi güvenlik ayarları vardır. Oturum token'ları için genelde HttpOnly cookie tercih edilir."],
+[2,"Pure function ve side effect nedir?","Pure function aynı girdiye her zaman aynı çıktıyı verir ve dışarıyı değiştirmez. Side effect: global değişkeni, DOM'u ya da parametreyi değiştirmek, ağ isteği atmak, konsola yazmak gibi fonksiyonun dışını etkileyen her şeydir. Pure fonksiyonları test etmek ve önbelleğe almak kolaydır."],
+[2,"Immutability nedir? Object.freeze nasıl çalışır?","Veriyi yerinde değiştirmek yerine değiştirilmiş yeni bir kopya oluşturmaktır (React state güncellemeleri böyledir). `Object.freeze` nesneye özellik eklemeyi, silmeyi ve değiştirmeyi engeller ama shallow'dur: iç içe nesneler hâlâ değiştirilebilir."],
+[2,"ES6 class ile constructor function farkı nedir?","`class` büyük ölçüde prototip tabanlı constructor function'ların daha temiz bir sözdizimidir. Farklar: class'lar `new` olmadan çağrılamaz, tanımlanmadan önce kullanılamaz (TDZ), içi otomatik strict'tir. Ayrıca `extends`, `super`, `static` ve `#private` alanları destekler."],
+[2,"Optional chaining (?.) ve nullish coalescing (??) nedir? ?? ile || farkı?","`a?.b?.c`: aradaki değer `null`/`undefined` ise hata vermek yerine `undefined` döner. `x ?? 'varsayılan'`: sadece `x` `null` veya `undefined` ise sağ tarafı kullanır. `||` ise her falsy değerde (0 ve '' dahil) sağ tarafa geçer: `0 || 10` → 10, `0 ?? 10` → 0."],
+[2,"Bir dizideki tekrar eden elemanlar nasıl kaldırılır?","En kısa yol: `[...new Set(dizi)]`. Alternatif: `dizi.filter((x, i) => dizi.indexOf(x) === i)` (O(n²)). Nesne dizilerinde Set referansa baktığı için bir anahtara göre ayıklamak gerekir: `[...new Map(d.map(o => [o.id, o])).values()]`."],
+[2,"Map ile Object, Set ile Array farkı nedir?","Map: anahtar herhangi bir tip olabilir, ekleme sırasını korur, `size` özelliği vardır, sık ekleme/silmede daha hızlıdır; Object'in anahtarları string/symbol'dür. Set sadece benzersiz değerler tutar ve `has` kontrolü O(1)'dir; Array'de `includes` O(n)'dir."],
+[2,"Memoization nedir?","Pahalı bir fonksiyonun sonucunu girdisine göre önbelleğe alıp aynı girdi tekrar geldiğinde yeniden hesaplamadan dönmektir. Genelde closure içinde bir Map ile yapılır. Pure fonksiyonlarda güvenlidir; React'teki `useMemo` aynı fikirdir."],
+[2,"CORS nedir?","Cross-Origin Resource Sharing: tarayıcının, bir sayfanın farklı bir origin'e (protokol + domain + port) istek atmasını kısıtlayan güvenlik kuralıdır. Sunucu `Access-Control-Allow-Origin` gibi header'larla izin verir; bazı isteklerden önce tarayıcı OPTIONS ile preflight isteği atar. CORS hatası sunucu tarafında çözülür."],
+[2,"preventDefault ile stopPropagation farkı nedir?","`preventDefault()` tarayıcının varsayılan davranışını durdurur (formun gönderilmesi, linkin açılması). `stopPropagation()` olayın üst elemanlara yayılmasını durdurur. İkisi bağımsızdır; biri diğerini yapmaz."],
+[2,"ES Modules ile CommonJS farkı nedir?","CommonJS (`require`, `module.exports`) Node'un eski sistemidir, senkron yüklenir ve çalışma anında çözülür. ES Modules (`import`/`export`) dilin standardıdır, statik analiz edilebilir (tree-shaking), asenkron yüklenebilir ve tarayıcıda da çalışır."],
+[2,"for...in ile for...of farkı nedir?","`for...in` nesnenin numaralandırılabilir anahtarlarında döner (prototipten gelenler dahil). `for...of` iterable'ların (dizi, string, Map, Set) değerlerinde döner. Dizilerde `for...of` kullanılmalı; `for...in` indeksleri string olarak verir."],
+[2,"0.1 + 0.2 neden 0.3'e eşit değil?","JavaScript sayıları IEEE 754 64-bit kayan nokta formatında tutar; 0.1 ve 0.2 ikili sistemde tam ifade edilemez ve sonuç `0.30000000000000004` olur. Karşılaştırmada `Math.abs(a - b) < Number.EPSILON` kullanılır; para hesaplarında kuruş cinsinden tam sayı ile çalışılır."],
+[2,"Generator function nedir?","`function*` ile tanımlanır; `yield` ile çalışmayı duraklatıp değer döner, `next()` ile kaldığı yerden devam eder. Tembel (lazy) diziler, sonsuz akışlar ve özel iterator'lar yazmak için kullanılır."],
+[2,"DOM nedir? Bir elemanı nasıl seçip değiştirirsin?","Document Object Model: HTML sayfasının tarayıcıdaki ağaç yapılı nesne temsilidir. Seçmek için `document.querySelector('.kart')`, `querySelectorAll`, `getElementById`; değiştirmek için `el.textContent`, `el.classList.add()`, `el.setAttribute()`, `appendChild`. Kullanıcı verisi eklerken XSS'e karşı `innerHTML` yerine `textContent` tercih edilir."],
+[1,"Symbol nedir?","Her oluşturulduğunda benzersiz olan primitive tiptir: `Symbol('id') !== Symbol('id')`. Çakışmayan nesne anahtarları için kullanılır. `Symbol.iterator` gibi hazır symbol'ler dilin davranışını özelleştirmeye yarar."],
+[1,"WeakMap ve WeakSet nedir?","Anahtarları sadece nesne olabilen ve bu nesneleri zayıf referansla tutan koleksiyonlardır. Nesneye başka referans kalmazsa garbage collector onu silebilir; bu yüzden üzerlerinde dolaşılamaz ve `size`'ları yoktur. Nesnelere ek veri iliştirirken memory leak'i önler."],
+[1,"Proxy ve Reflect nedir?","Proxy bir nesneye yapılan okuma, yazma, silme gibi işlemleri yakalayıp (trap) özelleştirir; doğrulama, loglama ve reaktivite için kullanılır (Vue 3 reaktivitesi Proxy tabanlıdır). Reflect bu işlemlerin varsayılan davranışını çağıran yardımcı metotlar sunar."],
+[1,"JavaScript'te garbage collection nasıl çalışır? Memory leak nasıl oluşur?","Motor, kök nesnelerden (global, stack) erişilemeyen nesneleri mark-and-sweep yöntemiyle temizler. Tipik sızıntılar: kaldırılmayan event listener'lar, temizlenmeyen `setInterval`'lar, büyük nesneleri gereksiz tutan closure'lar, DOM'dan silinmiş ama değişkende kalan elemanlar, sınırsız büyüyen cache'ler."],
+[1,"Web Worker nedir?","Ağır hesaplamaları ana thread'den ayrı bir arka plan thread'inde çalıştırarak arayüzün donmasını önler. DOM'a erişemez; ana thread ile `postMessage` ve `onmessage` üzerinden mesajlaşır."],
+[1,"Service Worker nedir?","Tarayıcı ile ağ arasında duran bir arka plan script'idir. İstekleri yakalayıp önbellekten cevap verebilir; offline çalışma, push bildirimleri ve PWA'lar için kullanılır. Sadece HTTPS'te (ve localhost'ta) çalışır."],
+[1,"requestAnimationFrame nedir, neden setTimeout yerine kullanılır?","Tarayıcının bir sonraki ekran çiziminden hemen önce callback'i çağırır (genelde saniyede 60 kez). Ekran yenilemesiyle senkron olduğu için animasyonlar daha akıcıdır ve sekme arka plandayken durur. setTimeout çizim döngüsünden bağımsızdır, takılmalara yol açabilir."],
+[1,"Tagged template literal nedir?","Bir template literal'ın başına fonksiyon adı yazılarak sabit parçaların ve değerlerin o fonksiyona ayrı ayrı verilmesidir. styled-components, GraphQL'deki `gql` ve güvenli HTML/SQL kaçışlama kütüphaneleri bunu kullanır."],
+[1,"BigInt nedir?","`Number.MAX_SAFE_INTEGER`'dan (2^53 − 1) büyük tam sayıları kayıpsız tutan primitive tiptir: `123n` ya da `BigInt('123')`. Number ile doğrudan karıştırılamaz: `1n + 1` TypeError verir."],
+[1,"Getter/setter ve Object.defineProperty nedir?","`get`/`set` ile bir özelliğe erişildiğinde veya atama yapıldığında fonksiyon çalıştırılır (hesaplanan değer, doğrulama). `Object.defineProperty` özelliğin `writable`, `enumerable`, `configurable` ayarlarını ve getter/setter'ını ayrıntılı tanımlamaya yarar."],
+[1,"Iterator ve iterable protokolü nedir?","Bir nesne, `next()` metodu olan bir iterator döndüren `[Symbol.iterator]()` metoduna sahipse iterable'dır; `next()` `{value, done}` döner. `for...of`, spread ve destructuring bu protokolü kullanır. Generator'lar iterator yazmanın kısa yoludur."],
+[1,"Microtask'lar sürekli yeni microtask eklerse ne olur?","Microtask kuyruğu tamamen boşalmadan macrotask'lara ve ekran çizimine geçilmez. Bir microtask sürekli yenisini eklerse sayfa donar (starvation). setTimeout ile kendini yeniden planlayan kod ise arada çizime izin verir."]
+],
+java: [
+[3,"JDK, JRE ve JVM arasındaki fark nedir?","JVM: bytecode'u çalıştıran sanal makinedir, platform bağımsızlığını sağlar. JRE: JVM + çalışmak için gereken kütüphaneler. JDK: JRE + derleyici (`javac`) ve geliştirme araçları. Kısaca JDK ⊃ JRE ⊃ JVM. Java 11'den beri ayrı JRE dağıtımı yerine genelde JDK kullanılıyor."],
+[3,"OOP'nin 4 temel prensibi nedir?","Encapsulation (kapsülleme): veriyi gizleyip erişimi metotlarla kontrol etmek. Inheritance (kalıtım): bir sınıfın başka bir sınıfın özelliklerini devralması. Polymorphism (çok biçimlilik): aynı arayüzün farklı davranışlar sergilemesi. Abstraction (soyutlama): detayı gizleyip sadece gerekeni göstermek (abstract class, interface)."],
+[3,"Method overloading ile overriding farkı nedir?","Overloading: aynı sınıfta aynı isimli, farklı parametre listeli metotlardır; derleme zamanında çözülür. Overriding: alt sınıfın üst sınıftaki metodu aynı imzayla yeniden yazmasıdır; çalışma zamanında çözülür. Overriding'de erişim belirleyici daraltılamaz; `static`, `private` ve `final` metotlar override edilemez."],
+[3,"Abstract class ile interface farkı nedir?","Abstract class'ın constructor'ı, state'i (instance alanları) ve her türlü metodu olabilir; bir sınıf sadece birini extend edebilir. Interface bir sözleşmedir: alanları `public static final`'dır, Java 8'den beri `default`/`static`, Java 9'dan beri `private` metot içerebilir; bir sınıf birden çok interface implement edebilir. 'Bir türüdür' ilişkisinde abstract class, 'şunu yapabilir' yeteneğinde interface."],
+[3,"== ile equals() arasındaki fark nedir?","`==` primitive'lerde değeri, nesnelerde referansı (aynı nesne mi) karşılaştırır. `equals()` içerik eşitliği içindir ve sınıfta override edilmelidir; edilmezse Object'teki hali `==` gibi davranır. String'leri her zaman `equals` ile karşılaştır."],
+[3,"equals() ve hashCode() sözleşmesi nedir?","İki nesne `equals` ile eşitse `hashCode`'ları da eşit olmalıdır (tersi gerekmez). `equals`'ı override edip `hashCode`'u etmezsen HashMap ve HashSet nesneni bulamaz, aynı nesneyi iki kez ekler. İkisini hep birlikte ve aynı alanları kullanarak override et."],
+[3,"String neden immutable? String, StringBuilder ve StringBuffer farkı?","Immutable olması String pool'da güvenle paylaşılmasını, thread-safe olmasını, hashCode'un önbelleğe alınmasını ve güvenliği (dosya yolu, URL sonradan değişmesin) sağlar; her değişiklik yeni nesne üretir. StringBuilder değiştirilebilir ve hızlıdır ama thread-safe değildir. StringBuffer synchronized'dır ve daha yavaştır. Döngüde birleştirme için StringBuilder kullanılır."],
+[3,"ArrayList ile LinkedList farkı nedir?","ArrayList dinamik dizi tabanlıdır: indeksle erişim O(1), ortaya ekleme/silme O(n). LinkedList çift yönlü bağlı listedir: indeksle erişim O(n), başa/sona ekleme O(1), ama düğüm başına fazla bellek kullanır ve cache dostu değildir. Pratikte neredeyse her zaman ArrayList tercih edilir."],
+[3,"HashMap nasıl çalışır?","Anahtarın `hashCode()`'u ile bir bucket indeksi hesaplanır ve kayıt oraya konur. Çakışma olursa aynı bucket'ta bağlı liste oluşur; Java 8'den beri bir bucket'ta 8'den fazla eleman olursa (ve tablo en az 64 ise) dengeli ağaca dönüşür. Doluluk load factor'ü (varsayılan 0.75) aşınca tablo iki katına çıkar ve kayıtlar yeniden dağıtılır. Bir null anahtara izin verir, sıra garantisi yoktur."],
+[3,"HashMap, Hashtable ve ConcurrentHashMap farkı nedir?","HashMap thread-safe değildir; bir null anahtara ve null değerlere izin verir. Hashtable eski bir sınıftır, tüm metotları synchronized'dır, null kabul etmez ve yavaştır. ConcurrentHashMap thread-safe'dir ama bütün tabloyu kilitlemez (bucket seviyesinde kilit ve CAS kullanır), null kabul etmez. Çok thread'li ortamda ConcurrentHashMap kullanılır."],
+[3,"Checked ve unchecked exception farkı nedir?","Checked exception'lar (IOException, SQLException) derleme zamanında kontrol edilir: ya yakalanmalı ya da `throws` ile bildirilmelidir. Unchecked olanlar RuntimeException'dan türer (NullPointerException, IllegalArgumentException), genelde programlama hatasıdır ve yakalamak zorunlu değildir. Error'lar (OutOfMemoryError) ise uygulamanın genelde kurtaramayacağı ciddi sorunlardır."],
+[3,"final, finally ve finalize farkı nedir?","`final`: değişkende yeniden atamayı, metotta override'ı, sınıfta kalıtımı engeller. `finally`: try-catch'ten sonra hata olsa da olmasa da çalışan bloktur (kaynak kapatma). `finalize()`: GC'den önce çağrılan eski bir Object metodudur; deprecated'dır, kullanılmamalı."],
+[3,"static anahtar kelimesi ne işe yarar?","Üyenin nesneye değil sınıfa ait olmasını sağlar. Static alan tüm nesnelerce paylaşılır; static metot nesne oluşturmadan çağrılır ve instance üyelere doğrudan erişemez. Static blok sınıf yüklenirken bir kez çalışır. Static nested class dış sınıfın bir örneğine bağlı değildir."],
+[3,"Access modifier'lar nelerdir?","`private`: sadece aynı sınıf. Belirteç yoksa (default): aynı paket. `protected`: aynı paket + alt sınıflar. `public`: her yer. Kapsülleme için alanlar genelde private tutulur."],
+[3,"Stack ve heap bellek farkı nedir?","Stack her thread'e özeldir; metot çağrıları, yerel değişkenler ve referanslar burada tutulur, metot bitince otomatik temizlenir ve hızlıdır. Heap tüm thread'lerce paylaşılır; `new` ile oluşturulan nesneler burada yaşar ve garbage collector temizler. Stack dolarsa StackOverflowError, heap dolarsa OutOfMemoryError alınır."],
+[3,"Garbage collection nasıl çalışır?","JVM, GC root'larından (stack'teki referanslar, static alanlar) erişilemeyen nesneleri otomatik siler. Heap nesillere ayrılır: yeni nesneler Young Generation'da başlar, hayatta kalanlar Old Generation'a taşınır; çoğu nesne genç ölür. Güncel JVM'lerde varsayılan toplayıcı G1'dir; ZGC gibi düşük gecikmeli seçenekler de var. `System.gc()` sadece bir öneridir."],
+[3,"Collection framework hiyerarşisini anlat. List, Set ve Map farkı?","`Collection` altında List (sıralı, tekrar eden elemana izin verir: ArrayList, LinkedList), Set (benzersiz elemanlar: HashSet, LinkedHashSet, TreeSet) ve Queue (PriorityQueue, ArrayDeque) vardır. Map ayrı bir hiyerarşidir, anahtar-değer tutar (HashMap, LinkedHashMap, TreeMap) ve Collection'dan türemez."],
+[3,"Java 8 ile gelen önemli özellikler nelerdir?","Lambda ifadeleri, functional interface'ler (`Function`, `Predicate`, `Consumer`, `Supplier`), Stream API, `Optional`, interface'lerde `default` ve `static` metotlar, method reference (`String::length`) ve yeni tarih-saat API'si (`java.time`)."],
+[3,"Stream API nedir? Intermediate ve terminal işlemler?","Koleksiyonlar üzerinde bildirimsel (declarative) işlem yapmayı sağlar. Intermediate işlemler (`filter`, `map`, `sorted`, `distinct`) yeni bir stream döner ve tembeldir: terminal işlem çağrılana kadar çalışmaz. Terminal işlemler (`collect`, `forEach`, `reduce`, `count`) sonucu üretir ve stream'i tüketir; aynı stream tekrar kullanılamaz."],
+[3,"Thread oluşturmanın yolları nelerdir? Runnable ile Callable farkı?","Thread sınıfını extend etmek veya Runnable implement edip Thread'e vermek; pratikte ExecutorService ile görev göndermek tercih edilir. Runnable'ın `run()` metodu değer döndürmez ve checked exception fırlatamaz. Callable'ın `call()` metodu değer döner, exception fırlatabilir ve sonucu `Future` ile alınır."],
+[3,"synchronized ne işe yarar? Race condition nedir?","Race condition: birden çok thread'in aynı veriyi aynı anda değiştirmesiyle sonucun zamanlamaya bağlı olarak yanlış çıkmasıdır (`count++` gibi). `synchronized` bir metodu veya bloğu, nesnenin kilidiyle aynı anda tek thread'in çalıştırmasını sağlar ve değişikliklerin diğer thread'lere görünmesini garanti eder. Alternatifler: `ReentrantLock`, `AtomicInteger`."],
+[3,"Java pass-by-value mi, pass-by-reference mı?","Her zaman pass-by-value. Primitive'lerde değerin kopyası geçer. Nesnelerde referansın kopyası geçer: metot içinde nesnenin alanlarını değiştirirsen dışarıdan görünür, ama parametreye yeni bir nesne atarsan dışarıdaki değişken etkilenmez."],
+[2,"Constructor nedir? this() ve super() ne işe yarar?","Nesne oluşturulurken çalışan, sınıfla aynı isimli ve dönüş tipi olmayan özel metottur. Hiç yazmazsan derleyici parametresiz bir tane ekler. `this(...)` aynı sınıftaki başka bir constructor'ı, `super(...)` üst sınıfın constructor'ını çağırır; ikisi de ilk satırda olmalıdır, bu yüzden birlikte kullanılamaz."],
+[2,"Compile-time ve runtime polymorphism farkı nedir?","Compile-time (statik) polymorphism overloading'dir; hangi metodun çağrılacağına derleyici parametre tiplerine bakarak karar verir. Runtime (dinamik) polymorphism overriding'dir: `Hayvan h = new Kedi(); h.sesCikar();` çağrısında hangi metodun çalışacağı nesnenin gerçek tipine göre çalışma anında belirlenir."],
+[2,"Comparable ile Comparator farkı nedir?","Comparable sınıfın kendi 'doğal sıralamasını' tanımlar: sınıf `compareTo` metodunu implement eder (String, Integer gibi). Comparator ayrı, dışarıdan bir sıralama kuralıdır: `Comparator.comparing(Kisi::getYas).thenComparing(Kisi::getAd)`. Birden çok farklı sıralama gerektiğinde Comparator kullanılır."],
+[2,"HashSet nasıl çalışır?","Arka planda bir HashMap kullanır: eklenen eleman anahtar, sabit bir nesne de değer olarak tutulur. Benzersizlik `hashCode` ve `equals` ile sağlanır; bu yüzden elemanların bu iki metodu doğru override edilmelidir. Sıra garantisi yoktur."],
+[2,"HashMap, LinkedHashMap ve TreeMap farkı nedir?","HashMap: sıra garantisi yok, işlemler ortalama O(1). LinkedHashMap: ekleme (ya da erişim) sırasını korur; erişim sırası modu LRU cache yapmak için kullanılır. TreeMap: anahtarları sıralı tutar (kırmızı-siyah ağaç), işlemler O(log n), null anahtar kabul etmez."],
+[2,"Fail-fast ve fail-safe iterator nedir?","Fail-fast iterator'lar (ArrayList, HashMap), dolaşma sırasında koleksiyon yapısal olarak değiştirilirse `ConcurrentModificationException` fırlatır; döngüde silmek için `iterator.remove()` veya `removeIf` kullanılır. Fail-safe olanlar (ConcurrentHashMap, CopyOnWriteArrayList) bir kopya veya anlık görüntü üzerinde dolaşır ve hata vermez."],
+[2,"volatile anahtar kelimesi ne işe yarar?","Değişkenin her thread tarafından doğrudan ana bellekten okunup yazılmasını sağlar; bir thread'in yaptığı değişikliği diğerleri hemen görür (visibility). Ama atomiklik sağlamaz: `count++` volatile olsa da güvenli değildir. Tipik kullanımı durdurma bayraklarıdır (`volatile boolean running`)."],
+[2,"ExecutorService ve thread pool nedir?","Her görev için yeni thread açmak yerine sabit bir thread havuzunu yeniden kullanır. `Executors.newFixedThreadPool(4)` ile oluşturulur, `submit()` ile görev gönderilir ve `Future` döner; iş bitince `shutdown()` çağrılmalıdır. Thread oluşturma maliyetini azaltır ve eşzamanlılığı sınırlar."],
+[2,"Deadlock nedir, nasıl önlenir?","İki veya daha fazla thread'in birbirinin tuttuğu kilidi sonsuza kadar beklemesidir: T1 A'yı tutup B'yi, T2 B'yi tutup A'yı bekler. Önlemek için kilitler her yerde aynı sırayla alınır, `tryLock` ile zaman aşımı kullanılır ve kilitli bölümler küçük tutulur."],
+[2,"try-with-resources nedir?","Java 7 ile geldi: `try (var br = new BufferedReader(...)) { ... }`. Parantez içinde açılan ve `AutoCloseable` implement eden kaynaklar, blok bitince hata olsa bile otomatik kapatılır. finally'de elle kapatma ihtiyacını ve kaynak sızıntısını ortadan kaldırır."],
+[2,"Optional nedir, nasıl doğru kullanılır?","Bir değerin olabileceğini ya da olmayabileceğini açıkça ifade eden kaptır; NullPointerException riskini azaltır. `orElse`, `orElseGet`, `orElseThrow`, `map`, `ifPresent` ile kullanılır. Dönüş tipi olarak tasarlanmıştır; alan veya parametre olarak kullanılması ve kontrol etmeden `get()` çağrılması önerilmez."],
+[2,"Functional interface nedir?","Tek bir soyut metodu olan interface'tir ve lambda ile implement edilebilir; `@FunctionalInterface` ile işaretlenebilir. Hazır olanlar: `Function<T,R>` (dönüştürür), `Predicate<T>` (boolean döner), `Consumer<T>` (tüketir, bir şey dönmez), `Supplier<T>` (üretir), `Runnable`, `Comparator`."],
+[2,"String pool nedir?","String literal'larının heap'te tutulduğu özel alandır. `String a = \"merhaba\";` aynı literal için var olan nesneyi yeniden kullanır; `new String(\"merhaba\")` ise her seferinde yeni nesne oluşturur. Bu yüzden iki literal `==` ile true dönebilir, ama içerik karşılaştırmasında yine `equals` kullanılmalı. `intern()` bir string'i havuza alır."],
+[2,"Wrapper class ve autoboxing nedir? Integer cache?","Wrapper'lar primitive'lerin nesne karşılıklarıdır (int → Integer); koleksiyonlar sadece nesne tutabildiği için gerekir. Autoboxing/unboxing bu dönüşümü otomatik yapar. Integer -128 ile 127 arasını önbelleğe alır: `Integer a = 127, b = 127; a == b` true'dur ama 128 için false. Bu yüzden wrapper'lar `equals` ile karşılaştırılır; null bir Integer'ı unbox etmek NPE verir."],
+[2,"Immutable bir sınıf nasıl yazılır?","Sınıfı `final` yap, tüm alanları `private final` yap, setter yazma, değerleri constructor'da ata. Değiştirilebilir alanlar (List, Date) için constructor'da ve getter'da kopya döndür (defensive copy). Java 16+ `record` bunu büyük ölçüde otomatik yapar."],
+[2,"Singleton pattern nasıl yazılır?","Sınıfın tek bir örneği olmasını garanti eder: private constructor ve static erişim metodu. Thread-safe yollar: enum singleton (`enum Ayar { INSTANCE; }`), holder idiom (örneği iç static sınıfta tutmak) ya da `volatile` ile double-checked locking. Spring bean'leri varsayılan olarak singleton scope'tadır."],
+[2,"throw ile throws farkı nedir?","`throw` bir exception nesnesini o anda fırlatır: `throw new IllegalArgumentException(\"geçersiz\");`. `throws` metot imzasında, metodun hangi checked exception'ları fırlatabileceğini bildirir: `void oku() throws IOException`."],
+[2,"Serializable ve transient nedir?","Serialization nesneyi byte dizisine çevirip dosyaya veya ağa yazmaktır; sınıfın `Serializable` marker interface'ini implement etmesi gerekir. `transient` işaretli alanlar serileştirilmez (şifre, geçici veri). Sürüm uyumluluğu için `serialVersionUID` tanımlanır."],
+[2,"Generics nedir? Type erasure nedir?","Generics, sınıf ve metotların tip parametresiyle (`List<String>`) derleme zamanı tip güvenliği sağlamasıdır ve cast ihtiyacını kaldırır. Type erasure: tip bilgisi derlemeden sonra silinir; çalışma anında `List<String>` ile `List<Integer>` aynı sınıftır, bu yüzden `new T()` yapılamaz. Wildcard'lar: `? extends T` okumak, `? super T` yazmak için."],
+[2,"Spring'de Dependency Injection ve IoC nedir?","Inversion of Control: nesnelerin oluşturulması ve bağımlılıkların yönetilmesi sınıfın kendisinden alınıp Spring container'a bırakılır. Dependency Injection bunun uygulanış biçimidir: bağımlılıklar dışarıdan verilir. Constructor injection önerilir; alanlar final olur ve test etmek kolaylaşır."],
+[2,"Spring'de @Component, @Service, @Repository ve @Controller farkı nedir?","Hepsi sınıfı Spring bean'i olarak kaydeder; `@Service`, `@Repository` ve `@Controller` aslında katmanı belirten özelleşmiş `@Component`'lerdir. `@Repository` ayrıca veritabanı exception'larını Spring'in DataAccessException'ına çevirir. `@RestController` = `@Controller` + `@ResponseBody`."],
+[2,"JPA/Hibernate'te lazy ve eager loading farkı nedir? N+1 problemi?","Eager'da ilişkili veri ana nesneyle hemen yüklenir; lazy'de ilişkiye ilk erişildiğinde yüklenir. N+1 problemi: 1 sorguyla N kayıt çekip sonra her birinin ilişkisi için ayrı sorgu atılmasıdır (toplam N+1 sorgu). Çözüm: `JOIN FETCH`, `@EntityGraph` veya batch fetching."],
+[1,"Record nedir?","Java 16 ile gelen, değişmez veri taşıyıcı sınıflar için kısa sözdizimidir: `record Kisi(String ad, int yas) {}`. Constructor, erişim metotları (`ad()`), `equals`, `hashCode` ve `toString` otomatik oluşur. Alanlar final'dır ve record extend edilemez."],
+[1,"Sealed class nedir?","Java 17 ile kalıcı hale geldi: bir sınıfın veya interface'in hangi sınıflarca extend/implement edilebileceğini `permits` ile kısıtlar. Hiyerarşiyi kapalı tutar ve switch pattern matching'de derleyicinin tüm durumların ele alındığını kontrol etmesini sağlar."],
+[1,"Virtual thread nedir?","Java 21 ile gelen, JVM'in yönettiği hafif thread'lerdir. İşletim sistemi thread'ine birebir bağlı olmadıkları için milyonlarcası oluşturulabilir; bloklayıcı I/O'da beklerken taşıyıcı thread'i serbest bırakırlar. Çok sayıda eşzamanlı isteği basit, bloklayıcı kodla ölçeklemeyi sağlar."],
+[1,"ClassLoader nedir?","Sınıfları çalışma anında JVM'e yükleyen bileşendir. Hiyerarşisi: Bootstrap (çekirdek sınıflar), Platform ve Application (classpath). Parent delegation modeli kullanılır: önce üst loader'a sorulur, o bulamazsa kendisi yükler."],
+[1,"Reflection nedir?","Çalışma anında sınıfların alanlarını, metotlarını ve constructor'larını inceleme ve çağırma yeteneğidir (`Class.forName`, `getDeclaredMethods`, `setAccessible`). Spring, Hibernate ve JUnit yoğun kullanır. Yavaştır, kapsüllemeyi deler ve derleme zamanı kontrolünü kaybettirir."],
+[1,"CompletableFuture nedir?","Java 8'deki asenkron programlama aracıdır. `supplyAsync` ile başlatılır; `thenApply`, `thenCompose`, `thenCombine` ile zincirlenir; `exceptionally` ile hata yakalanır; `allOf` ile birden çok iş beklenir. Future'dan farkı, bloklamadan sonuç üzerine işlem kurabilmendir."],
+[1,"wait()/notify() ile sleep() farkı nedir?","`sleep()` Thread'in static metodudur; thread'i belirli süre durdurur ama tuttuğu kilidi bırakmaz. `wait()` Object metodudur; synchronized blok içinde çağrılır, kilidi bırakır ve `notify()`/`notifyAll()` gelene kadar bekler. Thread'ler arası koordinasyonda bugün genelde `BlockingQueue` veya `Condition` tercih edilir."],
+[1,"Java'da memory leak nasıl oluşur?","GC olmasına rağmen artık gerekmeyen nesnelere referans tutulmaya devam edilirse oluşur. Örnekler: sürekli büyüyen static koleksiyonlar, kaldırılmayan listener'lar, kapatılmayan kaynaklar, temizlenmeyen ThreadLocal'lar, equals/hashCode'u bozuk anahtarlarla dolan HashMap'ler."],
+[1,"Diamond problem nedir, Java'da nasıl çözülür?","Bir sınıfın aynı metodu tanımlayan iki üst türden miras alıp hangisini kullanacağının belirsiz olmasıdır. Java sınıflarda çoklu kalıtıma izin vermeyerek bunu önler. İki interface aynı `default` metodu tanımlarsa sınıf o metodu override etmek zorundadır ve istediğini `ArayuzA.super.metot()` ile çağırabilir."],
+[1,"clone() ile shallow ve deep copy farkı nedir?","`Object.clone()` (Cloneable gerektirir) varsayılan olarak shallow copy yapar: referans alanlar aynı nesneleri gösterir. Deep copy için iç nesneler de ayrıca kopyalanmalıdır. clone sorunlu bir API olduğundan copy constructor veya static factory metodu (`Kisi.kopyala(k)`) önerilir."]
+],
+sql: [
+[3,"JOIN türleri nelerdir?","INNER JOIN: iki tabloda da eşleşen satırlar. LEFT JOIN: soldaki tüm satırlar; sağda eşleşme yoksa NULL. RIGHT JOIN: tersi. FULL OUTER JOIN: iki taraftaki tüm satırlar (MySQL desteklemez, LEFT ve RIGHT JOIN'i UNION ile birleştirerek yapılır). CROSS JOIN: tüm kombinasyonlar. SELF JOIN: tablonun kendisiyle birleşmesi."],
+[3,"WHERE ile HAVING farkı nedir?","WHERE gruplamadan önce tek tek satırları filtreler ve aggregate fonksiyon kullanamaz. HAVING, GROUP BY'dan sonra grupları filtreler ve aggregate kullanabilir.\n```SELECT departman, COUNT(*)\nFROM calisan\nWHERE aktif = 1\nGROUP BY departman\nHAVING COUNT(*) > 5;```"],
+[3,"GROUP BY ve aggregate fonksiyonlar nasıl çalışır?","GROUP BY aynı değerlere sahip satırları gruplar; aggregate fonksiyonlar her grup için tek bir değer üretir: COUNT, SUM, AVG, MIN, MAX. SELECT'te aggregate olmayan her sütun GROUP BY'da da yer almalıdır. Aggregate fonksiyonlar (COUNT(*) hariç) NULL'ları yok sayar."],
+[3,"Primary key, foreign key ve unique key farkı nedir?","Primary key satırı benzersiz tanımlar, NULL olamaz ve tabloda bir tane olur. Unique değerlerin benzersiz olmasını sağlar, bir tabloda birden çok olabilir ve çoğu veritabanında NULL'a izin verir. Foreign key başka bir tablonun primary/unique anahtarına referans verir ve referans bütünlüğünü korur (olmayan bir müşteriye sipariş eklenemez)."],
+[3,"DELETE, TRUNCATE ve DROP farkı nedir?","DELETE satırları (WHERE ile seçerek) siler, satır satır loglar, trigger'ları tetikler ve transaction içinde geri alınabilir. TRUNCATE tablodaki tüm satırları hızlıca siler, WHERE almaz ve çoğu veritabanında identity sayacını sıfırlar. DROP tabloyu yapısı ve index'leriyle birlikte tamamen kaldırır."],
+[3,"Index nedir? Avantaj ve dezavantajları?","Satırları tüm tabloyu taramadan bulmayı sağlayan veri yapısıdır (genelde B-tree); kitaptaki dizin gibi. WHERE, JOIN ve ORDER BY'ı hızlandırır. Dezavantajı: ek disk alanı kaplar ve her INSERT/UPDATE/DELETE'te index de güncellendiği için yazmayı yavaşlatır. Az farklı değeri olan sütunlarda pek fayda sağlamaz."],
+[3,"Normalizasyon nedir? 1NF, 2NF, 3NF'yi açıkla.","Veri tekrarını ve güncelleme anomalilerini azaltmak için tabloları düzenlemektir. 1NF: her hücrede tek (atomik) değer, tekrar eden grup yok. 2NF: 1NF + anahtar olmayan her sütun bileşik primary key'in tamamına bağlı (kısmi bağımlılık yok). 3NF: 2NF + anahtar olmayan sütunlar birbirine bağlı değil (geçişli bağımlılık yok)."],
+[3,"İkinci en yüksek maaşı nasıl bulursun?","```SELECT MAX(maas) FROM calisan\nWHERE maas < (SELECT MAX(maas) FROM calisan);```\nAlternatif: `SELECT DISTINCT maas FROM calisan ORDER BY maas DESC LIMIT 1 OFFSET 1;`. N'inci en yüksek için DENSE_RANK() kullanılır."],
+[3,"Tabloda tekrar eden kayıtları nasıl bulursun?","```SELECT email, COUNT(*)\nFROM kullanici\nGROUP BY email\nHAVING COUNT(*) > 1;```\nTekrarları silmek için `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)` ile numaralandırıp numarası 1'den büyük olanlar silinir."],
+[3,"ACID nedir?","Transaction'ların güvenilirlik garantileridir. Atomicity: ya hepsi ya hiçbiri. Consistency: veritabanı bir geçerli durumdan diğerine geçer, kurallar bozulmaz. Isolation: eşzamanlı transaction'lar birbirini bozmaz. Durability: commit edilen veri, sistem çökse bile kalıcıdır."],
+[3,"UNION ile UNION ALL farkı nedir?","İkisi de iki sorgunun sonucunu alt alta birleştirir; sütun sayıları ve tipleri uyumlu olmalıdır. UNION tekrar eden satırları kaldırır, bunun için ek karşılaştırma maliyeti vardır. UNION ALL tekrarları korur ve daha hızlıdır. Tekrar olmayacağını biliyorsan UNION ALL kullan."],
+[3,"Subquery ile JOIN farkı nedir? Hangisi tercih edilir?","Subquery başka bir sorgunun içindeki sorgudur; correlated subquery dış sorgunun her satırı için yeniden çalışabilir. JOIN tabloları yan yana birleştirir. Modern optimizer'lar birçok subquery'yi JOIN'e çevirir, ama JOIN genelde daha okunaklı ve performansı daha öngörülebilirdir. Varlık kontrolü için EXISTS iyi bir seçimdir."],
+[3,"Bir SQL sorgusunun mantıksal çalışma sırası nedir?","FROM ve JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/OFFSET. Bu yüzden SELECT'te verilen bir takma ad (alias) WHERE'de kullanılamaz ama ORDER BY'da kullanılabilir."],
+[3,"Clustered ve non-clustered index farkı nedir?","Clustered index tablonun satırlarını fiziksel olarak index sırasına göre saklar; tabloda bir tane olur (genelde primary key). Non-clustered index ayrı bir yapıdır; anahtarı ve satırın yerini gösteren bir işaretçiyi tutar, birden çok olabilir. Clustered index aralık sorgularında çok hızlıdır."],
+[3,"COUNT(*), COUNT(sütun) ve COUNT(DISTINCT sütun) farkı nedir?","COUNT(*) NULL'lar dahil tüm satırları sayar. COUNT(sütun) o sütunun NULL olmayan değerlerini sayar. COUNT(DISTINCT sütun) NULL olmayan benzersiz değerleri sayar."],
+[3,"NULL değerler nasıl karşılaştırılır?","NULL 'bilinmeyen' demektir; `= NULL` veya `<> NULL` hiçbir zaman true olmaz, `IS NULL` ve `IS NOT NULL` kullanılır. NULL ile yapılan her aritmetik işlem NULL döner; yerine varsayılan değer koymak için `COALESCE(sutun, 0)`. Dikkat: `NOT IN (...)` listesinde NULL varsa sorgu hiç satır döndürmez."],
+[2,"Window function nedir? ROW_NUMBER, RANK ve DENSE_RANK farkı?","Satırları tek satıra indirmeden, her satır için bir pencere üzerinde hesap yapar: `OVER (PARTITION BY ... ORDER BY ...)`. Eşit değerlerde ROW_NUMBER hep farklı numara verir (1, 2, 3). RANK aynı sırayı verip boşluk bırakır (1, 1, 3). DENSE_RANK boşluk bırakmaz (1, 1, 2)."],
+[2,"Her departmanda en yüksek maaş alan çalışanı nasıl bulursun?","```SELECT * FROM (\n  SELECT c.*, RANK() OVER (\n    PARTITION BY departman_id\n    ORDER BY maas DESC) AS r\n  FROM calisan c\n) t\nWHERE r = 1;```\nAlternatif: departman bazında MAX(maas) hesaplayan bir alt sorguyla JOIN yapmak."],
+[2,"CTE (WITH) nedir?","Common Table Expression: sorgu içinde isim verilen geçici bir sonuç kümesidir: `WITH aktif AS (SELECT ...) SELECT ... FROM aktif`. Karmaşık sorguları okunur adımlara böler, aynı alt sorguyu tekrar yazmayı önler ve recursive sorgulara imkân verir."],
+[2,"View nedir?","Kayıtlı bir SELECT sorgusudur; sanal tablo gibi kullanılır ve kendi verisini saklamaz (materialized view hariç). Karmaşık sorguları basitleştirir ve kullanıcılara sadece belirli sütun ve satırları göstererek güvenlik sağlar."],
+[2,"Stored procedure ile function farkı nedir?","Function bir değer (veya tablo) döndürmek zorundadır, SELECT içinde kullanılabilir ve genelde veri değiştirmez. Stored procedure değer döndürmek zorunda değildir; output parametreleri ve birden çok sonuç kümesi dönebilir, INSERT/UPDATE yapabilir, transaction yönetebilir ve `CALL`/`EXEC` ile çağrılır."],
+[2,"Transaction isolation level'ları nelerdir?","Read Uncommitted: commit edilmemiş veriyi görebilir (dirty read). Read Committed: sadece commit edilmiş veriyi görür, ama aynı satır iki okumada farklı gelebilir (non-repeatable read). Repeatable Read: okunan satırlar değişmez ama yeni satırlar görünebilir (phantom read). Serializable: hepsini önler ama en yavaşıdır. PostgreSQL ve SQL Server'da varsayılan Read Committed, MySQL InnoDB'de Repeatable Read'dir."],
+[2,"Self join nedir? Örnek ver.","Bir tablonun kendisiyle birleştirilmesidir; hiyerarşik ilişkilerde kullanılır.\n```SELECT c.ad AS calisan, y.ad AS yonetici\nFROM calisan c\nLEFT JOIN calisan y ON c.yonetici_id = y.id;```"],
+[2,"Denormalizasyon nedir, ne zaman yapılır?","Okuma performansını artırmak için bilinçli olarak veri tekrarı eklemek veya tabloları birleştirmektir (örneğin siparişte müşteri adını da tutmak). Raporlamada ve çok okunan sistemlerde JOIN maliyetini azaltır; bedeli tutarlılığı korumanın zorlaşması ve yazmanın yavaşlamasıdır."],
+[2,"CHAR ile VARCHAR farkı nedir?","CHAR(n) sabit uzunluktadır, kısa değerler boşlukla doldurulur; ülke kodu gibi hep aynı uzunluktaki veriler için uygundur. VARCHAR(n) değişken uzunluktadır, sadece gereken kadar yer (artı uzunluk bilgisi) kullanır. Çoğu metin için VARCHAR tercih edilir."],
+[2,"IN ile EXISTS farkı nedir?","IN değeri bir liste veya alt sorgu sonucuyla karşılaştırır. EXISTS alt sorgunun en az bir satır döndürüp döndürmediğine bakar ve ilk eşleşmede durur; büyük alt sorgularda genelde daha verimlidir. Alt sorguda NULL varsa NOT IN hiç sonuç döndürmez; NOT EXISTS bu sorunu yaşamaz."],
+[2,"Composite index nedir? Sütun sırası neden önemli?","Birden çok sütun üzerindeki index'tir, örneğin (soyad, ad). Leftmost prefix kuralı geçerlidir: index soldan başlayan sütunlar için kullanılabilir. (soyad) veya (soyad, ad) ile filtrelemede işe yarar, sadece (ad) ile filtrelemede genelde yaramaz. Eşitlik koşulu olan ve daha seçici sütunlar başa konur."],
+[2,"Trigger nedir?","Bir tabloda INSERT, UPDATE veya DELETE olduğunda otomatik çalışan prosedürdür (BEFORE veya AFTER). Denetim kaydı (audit log) tutmak ya da karmaşık kuralları uygulamak için kullanılır. İş mantığını gizlediği ve hata ayıklamayı zorlaştırdığı için dikkatli kullanılmalıdır."],
+[2,"Constraint'ler nelerdir?","Veri bütünlüğünü sağlayan kurallardır: NOT NULL (boş olamaz), UNIQUE (benzersiz), PRIMARY KEY, FOREIGN KEY (referans bütünlüğü), CHECK (koşul, örneğin `yas >= 18`), DEFAULT (değer verilmezse kullanılacak değer)."],
+[2,"LIKE ve wildcard karakterler nasıl kullanılır?","`%` sıfır veya daha fazla karakteri, `_` tek bir karakteri temsil eder. `LIKE 'Ah%'` Ah ile başlayanları, `LIKE '%can'` can ile bitenleri, `LIKE '_li'` üç harfli ve 'li' ile bitenleri bulur. Başında % olan aramalar normal index'i kullanamaz."],
+[2,"CASE WHEN nasıl kullanılır?","SQL'in if-else yapısıdır; sorgu içinde koşula göre değer üretir.\n```SELECT ad,\n  CASE WHEN maas >= 50000 THEN 'Yüksek'\n       WHEN maas >= 30000 THEN 'Orta'\n       ELSE 'Düşük' END AS seviye\nFROM calisan;```\nKoşullu sayım için de kullanılır: `SUM(CASE WHEN durum = 'iptal' THEN 1 ELSE 0 END)`."],
+[2,"SQL injection nedir, nasıl önlenir?","Kullanıcı girdisinin doğrudan sorgu metnine eklenmesiyle saldırganın sorguyu değiştirebilmesidir; örneğin girdi olarak `' OR '1'='1` vermek. Önlemek için parametreli sorgular kullanılır (Java'da PreparedStatement, ORM'lerde parametre bağlama). Ek olarak en az yetki prensibi ve girdi doğrulama uygulanır."],
+[2,"N'inci en yüksek maaşı genel olarak nasıl bulursun?","```SELECT DISTINCT maas FROM (\n  SELECT maas,\n    DENSE_RANK() OVER (ORDER BY maas DESC) AS r\n  FROM calisan\n) t\nWHERE r = 3; -- 3. en yüksek```\nDENSE_RANK aynı maaşı alanları tek sıra saydığı için doğru sonucu verir."],
+[2,"Yavaş bir sorguyu nasıl optimize edersin?","Önce EXPLAIN (veya EXPLAIN ANALYZE) ile çalışma planına bak: tam tablo taraması var mı? WHERE ve JOIN sütunlarına uygun index ekle, `SELECT *` yerine gereken sütunları seç, index'li sütuna fonksiyon uygulamaktan kaçın, gereksiz alt sorguları JOIN'e çevir, sonucu LIMIT ile sınırla ve istatistiklerin güncel olduğundan emin ol."],
+[2,"Hiç sipariş vermemiş müşterileri nasıl bulursun?","```SELECT m.*\nFROM musteri m\nLEFT JOIN siparis s ON s.musteri_id = m.id\nWHERE s.id IS NULL;```\nAlternatif: `WHERE NOT EXISTS (SELECT 1 FROM siparis s WHERE s.musteri_id = m.id)`."],
+[2,"CROSS JOIN nedir, ne zaman kullanılır?","İki tablonun tüm satır kombinasyonlarını üretir (kartezyen çarpım): 10 × 20 = 200 satır. Tüm beden-renk kombinasyonlarını ya da bir tarih takvimini üretmek gibi durumlarda kullanılır. JOIN koşulunu unutmak da yanlışlıkla bu sonucu verir."],
+[1,"Veritabanında deadlock nedir?","İki transaction'ın birbirinin kilitlediği satırı beklemesidir. Veritabanı bunu tespit edip birini iptal eder (rollback). Önlemek için tablolara ve satırlara hep aynı sırayla erişilir, transaction'lar kısa tutulur ve uygun index'ler kullanılır (gereksiz kilitlenen satır sayısı azalır)."],
+[1,"Partitioning ile sharding farkı nedir?","Partitioning büyük bir tabloyu aynı veritabanı sunucusu içinde parçalara bölmektir (örneğin tarihe göre aylık bölümler). Sharding veriyi bir anahtara göre (örneğin kullanıcı ID) birden çok sunucuya dağıtmaktır; yatay ölçekleme sağlar ama sunucular arası JOIN ve transaction'ı zorlaştırır."],
+[1,"Replication nedir?","Verinin birden çok veritabanı sunucusuna kopyalanmasıdır. Primary-replica modelinde yazmalar ana sunucuya gider, okumalar kopyalara dağıtılabilir. Yüksek erişilebilirlik ve okuma ölçeklemesi sağlar; asenkron replikasyonda kopyalar kısa süre geride kalabilir (replication lag)."],
+[1,"SQL ile NoSQL farkı nedir?","SQL veritabanları sabit şemalı ilişkisel tablolar kullanır, JOIN ve güçlü ACID transaction'lar sunar, genelde dikey ölçeklenir. NoSQL (doküman: MongoDB, anahtar-değer: Redis, geniş sütun: Cassandra, graf: Neo4j) esnek şemalıdır ve yatay ölçeklemeye uygundur; tutarlılık garantileri ürüne göre değişir. Seçim veri yapısına ve erişim desenine göre yapılır."],
+[1,"Materialized view nedir?","Sorgu sonucunu fiziksel olarak saklayan view'dır. Normal view'dan farkı, her sorgulamada yeniden hesaplanmamasıdır: okuma çok hızlıdır ama veri eskiyebilir ve periyodik olarak yenilenmesi (REFRESH) gerekir. Raporlama ve ağır aggregate sorguları için kullanılır."],
+[1,"Recursive CTE nedir?","Kendine referans veren CTE'dir; organizasyon şeması, kategori ağacı gibi hiyerarşik verileri sorgulamak için kullanılır. Bir başlangıç (anchor) sorgusu ile UNION ALL'la bağlanan, kendini çağıran bir kısımdan oluşur: `WITH RECURSIVE ...`."],
+[1,"LAG ve LEAD fonksiyonları ne işe yarar?","Window function'lardır: LAG bir önceki satırın, LEAD bir sonraki satırın değerini getirir. Ay ay satış değişimi gibi ardışık satırları karşılaştırmak için kullanılır: `satis - LAG(satis) OVER (ORDER BY ay)`."],
+[1,"Optimistic ve pessimistic locking farkı nedir?","Pessimistic locking veriyi okurken kilitler (`SELECT ... FOR UPDATE`), başkası değiştiremez; çakışmanın sık olduğu durumlara uygundur. Optimistic locking kilitlemez; satırda bir version sütunu tutar, güncellerken version değişmişse işlem reddedilir ve tekrar denenir. Çakışmanın nadir olduğu durumlarda daha performanslıdır (JPA'da `@Version`)."],
+[1,"Cursor nedir?","Sorgu sonucunda satır satır dolaşıp her satır üzerinde işlem yapmayı sağlayan yapıdır. Küme tabanlı (set-based) SQL işlemlerinden çok daha yavaş olduğu için mümkün olduğunca kaçınılır."],
+[1,"COALESCE ve NULLIF ne işe yarar?","`COALESCE(a, b, c)` NULL olmayan ilk değeri döner; varsayılan değer atamak için kullanılır. `NULLIF(a, b)` iki değer eşitse NULL, değilse a döner; sıfıra bölme hatasından kaçınmak için kullanılır: `x / NULLIF(y, 0)`."],
+[1,"OLTP ile OLAP farkı nedir?","OLTP günlük işlemler içindir: çok sayıda kısa okuma ve yazma (sipariş, banka işlemi), normalize şema. OLAP analiz ve raporlama içindir: büyük veri üzerinde az sayıda ağır okuma sorgusu, veri ambarı ve denormalize (yıldız) şema."]
+],
+react: [
+[3,"React nedir? Virtual DOM nasıl çalışır?","React, arayüzü küçük ve tekrar kullanılabilir component'lere bölerek kurmayı sağlayan bir JavaScript kütüphanesidir; bildirimseldir (declarative): ekranın state'e göre nasıl görüneceğini tarif edersin, DOM'u elle değiştirmezsin. State değişince React yeni bir sanal ağaç (virtual DOM) oluşturur, öncekiyle karşılaştırır (reconciliation/diffing) ve gerçek DOM'da sadece değişen kısımları günceller. Gerçek DOM işlemleri pahalı olduğu için bu yaklaşım hem hızlı hem de yazması kolaydır."],
+[3,"Props ile state arasındaki fark nedir?","Props, bir component'e üst component'ten dışarıdan gelen verilerdir ve component içinde değiştirilmez (read-only). State, component'in kendi içinde tuttuğu ve zamanla değişebilen veridir; `useState` ile tanımlanır. State değişince component yeniden render edilir. Veri yukarıdan aşağıya props ile akar (one-way data flow); alt component'in üsttekini değiştirmesi gerekirse üstten bir fonksiyon props olarak verilir."],
+[3,"useState nasıl çalışır? State güncellemesi neden hemen görünmez?","`const [sayi, setSayi] = useState(0)` bir değer ve onu güncelleyen fonksiyon döner (dizi destructuring'i bu yüzden). `setSayi` çağrılınca değer hemen değişmez; React güncellemeyi planlar, birden fazla güncellemeyi birleştirir (batching) ve bir sonraki render'da yeni değeri verir. Bu yüzden set'ten hemen sonra değişkeni okumak eski değeri verir. Önceki değere göre güncellerken fonksiyonlu hâli kullanılır: `setSayi(s => s + 1)`."],
+[3,"useEffect ne işe yarar? Dependency array nasıl çalışır?","Render'dan sonra yan etkileri (API isteği, abonelik, zamanlayıcı, DOM işlemi) çalıştırır. Dependency array yoksa her render'dan sonra çalışır; `[]` ise sadece ilk render'dan sonra bir kez; `[id]` ise ilk seferde ve `id` her değiştiğinde. Effect'ten döndürülen fonksiyon cleanup'tır: bir sonraki effect'ten önce ve component kaldırılırken çalışır (aboneliği iptal etmek, interval'i temizlemek). Geliştirme ortamında StrictMode effect'leri hataları yakalamak için iki kez çalıştırabilir."],
+[3,"Liste render ederken key neden gerekli? Index'i key yapmak neden sorunlu?","`key`, React'in listedeki hangi elemanın eklendiğini, silindiğini ya da yer değiştirdiğini anlamasını sağlar; her eleman için benzersiz ve sabit olmalıdır: `items.map(i => <Item key={i.id} ... />)`. Index'i key yapmak, liste sıralanınca, başa eleman eklenince ya da silinince yanlış elemanın state'inin (örneğin bir input'taki yazının) başka satıra kaymasına ve gereksiz yeniden render'a yol açar. Sadece hiç değişmeyen statik listelerde index kabul edilebilir."],
+[3,"State neden doğrudan değiştirilmez? Dizi ve nesne state'i nasıl güncellenir?","React state'in değişip değişmediğini referansa bakarak anlar. `user.name = 'Ali'` ya da `list.push(x)` aynı referansı değiştirdiği için React değişikliği fark etmeyebilir ve ekran güncellenmez. Bunun yerine her zaman yeni bir kopya oluşturulur: `setUser({...user, name: 'Ali'})`, eklemek için `setList([...list, x])`, silmek için `setList(list.filter(i => i.id !== id))`, güncellemek için `map`. Bu immutability ilkesidir."],
+[2,"Controlled ve uncontrolled component farkı nedir?","Controlled component'te form elemanının değeri React state'inde tutulur: `<input value={ad} onChange={e => setAd(e.target.value)} />`; doğrulama ve anlık işlem kolaydır. Uncontrolled component'te değer DOM'da durur ve gerektiğinde `useRef` ile okunur. React'te genelde controlled yapı tercih edilir; dosya input'u gibi bazı elemanlar doğası gereği uncontrolled'dır."],
+[2,"Bir component ne zaman yeniden render olur?","Kendi state'i değiştiğinde, üst component'i yeniden render olduğunda (props değişmese bile) ve kullandığı bir Context'in değeri değiştiğinde. Render, DOM'un mutlaka değişmesi demek değildir; React sonucu karşılaştırır ve sadece farkı uygular. Gereksiz render'lar `React.memo`, `useMemo` ve `useCallback` ile azaltılabilir, ama önce gerçekten bir performans sorunu olup olmadığına bakılmalıdır."],
+[2,"useMemo, useCallback ve React.memo arasındaki fark nedir?","`useMemo` pahalı bir hesaplamanın sonucunu bağımlılıklar değişmedikçe saklar: `useMemo(() => hesapla(liste), [liste])`. `useCallback` bir fonksiyonun kendisini saklar, her render'da yeni fonksiyon oluşmasını engeller. `React.memo` bir component'i sarar ve props'u değişmediyse yeniden render etmez. `useCallback` genelde `React.memo`'lu bir alt component'e fonksiyon verirken anlam kazanır. Gereksiz kullanımı kodu karmaşıklaştırır."],
+[2,"Context API nedir? Prop drilling ne demek?","Prop drilling, bir veriyi derindeki bir component'e ulaştırmak için aradaki, veriyi kullanmayan component'lerden props olarak geçirmektir. Context, veriyi bir `Provider` ile sağlayıp ağacın altındaki her component'in `useContext` ile doğrudan okumasını sağlar: tema, dil, giriş yapmış kullanıcı gibi global veriler için uygundur. Context değeri değişince onu kullanan tüm component'ler yeniden render olur; sık değişen büyük state için Redux, Zustand gibi araçlar daha uygun olabilir."],
+[2,"Custom hook nedir? Hook kuralları nelerdir?","Custom hook, adı `use` ile başlayan ve içinde başka hook'lar kullanan fonksiyondur; component'ler arasında state'li mantığı paylaşmayı sağlar (örneğin `useFetch(url)` loading, data ve error döner). Kurallar: hook'lar sadece function component'lerin veya başka hook'ların en üst seviyesinde çağrılır; döngü, koşul veya iç içe fonksiyon içinde çağrılmaz. React hook'ları çağrılma sırasına göre eşleştirdiği için sıra her render'da aynı kalmalıdır."],
+[2,"useRef ne işe yarar? useState'ten farkı ne?","`useRef` render'lar arasında korunan, `.current` alanı olan bir kutu döner. İki tipik kullanımı var: bir DOM elemanına erişmek (`inputRef.current.focus()`) ve render'ı tetiklemeden değer saklamak (interval id'si, önceki değer). Farkı: ref değişince component yeniden render olmaz; state değişince olur. Ekranda görünecek veri state'te, görünmeyecek yardımcı veri ref'te tutulur."],
+[2,"Class component ile function component farkı nedir?","Eskiden state ve lifecycle metotları (`componentDidMount`, `componentDidUpdate`, `componentWillUnmount`) sadece class component'lerde vardı. Hook'larla (React 16.8) function component'ler de bunları yapabilir hale geldi ve bugün standart oldular: daha kısa, `this` karmaşası yok, mantık custom hook'larla paylaşılabilir. Eşleşme: mount → `useEffect(..., [])`, update → bağımlılıklı `useEffect`, unmount → effect'in cleanup fonksiyonu."],
+[1,"Koşullu render'da && kullanmanın tuzağı nedir?","`{liste.length && <Liste />}` liste boşken ekrana `0` yazdırır, çünkü `&&` sol taraf falsy ise onu döndürür ve React sayıları render eder (`false`, `null`, `undefined` ise render edilmez). Çözüm koşulu boolean yapmaktır: `{liste.length > 0 && <Liste />}` veya ternary: `{liste.length ? <Liste /> : null}`."],
+[1,"SPA nedir? React Router ne işe yarar?","Single Page Application: tarayıcı sayfayı bir kez yükler, sonraki gezinmelerde sunucudan yeni HTML istemek yerine JavaScript ile içeriği değiştirir; bu yüzden geçişler hızlıdır. React Router, URL'e göre hangi component'in gösterileceğini belirler (`<Route path=\"/profil\" element={<Profil />} />`), sayfayı yenilemeden adres değiştirir (`<Link>`, `useNavigate`) ve URL parametrelerini okur (`useParams`). SPA'larda ilk yükleme ve SEO için Next.js gibi sunucu taraflı render çözümleri de kullanılır."]
+]
+};
+
+const NOTES = {
+java: [
+[2,"Java'nın temel özellikleri nelerdir?","Statik tiplidir: değişkenin tipi baştan yazılır ve değişmez, tip hataları derleme anında yakalanır (type-safe). Nesne yönelimlidir: her şey class ve nesneler üzerine kuruludur. Platform bağımsızdır: 'write once, run anywhere'; aynı bytecode JVM olan her makinede çalışır. Case-sensitive'dir: `name` ile `Name` farklı değişkenlerdir."],
+[2,"Java kodu nasıl çalışır? Derleme süreci nedir?","Kod `.java` dosyasına yazılır, `javac` derleyicisi onu bytecode'a (`.class`) çevirir. Bytecode makineye özgü değildir; JVM onu çalıştırırken makine diline çevirir (yorumlama + JIT derleme). JavaScript'in aksine Java önce derlenir, sonra çalışır. Programın giriş noktası `public static void main(String[] args)` metodudur."],
+[2,"Java'da primitive tipler nelerdir? String primitive mi?","8 primitive tip vardır: `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`. Küçük harfle yazılırlar ve değeri doğrudan tutarlar. String primitive değildir, bir class'tır (referans tip); literal ile oluşturulabildiği için primitive gibi rahat kullanılır. `Integer`, `Double` gibi büyük harfle başlayanlar primitive'lerin wrapper class'larıdır."],
+[1,"Integer.parseInt ile Integer.valueOf farkı nedir? String.valueOf ile toString farkı?","`Integer.parseInt(\"5\")` primitive `int` döner, `Integer.valueOf(\"5\")` ise `Integer` nesnesi döner. `String.valueOf(x)` null'a dayanıklıdır: x null ise \"null\" döner. `x.toString()` ise x null ise NullPointerException fırlatır."],
+[2,"switch-case'te break yazmazsan ne olur?","Fall-through olur: eşleşen case çalıştıktan sonra alttaki case'ler de break'e ya da switch'in sonuna kadar çalışır. Bu yüzden her case'in sonuna `break` konur. Java 14+ arrow sözdizimi (`case MONDAY -> ...`) fall-through yapmaz ve switch'i değer döndüren bir ifade olarak kullanmaya izin verir."],
+[2,"Metot imzası nedir? Sadece dönüş tipi farklı iki metot yazılabilir mi?","İmza = metot adı + parametrelerin tipi, sayısı ve sırası. Dönüş tipi imzaya dahil değildir. Bu yüzden `int topla(int a, int b)` ve `String topla(int a, int b)` aynı class'ta derleme hatası verir; overloading için parametre listesi farklı olmalıdır."],
+[1,"Varargs nedir?","Bir metodun değişken sayıda argüman almasını sağlar: `int toplam(int... sayilar)`. Metot içinde parametre dizi gibi kullanılır. Bir metotta tek bir varargs olabilir ve son parametre olmalıdır. JavaScript'teki rest parametresinin karşılığıdır."],
+[2,"Array ile ArrayList farkı nedir?","Array sabit boyutludur, oluşturulduktan sonra büyümez; primitive tutabilir (`int[]`) ve kendi sort/search metotları yoktur (Arrays yardımcı sınıfı hariç). ArrayList dinamik boyutludur, eleman eklemek/silmek kolaydır, sadece nesne tutar (`List<Integer>` olur, `List<int>` olmaz) ve hazır metotları vardır. Dizide olmayan index'e erişmek ArrayIndexOutOfBoundsException, listede IndexOutOfBoundsException verir. Dizilerin varsayılan değerleri: nesnelerde null, sayılarda 0, boolean'da false."],
+[1,"Türkçe karakterlerde toUpperCase neden hatalı sonuç verebilir?","Dil belirtilmezse sistemin varsayılan locale'i kullanılır; İngilizce kurallarda 'i' → 'I' olur, Türkçede 'İ' olmalıdır. Doğru sonuç için locale verilir: `\"istanbul\".toUpperCase(Locale.forLanguageTag(\"tr-TR\"))` → \"İSTANBUL\". Tersine, Türkçe locale'li bir sunucuda teknik anahtar kelimeleri karşılaştırırken sorun çıkmaması için `Locale.ROOT` kullanılır."],
+[3,"Class, object, instance ve reference arasındaki fark nedir?","Class: şablon, taslak (blueprint); somut değildir. Object/instance: class'tan `new` ile üretilen somut nesnedir, heap'te yaşar. Reference: nesnenin kendisini değil, heap'teki adresini tutan değişkendir. `House house1 = new House();` satırında `House` class, `new House()` nesne, `house1` referanstır. Instance variable'lar her nesnede ayrı ayrı tutulur."],
+[2,"Encapsulation nasıl uygulanır? Setter'da this neden kullanılır?","Alanlar `private` yapılır, erişim `public` getter/setter metotlarıyla kontrollü verilir. Böylece veriye kontrolsüz müdahale engellenir ve setter'da doğrulama yapılabilir (data integrity). `this.salary = salary;` satırında `this.salary` nesnenin alanını, sağdaki `salary` parametreyi gösterir; aynı isimdeki çakışmayı `this` ayırır."],
+[2,"Inheritance ile composition farkı nedir? Hangisi tercih edilir?","Inheritance 'is-a' ilişkisidir: `Cat extends Animal`, kedi bir hayvandır. Composition 'has-a' ilişkisidir: `Person` sınıfı `Insurance` tipinde bir alan tutar, kişinin bir sigortası vardır. Genel tavsiye 'composition over inheritance'tır: kalıtım sınıfları sıkı bağlar ve Java'da tek bir sınıf extend edilebilir; composition daha esnektir ve her sınıf kendi işini yapar."],
+[2,"Object sınıfı nedir? Hangi metotları miras alırız?","Java'daki tüm sınıflar doğrudan ya da dolaylı olarak `Object`'i extend eder. Bu yüzden her nesnede `equals()`, `hashCode()`, `toString()`, `getClass()`, `clone()`, `wait()`/`notify()` gibi metotlar vardır. `equals`, `hashCode` ve `toString` genelde override edilir."],
+[1,"Enum nedir? Constructor'ı neden private?","Sabit ve sınırlı seçenekleri tip güvenli şekilde tutar: gün, cinsiyet, sipariş durumu. Alan ve constructor alabilir; constructor her zaman private'tır çünkü enum değerleri sadece enum'un içinde tanımlanır, dışarıdan `new` yapılamaz. `ordinal()` sırasını, `name()` adını, `values()` tüm değerleri döner. Veritabanına `@Enumerated(EnumType.STRING)` ile yazmak, sıra değişince verinin bozulmaması için tercih edilir."],
+[1,"POJO nedir?","Plain Old Java Object: hiçbir framework'e bağlı olmayan sade Java sınıfı. Genelde private alanlar, constructor'lar, getter/setter'lar ve override edilmiş `toString()` içerir. Entity ve DTO'lar çoğunlukla POJO olarak yazılır."],
+[2,"Computer c = new Laptop(); dersek c.startup(), c.type ve c.openLid() nasıl davranır?","Hangi metotların çağrılabileceğini referansın tipi (Computer), hangi hâlinin çalışacağını nesnenin tipi (Laptop) belirler. `c.startup()` Laptop'ın override ettiği hâli çalıştırır. `c.type` ise Computer'daki alanı verir, çünkü alanlarda polymorphism yoktur (field hiding). `c.openLid()` derleme hatasıdır: Computer'da böyle bir metot yok."],
+[2,"Downcasting nedir? ClassCastException ne zaman olur?","Parent tipindeki bir referansı child tipine çevirmektir: `((Child) obj).childMethod()`. Nesne gerçekten o child'dan oluşturulmadıysa çalışma anında ClassCastException alınır. Güvenli yol önce `instanceof` ile kontrol etmektir; Java 16+'da `if (obj instanceof Child c) { c.childMethod(); }` yazılabilir."],
+[3,"SOLID prensipleri nelerdir?","S – Single Responsibility: bir sınıfın tek bir sorumluluğu (değişmek için tek bir nedeni) olmalı. O – Open/Closed: genişlemeye açık, değişikliğe kapalı; yeni özellik eski kodu değiştirmeden eklenmeli. L – Liskov Substitution: alt sınıf, üst sınıfın yerine sorunsuz geçebilmeli. I – Interface Segregation: interface'ler küçük ve amaca yönelik olmalı, kimse kullanmadığı metodu implement etmeye zorlanmamalı. D – Dependency Inversion: somut sınıflara değil soyutlamalara (interface) bağımlı olunmalı."],
+[2,"Liskov Substitution prensibini bir örnekle açıkla.","Alt sınıf, üst sınıfın kullanıldığı her yerde programın davranışını bozmadan kullanılabilmeli. Klasik ihlal: `Bird` sınıfında `fly()` var ama `Penguin extends Bird` uçamaz; metodu boş bırakır ya da exception fırlatır. Çözüm: uçabilme yeteneğini ayrı bir `Flyable` interface'ine almak; sadece uçabilen kuşlar onu implement eder."],
+[1,"Open/Closed prensibine örnek ver.","Kötü örnek: alan hesaplayan bir sınıfa her yeni şekil için `if/else` eklenir. İyi örnek: `Shape` interface'i `calculateArea()` tanımlar, `Circle` ve `Square` onu implement eder. Yeni şekil eklemek için yeni bir sınıf yazılır; hesaplayan sınıf hiç değişmez."],
+[1,"Interface Segregation prensibi nedir?","Her şeyi içeren büyük interface'ler yerine küçük, amaca yönelik interface'ler yazılmalıdır. Örneğin `Worker { work(); eat(); sleep(); }` interface'ini implement eden bir `Robot` yemek yemediği halde `eat()` yazmak zorunda kalır. Çözüm `Workable`, `Eatable`, `Sleepable` gibi ayrı interface'lerdir; herkes ihtiyacı olanı implement eder."],
+[2,"Dependency Inversion ile Dependency Injection aynı şey mi?","Hayır. Dependency Inversion bir tasarım prensibidir: üst seviye sınıflar somut sınıflara değil soyutlamalara bağımlı olmalıdır (`OrderService`, `EmailService` yerine `NotificationService` interface'ine bağlı). Dependency Injection ise bir tekniktir: bağımlılığı sınıfın içinde `new` ile oluşturmak yerine dışarıdan (constructor veya setter ile) vermek. DI, bu prensibi uygulamanın yaygın yoludur."],
+[2,"Tight coupling ve loose coupling nedir?","Tight (sıkı) coupling: bir sınıf başka bir somut sınıfa doğrudan bağlıdır (`new EmailService()`); birini değiştirmek diğerini de etkiler ve test etmek zorlaşır. Loose (gevşek) coupling: sınıflar interface üzerinden konuşur ve bağımlılık dışarıdan verilir; uygulama değiştirilebilir (e-posta yerine SMS) ve testlerde sahte (mock) nesne kullanılabilir."],
+[2,"Constructor, setter ve field injection farkı nedir? Hangisi önerilir?","Constructor injection: bağımlılıklar constructor'dan gelir; alanlar `final` olabilir, nesne her zaman eksiksiz oluşur ve test etmek kolaydır. En çok önerilen yoldur. Setter injection opsiyonel bağımlılıklar için uygundur. Field injection (alana `@Autowired`) kısadır ama alan final olamaz, bağımlılıklar gizlenir ve Spring olmadan test etmek zorlaşır. Sınıfta tek constructor varsa `@Autowired` yazmak gerekmez."],
+[2,"Spring Boot nedir, Spring Framework'ten farkı ne?","Spring Boot, Spring Framework'ün otomatik konfigürasyon yapılmış hâlidir. Bağımlılıklara bakarak ayarları kendisi yapar (auto-configuration), hazır 'starter' paketleri sunar ve gömülü bir web sunucusuyla (Tomcat) gelir; uygulama tek bir `.jar` olarak çalıştırılabilir. Ayarlar `application.properties` veya `application.yml` dosyasında tutulur."],
+[2,"@SpringBootApplication anotasyonu neleri kapsar?","Üç anotasyonun birleşimidir: `@SpringBootConfiguration` (ana konfigürasyon sınıfı olduğunu belirtir), `@EnableAutoConfiguration` (classpath'teki bağımlılıklara göre otomatik ayar yapar), `@ComponentScan` (bulunduğu paketi ve alt paketleri tarayıp `@Component` işaretli sınıfları bean yapar). Bu yüzden ana sınıf en üst pakette durmalıdır."],
+[2,"Bean nedir? @Component ile @Bean farkı ne?","Bean, Spring IoC container'ının oluşturduğu ve yaşam döngüsünü yönettiği nesnedir. `@Component` sınıfın üstüne yazılır; Spring component scan ile sınıfı bulup bean yapar. `@Bean` ise bir `@Configuration` sınıfındaki metodun üstüne yazılır; metodun döndürdüğü nesne bean olur. Kodunu değiştiremediğin üçüncü parti sınıflar (örneğin `BCryptPasswordEncoder`) için `@Bean` kullanılır."],
+[2,"Spring'de bean scope'ları nelerdir?","Varsayılan scope singleton'dır: container'da o bean'den tek bir nesne vardır ve her yere aynısı inject edilir. Prototype'ta her istendiğinde yeni nesne oluşturulur (`@Scope(\"prototype\")`). Web uygulamalarında ayrıca request, session ve application scope'ları vardır. Singleton bean'ler paylaşıldığı için içlerinde değişen durum (state) tutulmamalıdır."],
+[1,"Spring'de eager ve lazy bean initialization farkı nedir?","Eager (varsayılan): tüm singleton bean'ler uygulama açılırken oluşturulur; açılış yavaşlar ama konfigürasyon hataları erken yakalanır ve istekler hızlıdır. Lazy: bean ilk ihtiyaç anında oluşturulur; açılış hızlanır ama ilk istek yavaşlar ve hatalar geç ortaya çıkar. `@Lazy` veya `spring.main.lazy-initialization=true` ile açılır."],
+[2,"@Qualifier ne zaman gerekir? @Primary ile farkı?","Aynı tipte (örneğin aynı interface'i implement eden) birden fazla bean varsa Spring hangisini inject edeceğini bilemez ve hata verir. `@Qualifier(\"firstBean\")` ile injection noktasında hangisinin isteneceği belirtilir; bean adı varsayılan olarak sınıf adının küçük harfle başlayan hâlidir. `@Primary` ise bean tarafına yazılır ve aksi belirtilmedikçe o bean'in kullanılmasını sağlar."],
+[3,"REST nedir? HTTP metotları hangi işlemlere karşılık gelir?","REST, istemci ile sunucunun HTTP üzerinden kaynaklar (`/students`, `/students/5`) hakkında konuştuğu, durumsuz (stateless) bir mimari yaklaşımdır. GET okur, POST yeni kayıt oluşturur, PUT kaydı bütünüyle günceller, PATCH kısmen günceller, DELETE siler. GET, PUT ve DELETE idempotent'tir (aynı isteği tekrarlamak sonucu değiştirmez), POST değildir. Cevaplarda uygun durum kodları kullanılır: 200, 201, 204, 400, 404, 500."],
+[2,"@PathVariable, @RequestParam ve @RequestBody farkı nedir?","`@PathVariable` URL yolundaki değeri alır: `/students/{id}` → id. `@RequestParam` sorgu parametresini alır: `/students?sinif=3`. `@RequestBody` istek gövdesindeki JSON'u bir Java nesnesine çevirir; genelde POST ve PUT'ta kullanılır."],
+[2,"Controller, Service ve Repository katmanlarının görevi nedir?","Controller (`@RestController`) HTTP isteğini karşılar ve cevabı döner; iş mantığı içermemelidir. Service (`@Service`) iş kurallarını uygular. Repository (`@Repository`) veritabanına erişir. İstek bu sırayla aşağı iner, cevap yukarı çıkar. Her katman tek bir işten sorumlu olduğu için kod test edilebilir ve kolay değiştirilir."],
+[1,"Maven ve pom.xml nedir?","Maven, Java projelerinde bağımlılıkları yöneten; projeyi derleyen, test eden ve paketleyen (`.jar`) bir build aracıdır. `pom.xml` projenin ayar dosyasıdır: bağımlılıklar, Java sürümü ve eklentiler burada tanımlanır. `mvn clean install` önceki derlemeyi temizler, bağımlılıkları indirir, derler, testleri çalıştırır ve paketi oluşturur."],
+[1,"Lombok nedir? @Data neleri üretir?","Getter, setter, constructor gibi tekrar eden kodu derleme sırasında üreten kütüphanedir. `@Data` = `@Getter` + `@Setter` + `@ToString` + `@EqualsAndHashCode` + `@RequiredArgsConstructor`. Dikkat: JPA entity'lerinde `@Data`'nın ürettiği equals/hashCode ve toString, ilişkili tablolarda sorun çıkarabilir (lazy ilişkileri yüklemek, sonsuz döngü); entity'lerde genelde `@Getter`/`@Setter` tercih edilir."],
+[1,"@PostConstruct ne işe yarar?","Bean oluşturulup bağımlılıkları inject edildikten sonra bir metodun bir kez otomatik çalışmasını sağlar. Başlangıç verisi yüklemek veya kaynak hazırlamak için kullanılır. Constructor çalışırken henüz inject edilmemiş bağımlılıklar burada hazırdır."],
+[2,"Spring'de hataları merkezi olarak nasıl yönetirsin?","`@ControllerAdvice` (REST için `@RestControllerAdvice`) işaretli bir sınıf tüm controller'lardaki hataları tek yerde yakalar. İçindeki `@ExceptionHandler(StudentException.class)` metotları belirli hata tiplerini yakalar ve `ResponseEntity` ile uygun durum kodlu, JSON gövdeli düzgün bir hata cevabı döner. `@ExceptionHandler(Exception.class)` ile kalan beklenmedik hatalar da yakalanır."],
+[2,"ResponseEntity nedir?","İstemciye dönen HTTP cevabını tamamen kontrol etmeyi sağlayan sınıftır: durum kodu, header'lar ve gövde. Örnekler: `new ResponseEntity<>(response, HttpStatus.NOT_FOUND)`, `ResponseEntity.ok(student)`, `ResponseEntity.status(201).body(saved)`."],
+[2,"Kendi exception sınıfını nasıl yazarsın? Exception mı RuntimeException mı extend edilmeli?","Bir exception sınıfını extend edip constructor'da mesajı `super(message)` ile iletirsin; HTTP durum kodu gibi ek alanlar ekleyebilirsin. RuntimeException'dan türetirsen unchecked olur: metot imzalarına `throws` yazmak gerekmez; Spring uygulamalarında yaygın tercih budur. Exception'dan türetirsen checked olur ve çağıran her yer yakalamak ya da bildirmek zorunda kalır."],
+[3,"ORM nedir? JPA ile Hibernate arasındaki fark nedir?","ORM (Object Relational Mapping), Java nesnelerini veritabanı tablolarına eşleyerek SQL yazmadan nesnelerle çalışmayı sağlar. JPA bir spesifikasyondur: anotasyonları (`@Entity`, `@Id`) ve `EntityManager` gibi arayüzleri tanımlar ama tek başına çalışmaz. Hibernate ise JPA'nın en yaygın uygulamasıdır (implementation); Spring Boot varsayılan olarak Hibernate kullanır."],
+[2,"@Entity, @Table, @Id, @GeneratedValue ve @Column ne işe yarar?","`@Entity` sınıfın bir veritabanı tablosuna eşlendiğini belirtir. `@Table(name, schema)` tablo adını ve şemayı verir. `@Id` primary key alanını işaretler. `@GeneratedValue(strategy = GenerationType.IDENTITY)` id'nin veritabanı tarafından otomatik artırılmasını sağlar. `@Column(name = \"first_name\")` alanı belirli bir sütun adına eşler."],
+[2,"JPQL ile SQL farkı nedir?","SQL tablolar ve sütunlar üzerinde çalışır. JPQL ise entity sınıfları ve alan adları üzerinden yazılır, sonucu nesne olarak döner ve veritabanından bağımsızdır: `SELECT s FROM Student s WHERE s.email = :email`. Değerler `:email` gibi isimli parametrelerle bağlanır; bu da SQL injection'ı önler."],
+[3,"@Transactional ne işe yarar?","İşaretlenen metottaki veritabanı işlemlerini tek bir transaction içinde çalıştırır: hepsi başarılı olursa commit edilir, bir hata çıkarsa tüm değişiklikler geri alınır (rollback). Varsayılan olarak sadece unchecked exception'larda (RuntimeException) rollback yapar. Spring bunu proxy ile yaptığı için aynı sınıfın içinden çağrılan metotta etkisi olmaz. Sadece okuma yapan metotlarda `@Transactional(readOnly = true)` kullanılabilir."],
+[2,"EntityManager'ın persist, merge, remove ve find metotları ne yapar?","`persist(entity)` yeni nesneyi kaydedilmek üzere yönetime alır. `merge(entity)` yönetim dışındaki (detached) bir nesnenin değişikliklerini veritabanına yansıtır ve yönetilen kopyasını döner. `remove(entity)` yönetilen bir nesneyi siler. `find(Class, id)` kaydı primary key ile getirir, yoksa null döner. Veriyi değiştiren işlemler transaction içinde yapılmalıdır."],
+[2,"JpaRepository nedir?","Spring Data JPA'nın hazır repository interface'idir. `interface UserRepository extends JpaRepository<AppUser, Long>` yazınca `save`, `findById`, `findAll`, `deleteById` gibi metotlar implementasyon yazmadan gelir. Metot adından sorgu üretilebilir (`findByEmail`); özel sorgular `@Query` ile JPQL olarak yazılır. CrudRepository'nin üzerine sayfalama, sıralama ve toplu işlemler ekler."],
+[1,"spring.jpa.hibernate.ddl-auto ayarı nedir? Production'da neden create kullanılmaz?","Hibernate'in açılışta şemayla ne yapacağını belirler: `create` tabloları silip yeniden oluşturur, `create-drop` kapanışta da siler, `update` eksikleri eklemeye çalışır, `validate` sadece entity'lerle tabloların uyumunu kontrol eder, `none` hiçbir şey yapmaz. `create` her açılışta veriyi siler; production'da `validate` veya `none` kullanılır ve şema Flyway, Liquibase gibi migration araçlarıyla yönetilir."],
+[2,"Authentication ile authorization farkı nedir?","Authentication (kimlik doğrulama) 'Sen kimsin?' sorusudur: kullanıcı adı-şifre, token vb. ile kimliğin doğrulanması. Authorization (yetkilendirme) 'Neye erişebilirsin?' sorusudur: doğrulanmış kullanıcıya rolüne göre izin verilmesi (örneğin `/admin/**` için ADMIN yetkisi). Önce authentication gelir, sonra authorization. Kimlik doğrulanamazsa 401, yetki yoksa 403 dönülür."],
+[2,"Spring Security'de istekler nasıl korunur? SecurityFilterChain ne yapar?","Her istek controller'a ulaşmadan önce Spring Security'nin filtre zincirinden geçer. `SecurityFilterChain` bean'inde kurallar yazılır: `requestMatchers(\"/login/**\").permitAll()` herkese açar, `hasAuthority(\"ADMIN\")` rol ister, `anyRequest().authenticated()` geri kalan her yer için giriş şartı koyar. Giriş sırasında kullanıcı `UserDetailsService.loadUserByUsername` ile yüklenir, şifre `PasswordEncoder` ile kontrol edilir."],
+[2,"Şifreler veritabanında nasıl saklanmalı? Neden BCrypt?","Şifreler asla düz metin olarak saklanmaz, geri çevrilemeyen bir hash fonksiyonuyla saklanır. Şifreleme (encryption) geri çözülebilir, hash çözülemez. BCrypt her şifreye rastgele bir salt ekler (aynı şifre farklı hash üretir) ve bilerek yavaştır; bu da kaba kuvvet saldırılarını zorlaştırır. Spring'de kayıtta `passwordEncoder.encode()`, girişte `matches()` kullanılır."],
+[1,"UserDetails ve UserDetailsService nedir?","`UserDetails`, Spring Security'nin kullanıcıyı temsil ettiği interface'tir: kullanıcı adı, şifre, yetkiler ve hesabın aktif/kilitli olup olmadığı. `UserDetailsService`'in tek metodu `loadUserByUsername`, giriş sırasında kullanıcıyı veritabanından bulup döner; bulamazsa `UsernameNotFoundException` fırlatır."],
+[1,"CSRF nedir? Ne zaman kapatılabilir?","Cross-Site Request Forgery: kullanıcının tarayıcısındaki oturum çerezini kullanarak başka bir sitenin onun adına istek göndermesidir. Spring Security CSRF korumasını varsayılan olarak açar. Çerez tabanlı oturum kullanmayan, token (JWT gibi) ile çalışan durumsuz REST API'lerde genelde kapatılır; tarayıcıda çerezle oturum tutan uygulamalarda açık kalmalıdır."],
+[1,"Spring Boot Actuator nedir?","Uygulamanın sağlığını ve çalışma bilgilerini HTTP endpoint'leriyle sunan bağımlılıktır: `/actuator/health`, `/actuator/info`, `/actuator/beans`, `/actuator/mappings`, metrikler. Hangi endpoint'lerin açılacağı `management.endpoints.web.exposure.include` ile ayarlanır; production'da hassas endpoint'ler korunmalıdır."],
+[1,"TreeSet'te compareTo iki nesne için 0 dönerse ne olur?","TreeSet iki nesnenin aynı olup olmadığına `equals` ile değil `compareTo` ile karar verir. Öğrencileri nota göre sıralıyorsan, notu aynı olan ikinci öğrenci için compareTo 0 döner ve o öğrenci sete eklenmez. Çözüm: eşitlik durumunda ikinci bir alana (örneğin e-posta) göre karşılaştırmak, yani compareTo'yu equals ile tutarlı yazmak."],
+[1,"Map'teki tüm key-value çiftlerini nasıl dolaşırsın?","En verimli yol `entrySet()`: `for (Map.Entry<Integer, String> e : map.entrySet())` ile hem `getKey()` hem `getValue()` alınır. Sadece anahtarlar için `keySet()`, sadece değerler için `values()` kullanılır. Java 8+ ile `map.forEach((k, v) -> ...)` da yazılabilir. Aynı key'e tekrar `put` yapmak hata vermez, eski değerin üzerine yazar."]
+],
+js: [
+[2,"JavaScript'te kaç veri tipi var?","8 veri tipi vardır. 7'si primitive: string, number, boolean, null, undefined, bigint, symbol. Sekizincisi object'tir; diziler ve fonksiyonlar da aslında birer object'tir: `typeof [1, 2]` → 'object'. Fonksiyonlar için `typeof` 'function' döner; dizi kontrolü için `Array.isArray()` kullanılır."],
+[3,"Scope nedir? Global, function ve block scope farkı?","Scope, bir değişkene kodun neresinden erişilebileceğini belirleyen sınırdır. Global scope'taki değişkene her yerden erişilir. Fonksiyon içinde tanımlanan değişken sadece o fonksiyonda yaşar (function/local scope). `let` ve `const` ayrıca blok kapsamlıdır: `{ }` içinde (if, for) tanımlananlar dışarıdan görülmez; `var` blok kapsamını tanımaz. İç kapsam dıştakine erişebilir, dış kapsam içtekine erişemez (lexical scope)."],
+[2,"Parametre ile argüman arasındaki fark nedir?","Parametre, fonksiyon tanımlanırken yazılan değişkendir: `function selamla(isim)` → `isim`. Argüman, fonksiyon çağrılırken verilen gerçek değerdir: `selamla(\"Aylin\")` → \"Aylin\". Argüman verilmezse parametre `undefined` olur (varsayılan değer tanımlanmadıysa)."],
+[1,"return olan ve olmayan fonksiyon farkı nedir? return'den sonraki kod çalışır mı?","return varsa fonksiyon bir değer üretir ve bu değer dışarıda kullanılabilir (değişkene atanır, başka fonksiyona verilir). return yoksa fonksiyon sadece işini yapar ve `undefined` döner. return çalıştığı anda fonksiyon durur; altındaki kodlar çalışmaz."],
+[2,"1 ile 6 arasında rastgele bir tam sayı nasıl üretirsin?","`Math.floor(Math.random() * 6) + 1`. `Math.random()` 0 (dahil) ile 1 (hariç) arasında sayı üretir; 6 ile çarpınca 0–5.99 olur, `Math.floor` ile 0–5'e iner, +1 ile 1–6 olur. Genel formül: `Math.floor(Math.random() * (max - min + 1)) + min`. `Math.round` kullanmak uç değerlerin daha seyrek gelmesine yol açar."],
+[2,"Hangi dizi metotları orijinal diziyi değiştirir?","Değiştirenler (mutating): `push`, `pop`, `shift`, `unshift`, `splice`, `sort`, `reverse`, `fill`. Değiştirmeyenler yeni değer döner: `slice`, `map`, `filter`, `concat`, `join`, `includes`, `indexOf`, `find`. React'te state'i değiştirmemek için değiştirmeyenler veya spread ile kopya kullanılır; ES2023 ile `toSorted`, `toReversed`, `toSpliced` da geldi."],
+[2,"slice ile splice farkı nedir?","`slice(başlangıç, bitiş)` dizinin bir parçasının kopyasını döner; bitiş dahil değildir ve orijinal dizi değişmez: `['a','b','c','d'].slice(1, 3)` → ['b','c']. `splice(başlangıç, silinecekSayı, ...eklenecekler)` orijinal diziyi değiştirir: eleman siler ve/veya ekler, silinenleri dizi olarak döner."],
+[1,"for, for...of ve while ne zaman kullanılır? break ile continue farkı?","Kaç tur döneceği belliyse `for`, dizinin elemanlarını sırayla geziyorsan `for...of`, bir koşul gerçekleşene kadar dönecekse `while`. `break` döngüyü tamamen bitirir; `continue` sadece o turu atlayıp sonraki turdan devam eder. Koşul hiç false olmazsa sonsuz döngü oluşur ve sayfa donar."],
+[2,"Nesnelerde dot notation ile bracket notation farkı nedir?","`ogrenci.isim` en yaygın ve okunur yoldur. `ogrenci[\"isim\"]` ise key bir değişkende tutuluyorsa (`ogrenci[alan]`), key boşluk veya tire gibi karakterler içeriyorsa ya da rakamla başlıyorsa zorunludur. Olmayan bir key'e erişmek hata vermez, `undefined` döner."],
+[1,"Ne zaman dizi, ne zaman nesne kullanırsın?","Aynı türden ve sırası önemli bir liste tutuyorsan dizi (not listesi, ürünler). Tek bir şeyin farklı özelliklerini etiketleriyle tutuyorsan nesne (bir öğrencinin adı, okulu, haftası). Gerçek projelerde en sık görülen yapı ikisinin birleşimidir: nesne dizisi (API'den gelen kullanıcı listesi gibi)."],
+[1,"Arrow function'da implicit return nedir? Nesne döndürürken neden parantez gerekir?","Süslü parantez kullanılmazsa ifadenin sonucu otomatik döner: `const ikiKati = x => x * 2;`. Süslü parantez varsa `return` yazmak zorunludur. Nesne döndürürken `o => ({ ...o })` şeklinde normal parantez gerekir; yoksa JS süslü parantezi fonksiyon gövdesi sanar ve `undefined` döner."],
+[1,"Template literal nedir?","Backtick ile yazılan string'lerdir. Değişkenler ve ifadeler `${ }` içinde doğrudan yazılır, `+` ile birleştirmeye gerek kalmaz. Çok satırlı metin yazmaya da izin verir."],
+[1,"Default parameter nedir?","Argüman verilmediğinde (ya da `undefined` verildiğinde) parametrenin alacağı varsayılan değerdir: `const selamla = (isim = \"misafir\") => ...`. `null` verilirse varsayılan değer kullanılmaz."],
+[2,"find ile filter farkı nedir? findIndex ne döner?","`filter` koşulu sağlayan tüm elemanlarla yeni bir dizi döner; hiçbiri yoksa boş dizi. `find` koşulu sağlayan ilk elemanın kendisini döner (dizi değil); bulamazsa `undefined`. `findIndex` o elemanın index'ini döner, bulamazsa -1. Tek bir kayıt arıyorsan `find` daha verimlidir, çünkü ilk eşleşmede durur."],
+[1,"some ve every ne işe yarar?","İkisi de boolean döner. `some` en az bir eleman koşulu sağlıyorsa, `every` tüm elemanlar sağlıyorsa true döner. İkisi de sonucu bildikleri anda durur. Boş dizide `some` false, `every` true döner."],
+[2,"[10, 2, 1].sort() neden [1, 10, 2] döner?","`sort` varsayılan olarak elemanları string'e çevirip alfabetik sıralar; '10', '2'den önce gelir. Sayılar için karşılaştırma fonksiyonu verilir: `sort((a, b) => a - b)` küçükten büyüğe, `(a, b) => b - a` büyükten küçüğe. Ayrıca `sort` orijinal diziyi değiştirir; korumak için önce `[...dizi].sort(...)` ile kopyalanır."],
+[3,"Senkron ve asenkron kod farkı nedir?","Senkron kodda satırlar sırayla çalışır, biri bitmeden diğeri başlamaz. Asenkron kodda uzun süren bir iş (API isteği, zamanlayıcı) başlatılır ama JavaScript onu beklemeden alttaki kodlara devam eder; iş bitince sonucu callback, Promise veya async/await ile ele alınır. Böylece tek thread'li JavaScript uzun işler sırasında donmaz."],
+[2,"fetch 404 veya 500 döndüğünde hata fırlatır mı?","Hayır. fetch sadece ağ seviyesinde bir sorunda (bağlantı yok, CORS engeli gibi) reject olur. 404 veya 500 gibi cevaplarda Promise başarıyla çözülür; bu yüzden `response.ok` (veya `response.status`) kontrol edilip gerekirse `throw new Error(...)` ile hata elle fırlatılır. Veri `await response.json()` ile alınır."],
+[2,"JSON nedir? JSON.stringify ve JSON.parse ne yapar?","JSON, sistemler arasında veri taşımak için kullanılan metin formatıdır; JS nesnesine benzer ama bir string'dir ve key'ler çift tırnak içinde yazılır. `JSON.stringify(nesne)` nesneyi JSON metnine, `JSON.parse(metin)` JSON metnini nesneye çevirir. Fonksiyonlar ve `undefined` değerler JSON'a çevrilmez."],
+[2,"Callback nedir?","Başka bir fonksiyona argüman olarak verilen ve uygun zamanda o fonksiyon tarafından çağrılan fonksiyondur: `dizi.map(x => x * 2)` içindeki arrow function ya da `setTimeout(() => ..., 1000)`. Senkron (map, filter) veya asenkron (setTimeout, olay dinleyicileri) olabilir."],
+[2,"try / catch / finally nasıl çalışır?","`try` bloğundaki kod hata fırlatırsa program çökmez, `catch` bloğu hata nesnesiyle çalışır. `finally` hata olsa da olmasa da en sonda çalışır (yükleniyor göstergesini kapatmak gibi). async/await ile asenkron hatalar da bu şekilde yakalanır. Kendi hatanı `throw new Error(\"mesaj\")` ile fırlatabilirsin."],
+[2,"'5' + 3 ve '5' - 3 ne döner? Neden?","'5' + 3 → '53': `+` operatöründe taraflardan biri string ise birleştirme (concatenation) yapılır. '5' - 3 → 2: `-`, `*`, `/` sadece sayısal işlemdir, string sayıya çevrilir. Benzer şekilde `true + 1` → 2, `'abc' - 1` → NaN. Bu örtük tip dönüşümüne type coercion denir."],
+[1,"Bir sayının çift olup olmadığını nasıl anlarsın?","Mod operatörüyle: `sayi % 2 === 0` ise çifttir; `%` bölümden kalanı verir. Negatif sayılarda kalan negatif olabilir (`-3 % 2` → -1); bu yüzden tek sayı kontrolünde `% 2 === 1` yerine `% 2 !== 0` yazmak daha güvenlidir."],
+[1,"JavaScript'te değişken isimlendirme kuralları nelerdir?","İsim harf, `_` veya `$` ile başlamalıdır; rakamla başlayamaz ve boşluk içeremez. `function`, `if`, `return` gibi ayrılmış kelimeler kullanılamaz. Büyük-küçük harf duyarlıdır. Gelenek olarak camelCase kullanılır (`ogrenciAdi`). Türkçe karakter teknik olarak geçerlidir (`const şehir` çalışır) ama okunabilirlik ve ekip uyumu için kullanılmaz."]
+]};
+const FROM_NOTES = new Set(["java-1","java-2","java-3","java-4","java-5","java-6","java-7","java-8","java-11","java-14","java-17","java-23","java-24","java-25","java-26","java-27","java-28","java-35","java-36","java-38","java-39","java-42","java-43","java-44","js-1","js-2","js-5","js-6","js-7","js-9","js-12","js-16","js-18","js-19","js-20","js-22","js-23","js-25","js-31","js-34","js-41","react-6"]);
+
+const SEED = {
+  departman: {cols: ["id", "ad"], rows: [[1, "Yazılım"], [2, "Satış"], [3, "İK"], [4, "Pazarlama"]]},
+  calisan: {cols: ["id", "ad", "departman_id", "maas", "yonetici_id", "ise_giris"], rows: [
+    [1, "Ayşe", 1, 52000, null, "2019-03-01"], [2, "Mehmet", 1, 45000, 1, "2020-06-15"], [3, "Zeynep", 1, 47000, 1, "2021-01-10"],
+    [4, "Can", 2, 38000, null, "2018-11-20"], [5, "Elif", 2, 41000, 4, "2022-02-01"], [6, "Burak", 3, 30000, null, "2023-05-05"],
+    [7, "Deniz", 1, 61000, 1, "2017-09-09"], [8, "Selin", null, 28000, 4, "2024-01-15"]]},
+  musteri: {cols: ["id", "ad", "sehir"], rows: [[1, "Ahmet", "İstanbul"], [2, "Fatma", "Ankara"], [3, "Kerem", "İzmir"], [4, "Leyla", "İstanbul"], [5, "Murat", "Bursa"]]},
+  siparis: {cols: ["id", "musteri_id", "tutar", "tarih"], rows: [
+    [1, 1, 250, "2026-01-05"], [2, 1, 400, "2026-02-10"], [3, 2, 150, "2026-02-11"], [4, 4, 900, "2026-03-01"],
+    [5, 1, 120, "2026-03-15"], [6, 4, 300, "2026-03-20"], [7, 3, 75, "2026-04-02"]]}
+};
+const SQL_TYPES = {id: "INTEGER PRIMARY KEY", ad: "TEXT", departman_id: "INTEGER", maas: "INTEGER", yonetici_id: "INTEGER", ise_giris: "TEXT", sehir: "TEXT", musteri_id: "INTEGER", tutar: "INTEGER", tarih: "TEXT"};
+const sqlLit = v => v === null ? "NULL" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
+const SCHEMA = Object.entries(SEED).map(([t, d]) => `CREATE TABLE ${t} (${d.cols.map(c => c + " " + SQL_TYPES[c]).join(", ")});\n` + d.rows.map(r => `INSERT INTO ${t} VALUES (${r.map(sqlLit).join(", ")});`).join("\n")).join("\n");
+
+const jsStart = (sig) => `function ${sig} {\n  // kodunu buraya yaz\n}\n`;
+const CODE = [
+{id: "js-c1", lang: "js", f: 3, title: "Bir string'i ters çevir", fn: "reverseString", starter: jsStart("reverseString(s)"),
+ desc: "`reverseString(s)` fonksiyonu verilen metni tersine çevirip döndürsün.\nÖrnek: `reverseString(\"merhaba\")` → `\"abahrem\"`",
+ tests: [[["merhaba"], "abahrem"], [[""], ""], [["a"], "a"], [["Java Script"], "tpircS avaJ"]],
+ hint: "String'i karakter dizisine çevirip (`split`) ters çevirebilir (`reverse`) ve birleştirebilirsin (`join`). Ya da sondan başa giden bir for döngüsü kur.",
+ sol: "function reverseString(s) {\n  return s.split(\"\").reverse().join(\"\");\n}\n\n// Döngüyle:\n// let out = \"\";\n// for (let i = s.length - 1; i >= 0; i--) out += s[i];\n// return out;"},
+{id: "js-c2", lang: "js", f: 3, title: "Palindrom mu?", fn: "isPalindrome", starter: jsStart("isPalindrome(s)"),
+ desc: "`isPalindrome(s)` metin tersten de aynı okunuyorsa `true`, değilse `false` döndürsün. Büyük/küçük harfi, boşlukları ve noktalama işaretlerini yok say.\nÖrnek: `isPalindrome(\"Ey Edip Adanada pide ye\")` → `true`",
+ tests: [[["kayak"], true], [["merhaba"], false], [["Ey Edip Adanada pide ye"], true], [["A man, a plan, a canal: Panama"], true], [[""], true]],
+ hint: "Önce metni küçük harfe çevir ve harf/rakam dışındaki her şeyi `replace` ile sil. Sonra temizlenmiş metni tersiyle karşılaştır ya da iki uçtan ortaya doğru ilerleyen iki işaretçi kullan.",
+ sol: "function isPalindrome(s) {\n  const t = s.toLocaleLowerCase(\"tr\").replace(/[^a-z0-9çğıöşü]/g, \"\");\n  return t === [...t].reverse().join(\"\");\n}"},
+{id: "js-c3", lang: "js", f: 3, title: "FizzBuzz", fn: "fizzBuzz", starter: jsStart("fizzBuzz(n)"),
+ desc: "`fizzBuzz(n)` 1'den n'e kadar olan sayılardan bir dizi döndürsün. 3'e bölünenlerin yerine `\"Fizz\"`, 5'e bölünenlerin yerine `\"Buzz\"`, ikisine de bölünenlerin yerine `\"FizzBuzz\"` yazılsın; diğerleri sayı olarak kalsın.\nÖrnek: `fizzBuzz(5)` → `[1, 2, \"Fizz\", 4, \"Buzz\"]`",
+ tests: [[[5], [1, 2, "Fizz", 4, "Buzz"]], [[15], [1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz"]], [[0], []]],
+ hint: "15'e bölünme kontrolünü en başa koy; yoksa 15 önce 'Fizz' olarak yakalanır.",
+ sol: "function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) out.push(\"FizzBuzz\");\n    else if (i % 3 === 0) out.push(\"Fizz\");\n    else if (i % 5 === 0) out.push(\"Buzz\");\n    else out.push(i);\n  }\n  return out;\n}"},
+{id: "js-c4", lang: "js", f: 3, title: "İki sayının toplamı (Two Sum)", fn: "twoSum", starter: jsStart("twoSum(nums, target)"),
+ desc: "`twoSum(nums, target)` toplamı `target` olan iki elemanın index'lerini `[i, j]` (i < j) olarak döndürsün. Çözüm yoksa `null` döndürsün.\nÖrnek: `twoSum([2, 7, 11, 15], 9)` → `[0, 1]`",
+ tests: [[[[2, 7, 11, 15], 9], [0, 1]], [[[3, 2, 4], 6], [1, 2]], [[[3, 3], 6], [0, 1]], [[[1, 2, 3], 100], null]],
+ hint: "İç içe iki döngü O(n²) ile çalışır. Daha iyisi: diziyi bir kez gezerken gördüğün sayıları index'leriyle bir Map'e koy; her elemanda `target - sayı` Map'te var mı diye bak. Mülakatçılar genelde bu O(n) çözümü bekler.",
+ sol: "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return null;\n}"},
+{id: "js-c5", lang: "js", f: 3, title: "Anagram mı?", fn: "isAnagram", starter: jsStart("isAnagram(a, b)"),
+ desc: "`isAnagram(a, b)` iki metin aynı harflerden oluşuyorsa (sıraları farklı olabilir) `true` döndürsün. Büyük/küçük harfi ve boşlukları yok say.\nÖrnek: `isAnagram(\"listen\", \"silent\")` → `true`",
+ tests: [[["listen", "silent"], true], [["Dormitory", "dirty room"], true], [["abc", "abd"], false], [["aab", "abb"], false]],
+ hint: "İki metni de küçük harfe çevirip boşlukları sil, harflerini sıralayıp karşılaştır. Alternatif: bir nesnede harf sayılarını tutmak (O(n)).",
+ sol: "function isAnagram(a, b) {\n  const norm = s => [...s.toLocaleLowerCase(\"tr\").replace(/\\s/g, \"\")].sort().join(\"\");\n  return norm(a) === norm(b);\n}"},
+{id: "js-c6", lang: "js", f: 2, title: "En büyük sayıyı bul (Math.max olmadan)", fn: "findMax", starter: jsStart("findMax(arr)"),
+ desc: "`findMax(arr)` dizideki en büyük sayıyı `Math.max` kullanmadan döndürsün. Dizi boşsa `null` döndürsün.\nÖrnek: `findMax([3, 9, 2])` → `9`",
+ tests: [[[[3, 9, 2]], 9], [[[-5, -2, -9]], -2], [[[7]], 7], [[[]], null]],
+ hint: "En büyüğü 0 ile başlatma; dizi tamamen negatifse yanlış sonuç verir. İlk elemanla başla.",
+ sol: "function findMax(arr) {\n  if (arr.length === 0) return null;\n  let max = arr[0];\n  for (const x of arr) if (x > max) max = x;\n  return max;\n}"},
+{id: "js-c7", lang: "js", f: 2, title: "Sesli harfleri say", fn: "countVowels", starter: jsStart("countVowels(s)"),
+ desc: "`countVowels(s)` metindeki Türkçe sesli harflerin (a, e, ı, i, o, ö, u, ü) sayısını döndürsün. Büyük/küçük harf fark etmesin.\nÖrnek: `countVowels(\"merhaba\")` → `3`",
+ tests: [[["merhaba"], 3], [["JavaScript"], 3], [["xyz"], 0], [["ÖĞRENCİ"], 3]],
+ hint: "Türkçe karakterler için `toLocaleLowerCase(\"tr\")` kullan; düz `toLowerCase` 'İ' harfini doğru çevirmez.",
+ sol: "function countVowels(s) {\n  let n = 0;\n  for (const ch of s.toLocaleLowerCase(\"tr\")) {\n    if (\"aeıioöuü\".includes(ch)) n++;\n  }\n  return n;\n}"},
+{id: "js-c8", lang: "js", f: 2, title: "Tekrar eden elemanları kaldır", fn: "unique", starter: jsStart("unique(arr)"),
+ desc: "`unique(arr)` tekrar eden elemanları kaldırılmış yeni bir dizi döndürsün; ilk görülme sırası korunsun.\nÖrnek: `unique([1, 2, 2, 3, 1])` → `[1, 2, 3]`",
+ tests: [[[[1, 2, 2, 3, 1]], [1, 2, 3]], [[["a", "b", "a"]], ["a", "b"]], [[[]], []]],
+ hint: "Set sadece benzersiz değer tutar ve ekleme sırasını korur.",
+ sol: "function unique(arr) {\n  return [...new Set(arr)];\n}"},
+{id: "js-c9", lang: "js", f: 2, title: "Fibonacci", fn: "fib", starter: jsStart("fib(n)"),
+ desc: "`fib(n)` Fibonacci dizisinin n'inci elemanını döndürsün: `fib(0) = 0`, `fib(1) = 1`, sonrakiler önceki ikisinin toplamı.\nÖrnek: `fib(10)` → `55`",
+ tests: [[[0], 0], [[1], 1], [[10], 55], [[30], 832040]],
+ hint: "Düz özyineleme (recursion) çalışır ama üstel yavaştır. Son iki değeri tutan bir döngü O(n)'dir; mülakatta ikisini de anlatabilmek artı puan.",
+ sol: "function fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}"},
+{id: "js-c10", lang: "js", f: 2, title: "İç içe diziyi düzleştir", fn: "flatten", starter: jsStart("flatten(arr)"),
+ desc: "`flatten(arr)` her derinlikteki iç içe dizileri tek seviyeli bir diziye çevirsin. `flat()` kullanma.\nÖrnek: `flatten([1, [2, [3, [4]]], 5])` → `[1, 2, 3, 4, 5]`",
+ tests: [[[[1, [2, [3, [4]]], 5]], [1, 2, 3, 4, 5]], [[[]], []], [[[[1], [2, 3]]], [1, 2, 3]]],
+ hint: "Her elemana bak: dizi ise fonksiyonu kendisiyle tekrar çağır (recursion), değilse sonuca ekle.",
+ sol: "function flatten(arr) {\n  const out = [];\n  for (const x of arr) {\n    if (Array.isArray(x)) out.push(...flatten(x));\n    else out.push(x);\n  }\n  return out;\n}"},
+{id: "js-c11", lang: "js", f: 2, title: "En sık geçen karakter", fn: "mostFrequent", starter: jsStart("mostFrequent(s)"),
+ desc: "`mostFrequent(s)` metinde en çok geçen karakteri döndürsün. Eşitlik varsa metinde önce görüleni döndürsün.\nÖrnek: `mostFrequent(\"javascript\")` → `\"a\"`",
+ tests: [[["javascript"], "a"], [["aabbb"], "b"], [["abc"], "a"]],
+ hint: "Önce bir nesnede ya da Map'te her karakterin sayısını tut, sonra metni baştan gezerek en büyük sayıya sahip karakteri bul.",
+ sol: "function mostFrequent(s) {\n  const count = {};\n  for (const ch of s) count[ch] = (count[ch] || 0) + 1;\n  let best = \"\";\n  for (const ch of s) {\n    if (best === \"\" || count[ch] > count[best]) best = ch;\n  }\n  return best;\n}"},
+{id: "js-c12", lang: "js", f: 2, title: "Kelimelerin ilk harfini büyüt", fn: "capitalize", starter: jsStart("capitalize(s)"),
+ desc: "`capitalize(s)` metindeki her kelimenin ilk harfini büyük harfe çevirsin.\nÖrnek: `capitalize(\"merhaba dünya\")` → `\"Merhaba Dünya\"`",
+ tests: [[["merhaba dünya"], "Merhaba Dünya"], [["java script öğren"], "Java Script Öğren"], [[""], ""]],
+ hint: "`split(\" \")` ile kelimelere ayır, her kelimede `w[0].toLocaleUpperCase(\"tr\") + w.slice(1)` yap, sonra `join(\" \")`. Boş metni unutma.",
+ sol: "function capitalize(s) {\n  return s.split(\" \")\n    .map(w => w ? w[0].toLocaleUpperCase(\"tr\") + w.slice(1) : w)\n    .join(\" \");\n}"},
+{id: "js-c13", lang: "js", f: 2, title: "Parantezler dengeli mi?", fn: "isBalanced", starter: jsStart("isBalanced(s)"),
+ desc: "`isBalanced(s)` metindeki `()`, `[]`, `{}` parantezleri doğru sırayla açılıp kapanıyorsa `true` döndürsün.\nÖrnek: `isBalanced(\"([]{})\")` → `true`, `isBalanced(\"([)]\")` → `false`",
+ tests: [[["([]{})"], true], [["([)]"], false], [["(("], false], [[""], true], [["{[()()]}"], true]],
+ hint: "Klasik stack sorusu: açılan parantezi diziye `push` et; kapanan parantez gelince son açılanı `pop` et ve eşleşiyor mu bak. Sonda stack boş olmalı.",
+ sol: "function isBalanced(s) {\n  const pairs = { \")\": \"(\", \"]\": \"[\", \"}\": \"{\" };\n  const stack = [];\n  for (const ch of s) {\n    if (\"([{\".includes(ch)) stack.push(ch);\n    else if (pairs[ch] && stack.pop() !== pairs[ch]) return false;\n  }\n  return stack.length === 0;\n}"},
+{id: "js-c14", lang: "js", f: 1, title: "Diziyi parçalara böl", fn: "chunk", starter: jsStart("chunk(arr, size)"),
+ desc: "`chunk(arr, size)` diziyi `size` uzunluğunda parçalara bölsün; son parça daha kısa olabilir.\nÖrnek: `chunk([1, 2, 3, 4, 5], 2)` → `[[1, 2], [3, 4], [5]]`",
+ tests: [[[[1, 2, 3, 4, 5], 2], [[1, 2], [3, 4], [5]]], [[[1, 2, 3], 3], [[1, 2, 3]]], [[[], 2], []]],
+ hint: "`i`'yi her turda `size` kadar artıran bir döngüde `slice(i, i + size)` kullan.",
+ sol: "function chunk(arr, size) {\n  const out = [];\n  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));\n  return out;\n}"},
+{id: "js-c15", lang: "js", f: 1, title: "Eksik sayıyı bul", fn: "missingNumber", starter: jsStart("missingNumber(arr)"),
+ desc: "Dizi 1'den n'e kadar olan sayıları içeriyor ama biri eksik (sıra karışık olabilir). `missingNumber(arr)` eksik sayıyı döndürsün.\nÖrnek: `missingNumber([1, 2, 4, 5])` → `3`",
+ tests: [[[[1, 2, 4, 5]], 3], [[[2, 3, 1, 5]], 4], [[[1]], 2], [[[2]], 1]],
+ hint: "1'den n'e kadar toplam `n * (n + 1) / 2`'dir. Burada n = dizi uzunluğu + 1. Beklenen toplamdan dizinin toplamını çıkar.",
+ sol: "function missingNumber(arr) {\n  const n = arr.length + 1;\n  const expected = n * (n + 1) / 2;\n  return expected - arr.reduce((s, x) => s + x, 0);\n}"},
+{id: "js-c16", lang: "js", f: 2, title: "Nesne dizisini grupla", fn: "groupBy", starter: jsStart("groupBy(list, key)"),
+ desc: "`groupBy(list, key)` nesne dizisini verilen alana göre gruplasın: her değer bir anahtar, karşılığı o değere sahip nesnelerin dizisi.\nÖrnek: `groupBy([{ad: \"Ali\", sehir: \"İzmir\"}, {ad: \"Can\", sehir: \"İzmir\"}], \"sehir\")` → `{ \"İzmir\": [{...}, {...}] }`",
+ tests: [[[[{ad: "Ali", sehir: "İzmir"}, {ad: "Ayşe", sehir: "Ankara"}, {ad: "Can", sehir: "İzmir"}], "sehir"], {"İzmir": [{ad: "Ali", sehir: "İzmir"}, {ad: "Can", sehir: "İzmir"}], "Ankara": [{ad: "Ayşe", sehir: "Ankara"}]}], [[[], "sehir"], {}]],
+ hint: "`reduce` ile boş bir nesneden başla; her elemanda `acc[item[key]]` yoksa boş dizi oluştur, sonra elemanı ekle.",
+ sol: "function groupBy(list, key) {\n  return list.reduce((acc, item) => {\n    (acc[item[key]] ||= []).push(item);\n    return acc;\n  }, {});\n}"},
+
+{id: "java-c1", lang: "java", f: 3, title: "Bir string'i ters çevir",
+ desc: "`reverse(String s)` metodu verilen metni tersine çevirip döndürsün. Hem `StringBuilder` ile hem de döngüyle yazmayı dene.",
+ starter: "public class Cozum {\n    public static String reverse(String s) {\n        // kodunu buraya yaz\n        return \"\";\n    }\n}\n",
+ hint: "`new StringBuilder(s).reverse().toString()` tek satırlık çözüm. Mülakatçı döngüyle de isteyebilir: `char[]` üzerinde sondan başa git.",
+ sol: "public static String reverse(String s) {\n    return new StringBuilder(s).reverse().toString();\n}\n\n// Döngüyle:\npublic static String reverseLoop(String s) {\n    char[] c = s.toCharArray();\n    for (int i = 0, j = c.length - 1; i < j; i++, j--) {\n        char tmp = c[i]; c[i] = c[j]; c[j] = tmp;\n    }\n    return new String(c);\n}"},
+{id: "java-c2", lang: "java", f: 3, title: "Palindrom mu?",
+ desc: "`isPalindrome(String s)` metin tersten de aynı okunuyorsa `true` döndürsün. Büyük/küçük harfi, boşlukları ve noktalama işaretlerini yok say.",
+ starter: "public class Cozum {\n    public static boolean isPalindrome(String s) {\n        // kodunu buraya yaz\n        return false;\n    }\n}\n",
+ hint: "Önce temizle: küçük harfe çevir, harf ve rakam dışındakileri `replaceAll` ile sil. Sonra iki işaretçiyle (baştan ve sondan) ortaya doğru karşılaştır.",
+ sol: "public static boolean isPalindrome(String s) {\n    String t = s.toLowerCase().replaceAll(\"[^\\\\p{L}\\\\p{N}]\", \"\");\n    int i = 0, j = t.length() - 1;\n    while (i < j) {\n        if (t.charAt(i++) != t.charAt(j--)) return false;\n    }\n    return true;\n}"},
+{id: "java-c3", lang: "java", f: 3, title: "FizzBuzz",
+ desc: "1'den 100'e kadar sayıları yazdır. 3'e bölünenler için \"Fizz\", 5'e bölünenler için \"Buzz\", ikisine de bölünenler için \"FizzBuzz\" yazdır.",
+ starter: "public class Cozum {\n    public static void main(String[] args) {\n        // kodunu buraya yaz\n    }\n}\n",
+ hint: "15'e bölünme kontrolü en başta olmalı.",
+ sol: "public static void main(String[] args) {\n    for (int i = 1; i <= 100; i++) {\n        if (i % 15 == 0) System.out.println(\"FizzBuzz\");\n        else if (i % 3 == 0) System.out.println(\"Fizz\");\n        else if (i % 5 == 0) System.out.println(\"Buzz\");\n        else System.out.println(i);\n    }\n}"},
+{id: "java-c4", lang: "java", f: 3, title: "İki sayının toplamı (Two Sum)",
+ desc: "`twoSum(int[] nums, int target)` toplamı `target` olan iki elemanın index'lerini dizi olarak döndürsün. Çözüm yoksa boş dizi döndürsün. O(n) çözüm bekleniyor.",
+ starter: "import java.util.*;\n\npublic class Cozum {\n    public static int[] twoSum(int[] nums, int target) {\n        // kodunu buraya yaz\n        return new int[0];\n    }\n}\n",
+ hint: "Diziyi gezerken her sayıyı index'iyle bir `HashMap<Integer, Integer>`'a koy; her adımda `target - nums[i]` map'te var mı diye bak.",
+ sol: "public static int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        Integer j = seen.get(target - nums[i]);\n        if (j != null) return new int[]{j, i};\n        seen.put(nums[i], i);\n    }\n    return new int[0];\n}"},
+{id: "java-c5", lang: "java", f: 2, title: "Karakter frekansı",
+ desc: "`charCount(String s)` metindeki her karakterin kaç kez geçtiğini `Map<Character, Integer>` olarak döndürsün. Boşlukları sayma.",
+ starter: "import java.util.*;\n\npublic class Cozum {\n    public static Map<Character, Integer> charCount(String s) {\n        // kodunu buraya yaz\n        return new HashMap<>();\n    }\n}\n",
+ hint: "`map.merge(c, 1, Integer::sum)` hem ilk eklemeyi hem artırmayı tek satırda yapar. Sıra önemliyse `LinkedHashMap` kullan.",
+ sol: "public static Map<Character, Integer> charCount(String s) {\n    Map<Character, Integer> map = new LinkedHashMap<>();\n    for (char c : s.toCharArray()) {\n        if (c == ' ') continue;\n        map.merge(c, 1, Integer::sum);\n    }\n    return map;\n}"},
+{id: "java-c6", lang: "java", f: 2, title: "İkinci en büyük sayı",
+ desc: "`secondLargest(int[] arr)` dizideki ikinci en büyük farklı sayıyı döndürsün. Böyle bir sayı yoksa `IllegalArgumentException` fırlatsın. Diziyi sıralamadan, tek geçişte çöz.",
+ starter: "public class Cozum {\n    public static int secondLargest(int[] arr) {\n        // kodunu buraya yaz\n        return 0;\n    }\n}\n",
+ hint: "İki değişken tut: `first` ve `second`. Daha büyük bir sayı gelince `second = first; first = x;`. Eşit sayıları atla.",
+ sol: "public static int secondLargest(int[] arr) {\n    Integer first = null, second = null;\n    for (int x : arr) {\n        if (first == null || x > first) { second = first; first = x; }\n        else if (x != first && (second == null || x > second)) second = x;\n    }\n    if (second == null) throw new IllegalArgumentException(\"İkinci en büyük sayı yok\");\n    return second;\n}"},
+{id: "java-c7", lang: "java", f: 2, title: "Stream ile filtrele ve sırala",
+ desc: "`record Student(String name, int grade)` var. `passedNames(List<Student> list)` notu 50 ve üzeri olanların isimlerini, notu yüksekten düşüğe sıralı bir liste olarak döndürsün. Stream API kullan.",
+ starter: "import java.util.*;\n\npublic class Cozum {\n    record Student(String name, int grade) {}\n\n    public static List<String> passedNames(List<Student> list) {\n        // kodunu buraya yaz\n        return List.of();\n    }\n}\n",
+ hint: "`filter` → `sorted(Comparator.comparingInt(Student::grade).reversed())` → `map(Student::name)` → `toList()`.",
+ sol: "public static List<String> passedNames(List<Student> list) {\n    return list.stream()\n        .filter(s -> s.grade() >= 50)\n        .sorted(Comparator.comparingInt(Student::grade).reversed())\n        .map(Student::name)\n        .toList();\n}"},
+{id: "java-c8", lang: "java", f: 2, title: "Faktöriyel",
+ desc: "`factorial(int n)` n! değerini `long` olarak döndürsün. Negatif sayıda `IllegalArgumentException` fırlatsın. Önce döngüyle, sonra özyinelemeyle yaz.",
+ starter: "public class Cozum {\n    public static long factorial(int n) {\n        // kodunu buraya yaz\n        return 0;\n    }\n}\n",
+ hint: "0! = 1. `long` 20!'e kadar taşmadan tutar; daha büyükleri için `BigInteger` gerekir. Mülakatta bu sınırdan bahsetmek artı puan.",
+ sol: "public static long factorial(int n) {\n    if (n < 0) throw new IllegalArgumentException(\"n negatif olamaz\");\n    long result = 1;\n    for (int i = 2; i <= n; i++) result *= i;\n    return result;\n}\n\n// Özyinelemeyle:\npublic static long factorialRec(int n) {\n    if (n < 0) throw new IllegalArgumentException(\"n negatif olamaz\");\n    return n <= 1 ? 1 : n * factorialRec(n - 1);\n}"},
+{id: "java-c9", lang: "java", f: 2, title: "Encapsulation ile bir POJO yaz",
+ desc: "`id`, `name` ve `email` alanları olan bir `Student` sınıfı yaz: alanlar private, constructor, getter/setter'lar, `id`'ye göre `equals` ve `hashCode`, okunur bir `toString`. Setter'da boş isme izin verme.",
+ starter: "import java.util.Objects;\n\npublic class Student {\n    // kodunu buraya yaz\n}\n",
+ hint: "equals'ta önce `this == o`, sonra tip kontrolü, sonra alan karşılaştırması. hashCode'u equals'la aynı alanla (`Objects.hash(id)`) yaz.",
+ sol: "public class Student {\n    private final long id;\n    private String name;\n    private String email;\n\n    public Student(long id, String name, String email) {\n        this.id = id;\n        setName(name);\n        this.email = email;\n    }\n\n    public long getId() { return id; }\n    public String getName() { return name; }\n    public String getEmail() { return email; }\n\n    public void setName(String name) {\n        if (name == null || name.isBlank()) throw new IllegalArgumentException(\"İsim boş olamaz\");\n        this.name = name;\n    }\n    public void setEmail(String email) { this.email = email; }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Student)) return false;\n        return id == ((Student) o).id;\n    }\n\n    @Override\n    public int hashCode() { return Objects.hash(id); }\n\n    @Override\n    public String toString() { return \"Student{id=\" + id + \", name='\" + name + \"', email='\" + email + \"'}\"; }\n}"},
+{id: "java-c10", lang: "java", f: 1, title: "Thread-safe Singleton",
+ desc: "`AppConfig` adında, uygulama boyunca tek bir örneği olan ve çok thread'li ortamda güvenli bir singleton sınıf yaz.",
+ starter: "public class AppConfig {\n    // kodunu buraya yaz\n}\n",
+ hint: "En temiz iki yol: holder idiom (örneği iç static sınıfta tutmak) ya da `enum` singleton. Double-checked locking'de alanın `volatile` olması şart.",
+ sol: "public class AppConfig {\n    private AppConfig() { }\n\n    private static class Holder {\n        private static final AppConfig INSTANCE = new AppConfig();\n    }\n\n    public static AppConfig getInstance() {\n        return Holder.INSTANCE;\n    }\n}\n\n// Alternatif: public enum AppConfig { INSTANCE; }"},
+{id: "java-c11", lang: "java", f: 2, title: "Listedeki tekrarları kaldır",
+ desc: "`removeDuplicates(List<Integer> list)` tekrar eden elemanları kaldırılmış yeni bir liste döndürsün; ilk görülme sırası korunsun. Orijinal liste değişmesin.",
+ starter: "import java.util.*;\n\npublic class Cozum {\n    public static List<Integer> removeDuplicates(List<Integer> list) {\n        // kodunu buraya yaz\n        return new ArrayList<>();\n    }\n}\n",
+ hint: "`HashSet` sırayı korumaz, `LinkedHashSet` korur. Stream ile `distinct()` de olur.",
+ sol: "public static List<Integer> removeDuplicates(List<Integer> list) {\n    return new ArrayList<>(new LinkedHashSet<>(list));\n}\n\n// Stream ile: return list.stream().distinct().toList();"},
+{id: "java-c12", lang: "java", f: 2, title: "Spring: id ile öğrenci getiren endpoint",
+ desc: "`GET /students/{id}` endpoint'ini yaz. `StudentService`'in `Optional<Student> findById(Long id)` metodu var. Öğrenci varsa 200 ile döndür, yoksa 404 dönsün. Constructor injection kullan.",
+ starter: "@RestController\n@RequestMapping(\"/students\")\npublic class StudentController {\n    // kodunu buraya yaz\n}\n",
+ hint: "`@GetMapping(\"/{id}\")` ve `@PathVariable`. `ResponseEntity.ok(...)` ve `ResponseEntity.notFound().build()`; ya da özel bir exception fırlatıp `@ControllerAdvice`'ta 404'e çevir.",
+ sol: "@RestController\n@RequestMapping(\"/students\")\npublic class StudentController {\n    private final StudentService studentService;\n\n    public StudentController(StudentService studentService) {\n        this.studentService = studentService;\n    }\n\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<Student> getById(@PathVariable Long id) {\n        return studentService.findById(id)\n            .map(ResponseEntity::ok)\n            .orElse(ResponseEntity.notFound().build());\n    }\n}"},
+
+{id: "sql-c1", lang: "sql", f: 3, ordered: true, title: "Filtrele ve sırala", desc: "Maaşı 40.000'den fazla olan çalışanların adını ve maaşını, maaşa göre büyükten küçüğe listele.",
+ hint: "`WHERE` ile filtrele, `ORDER BY ... DESC` ile sırala.", sol: "SELECT ad, maas\nFROM calisan\nWHERE maas > 40000\nORDER BY maas DESC;"},
+{id: "sql-c2", lang: "sql", f: 3, title: "İkinci en yüksek maaş", desc: "Çalışanlar arasındaki ikinci en yüksek maaşı tek bir değer olarak bul.",
+ hint: "En yüksek maaştan küçük olanların en yükseği. Alt sorgu ya da `LIMIT 1 OFFSET 1` kullanabilirsin.", sol: "SELECT MAX(maas)\nFROM calisan\nWHERE maas < (SELECT MAX(maas) FROM calisan);"},
+{id: "sql-c3", lang: "sql", f: 3, title: "Departman başına çalışan sayısı", desc: "Her departmanın adını ve çalışan sayısını listele. Çalışanı olmayan departmanlar da 0 ile görünsün.",
+ hint: "Departmandan başlayıp `LEFT JOIN` yap ve `COUNT(c.id)` kullan; `COUNT(*)` boş departmanı 1 sayar.", sol: "SELECT d.ad, COUNT(c.id) AS calisan_sayisi\nFROM departman d\nLEFT JOIN calisan c ON c.departman_id = d.id\nGROUP BY d.id, d.ad;"},
+{id: "sql-c4", lang: "sql", f: 3, title: "Hiç sipariş vermemiş müşteriler", desc: "Hiç siparişi olmayan müşterilerin adlarını listele.",
+ hint: "`LEFT JOIN` yapıp sağ tarafı `NULL` kalanları al ya da `NOT EXISTS` kullan.", sol: "SELECT m.ad\nFROM musteri m\nLEFT JOIN siparis s ON s.musteri_id = m.id\nWHERE s.id IS NULL;"},
+{id: "sql-c5", lang: "sql", f: 3, title: "Çalışan ve yöneticisi (self join)", desc: "Her çalışanın adını ve yöneticisinin adını listele. Yöneticisi olmayanlarda yönetici `NULL` görünsün.",
+ hint: "`calisan` tablosunu kendisiyle `LEFT JOIN` et: `c.yonetici_id = y.id`.", sol: "SELECT c.ad AS calisan, y.ad AS yonetici\nFROM calisan c\nLEFT JOIN calisan y ON c.yonetici_id = y.id;"},
+{id: "sql-c6", lang: "sql", f: 2, title: "Ortalaması yüksek departmanlar", desc: "Ortalama maaşı 40.000'den yüksek olan departmanların adını ve ortalama maaşını listele.",
+ hint: "Gruplardan sonra filtrelemek için `WHERE` değil `HAVING` kullanılır.", sol: "SELECT d.ad, AVG(c.maas) AS ortalama\nFROM calisan c\nJOIN departman d ON d.id = c.departman_id\nGROUP BY d.id, d.ad\nHAVING AVG(c.maas) > 40000;"},
+{id: "sql-c7", lang: "sql", f: 2, ordered: true, title: "Müşterilerin toplam harcaması", desc: "Sipariş vermiş her müşterinin adını ve toplam sipariş tutarını, toplamı büyükten küçüğe sıralı listele.",
+ hint: "`JOIN`, `SUM(tutar)`, `GROUP BY` ve `ORDER BY toplam DESC`.", sol: "SELECT m.ad, SUM(s.tutar) AS toplam\nFROM musteri m\nJOIN siparis s ON s.musteri_id = m.id\nGROUP BY m.id, m.ad\nORDER BY toplam DESC;"},
+{id: "sql-c8", lang: "sql", f: 2, title: "Her departmanın en yüksek maaşlısı", desc: "Her departmanda en yüksek maaşı alan çalışanı departman adı, çalışan adı ve maaşıyla listele.",
+ hint: "Correlated subquery ile departmanın `MAX(maas)`'ına eşit olanları seç ya da `RANK() OVER (PARTITION BY departman_id ORDER BY maas DESC)` kullan.", sol: "SELECT d.ad AS departman, c.ad, c.maas\nFROM calisan c\nJOIN departman d ON d.id = c.departman_id\nWHERE c.maas = (\n  SELECT MAX(maas) FROM calisan c2\n  WHERE c2.departman_id = c.departman_id\n);"},
+{id: "sql-c9", lang: "sql", f: 2, title: "Yöneticisinden fazla kazananlar", desc: "Yöneticisinden daha fazla maaş alan çalışanların adlarını listele.",
+ hint: "Self join yapıp `c.maas > y.maas` koşulunu ekle.", sol: "SELECT c.ad\nFROM calisan c\nJOIN calisan y ON c.yonetici_id = y.id\nWHERE c.maas > y.maas;"},
+{id: "sql-c10", lang: "sql", f: 2, ordered: true, title: "Maaş sıralaması (window function)", desc: "Tüm çalışanların adını, maaşını ve `DENSE_RANK` ile hesaplanmış maaş sırasını, maaşa göre büyükten küçüğe listele.",
+ hint: "`DENSE_RANK() OVER (ORDER BY maas DESC)`.", sol: "SELECT ad, maas,\n  DENSE_RANK() OVER (ORDER BY maas DESC) AS sira\nFROM calisan\nORDER BY maas DESC;"},
+{id: "sql-c11", lang: "sql", f: 2, title: "Birden fazla müşterisi olan şehirler", desc: "Birden fazla müşterinin yaşadığı şehirleri ve o şehirdeki müşteri sayısını listele.",
+ hint: "`GROUP BY sehir` ve `HAVING COUNT(*) > 1`.", sol: "SELECT sehir, COUNT(*) AS musteri_sayisi\nFROM musteri\nGROUP BY sehir\nHAVING COUNT(*) > 1;"},
+{id: "sql-c12", lang: "sql", f: 1, ordered: true, title: "Aylık sipariş toplamı", desc: "Her ay için toplam sipariş tutarını listele. Ay `YYYY-AA` biçiminde olsun (örnek: `2026-03`), aylar eskiden yeniye sıralansın.",
+ hint: "Tarih metin olarak tutuluyor: `substr(tarih, 1, 7)` ayı verir (SQLite). Diğer veritabanlarında `DATE_FORMAT` veya `TO_CHAR` kullanılır.", sol: "SELECT substr(tarih, 1, 7) AS ay, SUM(tutar) AS toplam\nFROM siparis\nGROUP BY ay\nORDER BY ay;"},
+{id: "sql-c13", lang: "sql", f: 2, title: "Departmanı olmayan çalışanlar", desc: "Herhangi bir departmana atanmamış çalışanların adlarını listele.",
+ hint: "`NULL` ile `=` karşılaştırması çalışmaz.", sol: "SELECT ad\nFROM calisan\nWHERE departman_id IS NULL;"}
+];
+
+const TOPICS = {js:"JavaScript", react:"React", java:"Java", sql:"SQL"};
+const FREQ = {3:"Mutlaka çıkar", 2:"Sık çıkar", 1:"Ara sıra"};
+const BASE = [];
+for (const t in DATA) DATA[t].forEach((x, i) => BASE.push({id: t + "-" + (i + 1), t, f: x[0], q: x[1], a: x[2], not: FROM_NOTES.has(t + "-" + (i + 1))}));
+for (const t in NOTES) NOTES[t].forEach((x, i) => BASE.push({id: t + "-n" + (i + 1), t, f: x[0], q: x[1], a: x[2], not: true}));
+let Q = [];
+
+const KEY = "mulakat-kartlari-v1";
+let S = {n: 0, c: {}, asked: {}, custom: [], gone: [], sims: [], code: {}, F: {t: "all", f: 0, s: 0}};
+let canSave = true;
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { canSave = false; }
+function normalize() {
+  S.c = S.c || {}; S.asked = S.asked || {}; S.custom = S.custom || []; S.gone = S.gone || []; S.sims = S.sims || []; S.code = S.code || {};
+  S.F = Object.assign({t: "all", f: 0, s: 0}, S.F || {}); S.n = S.n || 0;
+}
+function rebuild() { Q = BASE.concat(S.custom.filter(x => !S.gone.includes(x.id)).map(x => Object.assign({}, x, {mine: true}))); }
+normalize(); rebuild();
+let ref = null, pushing = false, again = false, pushTimer = 0;
+const saveLocal = () => { if (!canSave) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canSave = false; } };
+const save = () => { saveLocal(); if (ref) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 1500); } };
+async function push() {
+  if (!ref) return;
+  if (pushing) { again = true; return; }
+  pushing = true;
+  try { const body = JSON.parse(JSON.stringify(S)); delete body.F; body.updatedAt = Date.now(); await ref.set(body); setSync("ok"); }
+  catch (e) { const c = e && e.code; if (["invalid_argument", "revoked", "not_granted", "capability_disabled", "capability_removed", "quota_exceeded"].includes(c)) { ref = null; setSync("local"); } else setSync("err"); }
+  pushing = false;
+  if (again) { again = false; push(); }
+}
+function merge(R) {
+  const L = S, base = (R.n || 0) > (L.n || 0) ? R : L;
+  const out = {n: base.n || 0, c: Object.assign({}, base.c || {}), asked: {}, custom: [], gone: [], sims: [], F: L.F};
+  for (const src of [L.asked || {}, R.asked || {}]) for (const k in src) out.asked[k] = Math.max(out.asked[k] || 0, src[k]);
+  out.gone = [...new Set([...(L.gone || []), ...(R.gone || [])])];
+  const cm = new Map(); for (const x of [...(R.custom || []), ...(L.custom || [])]) cm.set(x.id, x);
+  out.custom = [...cm.values()].filter(x => !out.gone.includes(x.id));
+  const sm = new Map(); for (const x of [...(R.sims || []), ...(L.sims || [])]) sm.set(x.at, x);
+  out.sims = [...sm.values()].sort((a, b) => b.at - a.at).slice(0, 20);
+  out.code = {};
+  for (const k of new Set([...Object.keys(L.code || {}), ...Object.keys(R.code || {})])) {
+    const l = (L.code || {})[k] || {}, rr = (R.code || {})[k] || {}, b = base === R ? rr : l, o = base === R ? l : rr;
+    out.code[k] = {draft: b.draft ?? o.draft ?? null, solved: !!(l.solved || rr.solved), tries: Math.max(l.tries || 0, rr.tries || 0)};
+  }
+  return out;
+}
+const SYNC = {
+  local0: "İlerlemen bu tarayıcıda saklanıyor; başka bir cihazda ya da tarayıcıda görünmez.",
+  ok: "İlerlemen hesabına kaydediliyor: telefonda ve bilgisayarda aynı görünür.",
+  local: "İlerlemen bu tarayıcıda saklanıyor.",
+  loading: "Hesabındaki kayıtlı ilerleme yükleniyor…",
+  err: "Hesaba kayıt şu an yapılamadı; bu tarayıcıda saklanıyor, bir sonraki değişiklikte tekrar denenecek.",
+  slow: "Hesabındaki kayda şu an ulaşılamadı; ilerlemen bu tarayıcıda saklanıyor."
+};
+function setSync(k) { $("#sync").textContent = SYNC[k] + (canSave || k === "ok" ? "" : " Bu tarayıcıda yerel kayıt yapılamıyor."); }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const inline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
+const fmt = s => s.split("```").map((p, i) => i % 2 ? "<pre><code>" + esc(p.replace(/^\n|\n$/g, "")) + "</code></pre>" : inline(p.replace(/^\n|\n$/g, ""))).join("");
+const fmtQ = s => { const [h, ...rest] = s.split("\n"); return inline(h) + (rest.length ? "<pre><code>" + esc(rest.join("\n")) + "</code></pre>" : ""); };
+const tag = f => `<span class="tag f${f}">${FREQ[f]}</span>`;
+const learned = id => { const c = S.c[id]; return c && c.b >= 2; };
+const status = id => { const c = S.c[id]; return !c ? -1 : learned(id) ? 2 : c.s === 0 ? 0 : 1; };
+const pool = () => Q.filter(q => (S.F.t === "all" || q.t === S.F.t) && (!S.F.f || (S.F.f === -1 ? S.asked[q.id] > 0 : q.f === S.F.f)) && (!S.F.s || (S.F.s === 1 ? q.not : q.mine)));
+const noteTag = q => q.mine ? `<span class="tag mine">Kendi sorum</span>` : q.not ? `<span class="tag src">Ders notumda var</span>` : "";
+const gotTag = id => S.asked[id] ? `<span class="tag got">Bana soruldu ×${S.asked[id]}</span>` : "";
+const askRow = id => `<div class="askrow"><button class="askbtn" data-ask="${esc(id)}">Bu soru bana mülakatta soruldu</button>${S.asked[id] ? `<span>${S.asked[id]} kez işaretledin</span><button class="mini" data-unask="${esc(id)}" aria-label="Bir azalt">−1</button>` : ""}</div>`;
+function mark(id, d) { S.asked[id] = Math.max(0, (S.asked[id] || 0) + d); if (!S.asked[id]) delete S.asked[id]; save(); }
+const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+const parseJSON = t => { const m = String(t).match(/[\[{][\s\S]*[\]}]/); if (!m) throw new Error("json"); return JSON.parse(m[0]); };
+const scoreToRate = p => p >= 8 ? 2 : p >= 5 ? 1 : 0;
+const aiErr = e => e && e.code === "rate_limited" ? "Çok sık istek gönderildi; biraz bekleyip tekrar dene." : e && e.code === "not_granted" ? "Yapay zekâ erişimine izin verilmedi." : "Değerlendirme alınamadı. Tekrar dene.";
+function renderFilters() {
+  const tops = [["all", "Tümü"], ...Object.entries(TOPICS)];
+  $("#fTopic").innerHTML = tops.map(([k, v]) => `<button class="chip" data-t="${k}" aria-pressed="${S.F.t === k}">${v}</button>`).join("");
+  const fr = [[0, "Hepsi"], [3, FREQ[3]], [2, FREQ[2]], [1, FREQ[1]], [-1, "Bana sorulanlar"]];
+  $("#fFreq").innerHTML = fr.map(([k, v]) => `<button class="chip" data-f="${k}" aria-pressed="${S.F.f === k}">${v}</button>`).join("");
+  $("#fSrc").innerHTML = [[0, "Tüm kaynaklar"], [1, "Ders notlarımdaki konular"], [2, "Kendi sorularım"]].map(([k, v]) => `<button class="chip" data-s="${k}" aria-pressed="${S.F.s === k}">${v}</button>`).join("");
+}
+$("#fTopic").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; S.F.t = b.dataset.t; saveLocal(); cur = null; renderAll(); });
+$("#fFreq").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.F.f = +b.dataset.f; saveLocal(); cur = null; renderAll(); });
+$("#fSrc").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; S.F.s = +b.dataset.s; saveLocal(); cur = null; renderAll(); });
+const I = [2, 5, 12, 30, 70, 150], MUL = {3: 1, 2: 1.4, 1: 2}, W = {3: 9, 2: 3, 1: 1};
+let cur = null, shown = false, session = 0;
+function pick() {
+  const p = pool(); if (!p.length) return null;
+  const notCur = p.filter(q => !cur || q.id !== cur.id);
+  const base = notCur.length ? notCur : p;
+  const due = base.filter(q => S.c[q.id] && S.c[q.id].d <= S.n);
+  if (due.length) return due.sort((a, b) => S.c[a.id].d - S.c[b.id].d || b.f - a.f)[0];
+  const unseen = base.filter(q => !S.c[q.id]);
+  if (unseen.length) {
+    const w = q => S.asked[q.id] ? 20 : W[q.f];
+    let r = Math.random() * unseen.reduce((s, q) => s + w(q), 0);
+    for (const q of unseen) { r -= w(q); if (r <= 0) return q; }
+    return unseen[0];
+  }
+  return base.slice().sort((a, b) => S.c[a.id].d - S.c[b.id].d)[0];
+}
+function applyRating(q, r) {
+  const c = S.c[q.id] || {b: 0, d: 0, s: -1, k: 0}, m = MUL[q.f];
+  if (r === 0) { c.b = 0; c.d = S.n + 3; }
+  else if (r === 1) { c.d = S.n + Math.max(4, Math.round(I[c.b] * 0.6 * m)); }
+  else { c.b = Math.min(c.b + 1, 5); c.d = S.n + Math.round(I[c.b] * m); }
+  c.s = r; c.k++; S.c[q.id] = c; S.n++;
+}
+function rate(r) {
+  if (!cur) return;
+  applyRating(cur, r); session++; save(); stopMic();
+  cur = pick(); shown = false; renderCard(); renderMeters();
+}
+let sample = null, dict = null;
+const newA = id => ({id, draft: "", busy: false, res: null, raw: "", prompt: "", err: "", fu: "", fuBusy: false, fuRes: null, fuErr: ""});
+let A = newA("");
+const aiFor = () => { if (A.id !== cur.id) A = newA(cur.id); return A; };
+const evalPrompt = (q, ans) => `Sen deneyimli bir yazılım mülakatçısısın ve junior seviyedeki bir adayın cevabını değerlendiriyorsun. Türkçe yaz; kısa, somut ve yapıcı ol.
+
+Soru: ${q.q}
+
+Referans cevap (doğru kabul et; aday farklı ama doğru şeyler söylerse onları da doğru say): ${q.a}
+
+Adayın cevabı: ${ans}
+
+Sadece şu biçimde geçerli bir JSON döndür, başka hiçbir şey yazma:
+{"puan": 0 ile 10 arasında tam sayı, "ozet": "tek cümlelik genel değerlendirme", "dogrular": ["doğru söylediği noktalar"], "eksikler": ["söylemediği önemli noktalar"], "hatalar": ["yanlış söyledikleri; yoksa boş dizi"], "takip": "bir mülakatçının bu cevaba göre sorabileceği tek bir takip sorusu"}`;
+const listHtml = (title, arr) => Array.isArray(arr) && arr.length ? `<h3>${title}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+function evalHtml(a) {
+  if (!a.res && !a.busy && !a.err) return "";
+  if (a.busy) return `<div class="eval"><p>Cevabın değerlendiriliyor…</p></div>`;
+  if (a.err) return `<p class="err">${esc(a.err)}</p>`;
+  const r = a.res, p = Math.max(0, Math.min(10, Math.round(+r.puan || 0)));
+  return `<div class="eval"><div class="score">${p}<small> / 10</small></div><p>${esc(r.ozet || "")}</p>
+    ${listHtml("Doğru söylediklerin", r.dogrular)}${listHtml("Eksikler", r.eksikler)}${listHtml("Hatalar", r.hatalar)}
+    ${r.takip ? `<div class="fu"><h3>Mülakatçı soruyor</h3><p>${esc(r.takip)}</p>
+      ${a.fuRes ? `<p><b>${Math.round(+a.fuRes.puan || 0)} / 10</b> — ${esc(a.fuRes.yorum || "")}</p>` : `
+      <textarea id="fuAns" rows="3" aria-label="Takip sorusuna cevabın" placeholder="Takip sorusuna cevabın…">${esc(a.fu)}</textarea>
+      <div class="tools">${micBtn("fu")}<button class="ai" id="fuBtn" ${a.fuBusy ? "disabled" : ""}>${a.fuBusy ? "Değerlendiriliyor…" : "Cevapla"}</button></div>
+      ${a.fuErr ? `<p class="err">${esc(a.fuErr)}</p>` : ""}`}</div>` : ""}</div>`;
+}
+async function runEval() {
+  const a = aiFor(), ans = a.draft.trim();
+  if (!sample || a.busy) return;
+  if (!ans) { a.err = "Önce cevabını yaz ya da sesle söyle."; renderCard(); return; }
+  stopMic(); a.busy = true; a.err = ""; a.res = null; a.fuRes = null; renderCard();
+  try {
+    a.prompt = evalPrompt(cur, ans);
+    const r = await sample(a.prompt, {modelTier: "default", cache: false});
+    a.raw = r.text; a.res = parseJSON(r.text); shown = true;
+  } catch (e) { a.err = e && e.code ? aiErr(e) : "Değerlendirme okunamadı. Tekrar dene."; if (e && e.code === "not_granted") sample = null; }
+  a.busy = false; if (A === a) renderCard();
+}
+async function runFollowUp() {
+  const a = aiFor(), ans = a.fu.trim();
+  if (!sample || a.fuBusy || !a.res) return;
+  if (!ans) { a.fuErr = "Önce takip sorusuna cevabını yaz."; renderCard(); return; }
+  stopMic(); a.fuBusy = true; a.fuErr = ""; renderCard();
+  try {
+    const r = await sample([{role: "user", content: a.prompt}, {role: "assistant", content: a.raw},
+      {role: "user", content: `Adayın takip sorusuna cevabı: ${ans}\n\nBu cevabı kısaca değerlendir. Sadece JSON döndür: {"puan": 0 ile 10 arasında tam sayı, "yorum": "en fazla iki cümle: değerlendirme ve varsa doğru cevabın özü"}`}], {modelTier: "default", cache: false});
+    a.fuRes = parseJSON(r.text);
+  } catch (e) { a.fuErr = e && e.code ? aiErr(e) : "Değerlendirme okunamadı. Tekrar dene."; }
+  a.fuBusy = false; if (A === a) renderCard();
+}
+let micTarget = null, listening = false;
+const micBtn = target => dict ? `<button class="mic" type="button" data-mic="${target}" aria-pressed="${listening && micTarget === target}">${listening && micTarget === target ? "Dinliyorum… durdur" : "Sesle cevapla"}</button><span class="live" id="live-${target}"></span>` : "";
+function setupDict() {
+  dict.onFinal(({text}) => {
+    if (!text) return;
+    const add = t => (t ? t.replace(/\s*$/, " ") : "") + text;
+    if (micTarget === "card") { A.draft = add(A.draft); setVal("myAns", A.draft); }
+    else if (micTarget === "fu") { A.fu = add(A.fu); setVal("fuAns", A.fu); }
+    else if (micTarget === "sim") { SIM.answers[SIM.i] = add(SIM.answers[SIM.i] || ""); setVal("simAns", SIM.answers[SIM.i]); }
+    const l = document.getElementById("live-" + micTarget); if (l) l.textContent = "";
+  });
+  dict.onPartial(({text}) => { const l = document.getElementById("live-" + micTarget); if (l) l.textContent = text || ""; });
+  dict.onState(({state}) => {
+    listening = state === "listening";
+    for (const b of document.querySelectorAll("[data-mic]")) { const on = listening && micTarget === b.dataset.mic; b.textContent = on ? "Dinliyorum… durdur" : "Sesle cevapla"; b.setAttribute("aria-pressed", on); }
+  });
+}
+function stopMic() { if (dict && listening) dict.stop().catch(() => {}); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-mic]"); if (!b || !dict) return;
+  if (listening) { dict.stop().catch(() => {}); return; }
+  micTarget = b.dataset.mic;
+  dict.start().catch(err => { if (err && err.code === "not_granted") { dict = null; if (view === "calis") renderCard(); else renderSim(); } });
+});
+
+function renderCard() {
+  const el = $("#card");
+  if (!cur) cur = pick();
+  if (!cur) { el.innerHTML = `<p class="empty">Bu filtrede soru yok. Başka bir konu, sıklık ya da kaynak seç.</p>`; return; }
+  const c = S.c[cur.id], a = aiFor();
+  const seen = c ? `${c.k}. kez görüyorsun` : "Yeni soru";
+  const sug = a.res ? scoreToRate(+a.res.puan || 0) : -1;
+  const tryBox = (sample || dict) ? `<div class="try">
+      <label class="lbl" for="myAns">${sample ? "Cevabını yaz ya da sesle söyle, yapay zekâ mülakatçı gibi değerlendirsin" : "Cevabını sesle söyle ya da yaz, sonra örnek cevapla karşılaştır"}</label>
+      <textarea id="myAns" rows="3" placeholder="Cevabın…">${esc(a.draft)}</textarea>
+      <div class="tools">${micBtn("card")}${sample ? `<button class="ai" id="evalBtn" ${a.busy ? "disabled" : ""}>${a.busy ? "Değerlendiriliyor…" : a.res ? "Tekrar değerlendir" : "Değerlendir"}</button>` : ""}</div>
+      ${evalHtml(a)}</div>` : "";
+  el.innerHTML = `<div class="meta">${tag(cur.f)}${gotTag(cur.id)}${noteTag(cur)}<span class="tag topic">${TOPICS[cur.t]}</span><span>${seen}</span></div>
+    <h2 class="q">${fmtQ(cur.q)}</h2>
+    ${tryBox}
+    <div class="ans" id="ans" ${shown ? "" : "hidden"}><h3 class="lbl">Örnek cevap</h3>${fmt(cur.a)}</div>
+    <div class="actions">${shown
+      ? [0, 1, 2].map(r => `<button class="big r${r}${sug === r ? " sug" : ""}" data-r="${r}">${["Bilmedim", "Zorlandım", "Bildim"][r]}</button>`).join("")
+      : `<button class="big show" id="showBtn">Cevabı göster</button>`}</div>
+    <p class="hint">${sug >= 0 ? `Yapay zekânın önerisi: ${["Bilmedim", "Zorlandım", "Bildim"][sug]}. Son kararı sen ver.` : shown ? "Kendine dürüst ol: bilmediğin sorular daha sık geri gelir." : "Önce cevabı kafanda ya da sesli söyle, sonra aç."} ${session ? `· Bu oturumda ${session} kart` : ""}</p>${askRow(cur.id)}`;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-ask],[data-unask]"); if (!a) return;
+  mark(a.dataset.ask || a.dataset.unask, a.dataset.ask ? 1 : -1);
+  if (view === "calis") { renderCard(); renderMeters(); } else if (view === "liste") renderList(); else if (view === "ilerleme") renderProg();
+});
+$("#card").addEventListener("click", e => {
+  if (e.target.closest("#showBtn")) { shown = true; renderCard(); return; }
+  if (e.target.closest("#evalBtn")) { runEval(); return; }
+  if (e.target.closest("#fuBtn")) { runFollowUp(); return; }
+  const b = e.target.closest("[data-r]"); if (b) rate(+b.dataset.r);
+});
+$("#card").addEventListener("input", e => {
+  if (e.target.id === "myAns") aiFor().draft = e.target.value;
+  else if (e.target.id === "fuAns") aiFor().fu = e.target.value;
+});
+document.addEventListener("keydown", e => {
+  if (view !== "calis" || e.target.matches("input,textarea,select") || e.metaKey || e.ctrlKey) return;
+  if (!shown && (e.key === " " || e.key === "Enter")) { e.preventDefault(); shown = true; renderCard(); }
+  else if (shown && ["1", "2", "3"].includes(e.key)) rate(+e.key - 1);
+});
+
+function tierStats(list) {
+  return [3, 2, 1].map(f => {
+    const q = list.filter(x => x.f === f);
+    return {f, total: q.length, ok: q.filter(x => status(x.id) === 2).length, mid: q.filter(x => status(x.id) === 1).length, bad: q.filter(x => status(x.id) === 0).length};
+  });
+}
+function bar(s) {
+  const w = v => s.total ? (v / s.total * 100).toFixed(1) + "%" : "0%";
+  return `<div class="bar" role="img" aria-label="${s.ok} öğrenildi, ${s.mid} çalışılıyor, ${s.bad} zayıf, toplam ${s.total}"><i style="width:${w(s.ok)};background:var(--ok)"></i><i style="width:${w(s.mid)};background:#f3d27a"></i><i style="width:${w(s.bad)};background:var(--pink)"></i></div>`;
+}
+const legend = `<div class="legend"><span style="--c:var(--ok)">Öğrenildi</span><span style="--c:#f3d27a">Çalışılıyor</span><span style="--c:var(--pink)">Zayıf</span><span style="--c:var(--s2)">Görülmedi</span></div>`;
+function renderMeters() {
+  const list = Q.filter(q => S.F.t === "all" || q.t === S.F.t);
+  const name = S.F.t === "all" ? "tüm konular" : TOPICS[S.F.t];
+  $("#meters").innerHTML = `<h2>Hakimiyet — ${name}</h2>` + tierStats(list).map(s =>
+    `<div class="m"><span>${tag(s.f)}</span>${bar(s)}<span class="num">${s.ok} / ${s.total}</span></div>`).join("") + legend;
+}
+let delPending = null;
+function renderList() {
+  const term = $("#search").value.trim().toLocaleLowerCase("tr");
+  const list = pool().filter(q => !term || (q.q + " " + q.a).toLocaleLowerCase("tr").includes(term))
+    .sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || b.f - a.f);
+  $("#lcount").textContent = `${list.length} soru`;
+  $("#list").innerHTML = list.length ? list.map(q => `<details${q.id === delPending ? " open" : ""}><summary><span class="dot s${status(q.id)}" title="${["Zayıf","Çalışılıyor","Öğrenildi"][status(q.id)] || "Görülmedi"}"></span>${tag(q.f)}<span>${inline(q.q.split("\n")[0])} <span class="num">· ${TOPICS[q.t]}</span> ${gotTag(q.id)} ${noteTag(q)}</span></summary><div class="ans">${q.q.includes("\n") ? "<pre><code>" + esc(q.q.split("\n").slice(1).join("\n")) + "</code></pre>" : ""}${fmt(q.a)}${askRow(q.id)}${q.mine ? (q.id === delPending
+      ? `<div class="row" style="margin-top:12px"><span>Bu soru silinsin mi?</span><button class="reset danger" data-delok="${esc(q.id)}">Evet, sil</button><button class="reset" data-delno="1">Vazgeç</button></div>`
+      : `<div class="row" style="margin-top:12px"><button class="reset" data-del="${esc(q.id)}">Bu soruyu sil</button></div>`) : ""}</div></details>`).join("")
+    : `<p class="empty">${S.F.s === 2 && !S.custom.length ? "Henüz kendi sorun yok. Yukarıdaki butonla ekleyebilirsin." : "Aramana uyan soru yok."}</p>`;
+}
+$("#search").addEventListener("input", renderList);
+$("#list").addEventListener("click", e => {
+  const d = e.target.closest("[data-del]"), ok = e.target.closest("[data-delok]"), no = e.target.closest("[data-delno]");
+  if (d) { delPending = d.dataset.del; renderList(); }
+  else if (no) { delPending = null; renderList(); }
+  else if (ok) {
+    const id = ok.dataset.delok;
+    S.custom = S.custom.filter(x => x.id !== id); S.gone.push(id); delete S.c[id]; delete S.asked[id];
+    delPending = null; save(); rebuild(); if (cur && cur.id === id) cur = null; renderAll();
+  }
+});
+function openAdd(open) { $("#addForm").hidden = !open; $("#addOpen").hidden = open; $("#nErr").textContent = ""; $("#nDraft").hidden = !sample; if (open) { if (S.F.t !== "all") $("#nT").value = S.F.t; $("#nQ").focus(); } }
+$("#addOpen").addEventListener("click", () => openAdd(true));
+$("#addCancel").addEventListener("click", () => openAdd(false));
+$("#nDraft").addEventListener("click", async () => {
+  const q = $("#nQ").value.trim(), btn = $("#nDraft");
+  if (!q) { $("#nErr").textContent = "Önce soruyu yaz."; return; }
+  if (!sample) return;
+  btn.disabled = true; btn.textContent = "Yazılıyor…"; $("#nErr").textContent = "";
+  try {
+    const r = await sample(`Bir ${TOPICS[$("#nT").value]} mülakat sorusuna junior seviyede, 2-4 cümlelik doğru ve net bir Türkçe cevap yaz. Gerekirse kısa bir kod örneğini üç backtick arasında ver. Sadece cevabı yaz, başlık veya giriş cümlesi ekleme.\n\nSoru: ${q}`, {modelTier: "default", cache: false});
+    $("#nA").value = r.text.trim();
+    $("#nErr").textContent = "Taslak hazır. Kaydetmeden önce kontrol et ve gerekirse düzelt.";
+  } catch (e) { $("#nErr").textContent = aiErr(e); }
+  btn.disabled = false; btn.textContent = "Cevabı yapay zekâ taslaklasın";
+});
+$("#addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("#nQ").value.trim(), a = $("#nA").value.trim();
+  if (!q || !a) { $("#nErr").textContent = "Soru ve cevap alanlarını doldur."; return; }
+  const id = "u-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  S.custom.push({id, t: $("#nT").value, f: +$("#nF").value, q, a});
+  if ($("#nAsked").checked) S.asked[id] = 1;
+  save(); rebuild();
+  $("#nQ").value = ""; $("#nA").value = ""; $("#nAsked").checked = false;
+  openAdd(false); $("#lcount").textContent = ""; renderAll();
+  $("#addMsg").textContent = "Soru eklendi. \"Kendi sorularım\" filtresinde ve çalışma kartlarında çıkacak.";
+});
+let SIM = {phase: "setup", t: "all", n: 10, qs: [], i: 0, answers: [], end: 0, res: null, err: "", self: []};
+let simTimer = 0;
+const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+function pickSim() {
+  let c = Q.filter(q => SIM.t === "all" || q.t === SIM.t).map(q => ({q, w: ({3: 6, 2: 3, 1: 1})[q.f] * (status(q.id) === 0 ? 3 : 1) * (S.asked[q.id] ? 3 : 1) * (learned(q.id) ? 0.5 : 1)}));
+  const out = [];
+  while (out.length < SIM.n && c.length) {
+    let r = Math.random() * c.reduce((s, x) => s + x.w, 0), k = 0;
+    for (; k < c.length - 1; k++) { r -= c[k].w; if (r <= 0) break; }
+    out.push(c[k].q); c.splice(k, 1);
+  }
+  return out;
+}
+function tick() {
+  const left = SIM.end - Date.now(), el = document.getElementById("simTimer");
+  if (el) { el.textContent = mmss(left); el.classList.toggle("low", left < 60000); }
+  if (left <= 0) finishSim();
+}
+function startSim() {
+  SIM.qs = pickSim(); if (!SIM.qs.length) return;
+  SIM.n = SIM.qs.length; SIM.i = 0; SIM.answers = SIM.qs.map(() => ""); SIM.res = null; SIM.err = ""; SIM.self = SIM.qs.map(() => -1);
+  SIM.end = Date.now() + SIM.n * 90000; SIM.phase = "run";
+  clearInterval(simTimer); simTimer = setInterval(tick, 1000); renderSim();
+}
+function recordSim(avg) { S.sims.unshift({at: Date.now(), n: SIM.n, t: SIM.t, avg}); S.sims = S.sims.slice(0, 20); }
+async function finishSim() {
+  if (SIM.phase !== "run") return;
+  clearInterval(simTimer); stopMic();
+  if (!sample) { SIM.phase = "self"; renderSim(); return; }
+  SIM.phase = "grading"; renderSim();
+  const items = SIM.qs.map((q, i) => `${i + 1}. SORU: ${q.q}\nREFERANS CEVAP: ${q.a}\nADAYIN CEVABI: ${SIM.answers[i].trim() || "(cevap vermedi)"}`).join("\n\n");
+  try {
+    const r = await sample(`Sen deneyimli bir yazılım mülakatçısısın. Junior seviyedeki bir adayın teknik mülakat provasındaki cevaplarını değerlendir. Türkçe yaz; kısa, somut ve yapıcı ol. Referans cevapları doğru kabul et, aday farklı ama doğru şeyler söylerse onları da doğru say. Cevap vermediği sorulara 0 ver.\n\n${items}\n\nSadece şu biçimde geçerli bir JSON döndür, başka hiçbir şey yazma:\n{"genel": "en fazla iki cümle: genel izlenim ve en çok çalışması gereken konu", "sorular": [{"no": 1, "puan": 0 ile 10 arasında tam sayı, "yorum": "tek cümle", "eksik": "en önemli eksik; yoksa boş metin"}]}`, {modelTier: "default", cache: false});
+    const res = parseJSON(r.text);
+    if (!res || !Array.isArray(res.sorular)) throw new Error("json");
+    SIM.res = res;
+    const pts = SIM.qs.map((q, i) => { const it = res.sorular.find(x => +x.no === i + 1) || {}; const p = Math.max(0, Math.min(10, Math.round(+it.puan || 0))); applyRating(q, scoreToRate(p)); return p; });
+    recordSim(pts.reduce((s, p) => s + p, 0) / pts.length); save();
+    SIM.phase = "done";
+  } catch (e) { SIM.err = (e && e.code ? aiErr(e) : "Yapay zekâ değerlendirmesi alınamadı.") + " Cevaplarını kendin değerlendirebilirsin."; SIM.phase = "self"; }
+  renderSim(); renderMeters();
+}
+function renderSim() {
+  const el = $("#sim");
+  if (SIM.phase === "setup") {
+    const chips = (attr, list, curV) => list.map(([k, v]) => `<button class="chip" data-${attr}="${k}" aria-pressed="${curV === k}">${v}</button>`).join("");
+    const avail = Q.filter(q => SIM.t === "all" || q.t === SIM.t).length;
+    el.innerHTML = `<div class="card"><h2 class="q">Mülakat provası</h2>
+      <p>Sorular tek tek gelir, cevabını yazarsın ya da sesle söylersin. Örnek cevaplar prova bitene kadar görünmez. ${sample ? "Sonunda yapay zekâ her cevabı puanlayıp bir karne çıkarır." : "Sonunda örnek cevaplarla karşılaştırıp kendin değerlendirirsin."} Sonuçlar çalışma ilerlemene de işlenir.</p>
+      <span class="lbl">Konu</span><div class="row">${chips("simt", [["all", "Karışık"], ...Object.entries(TOPICS)], SIM.t)}</div>
+      <span class="lbl">Soru sayısı</span><div class="row">${chips("simn", [[5, "5 soru"], [10, "10 soru"], [15, "15 soru"]], SIM.n)}</div>
+      <p class="hint">Süre: ${String(Math.min(SIM.n, avail) * 1.5).replace(".", ",")} dakika. Sorular ağırlıkla "Mutlaka çıkar", zayıf olduğun ve mülakatta sana sorulmuş konulardan seçilir.</p>
+      <div class="actions"><button class="big show" id="simStart">Başla</button></div></div>
+      ${S.sims.length ? `<div class="sec"><h2>Son provaların</h2>${S.sims.slice(0, 8).map(s => `<div class="m"><span>${new Date(s.at).toLocaleDateString("tr-TR", {day: "numeric", month: "short"})} · ${s.t === "all" ? "Karışık" : TOPICS[s.t]} · ${s.n} soru</span><div class="bar"><i style="width:${(s.avg * 10).toFixed(0)}%;background:${s.avg >= 7 ? "var(--ok)" : s.avg >= 5 ? "#f3d27a" : "var(--pink)"}"></i></div><span class="num">${s.avg.toFixed(1).replace(".", ",")} / 10</span></div>`).join("")}</div>` : ""}`;
+    return;
+  }
+  if (SIM.phase === "run") {
+    const q = SIM.qs[SIM.i], last = SIM.i === SIM.n - 1;
+    el.innerHTML = `<div class="card"><div class="simbar"><span>Soru ${SIM.i + 1} / ${SIM.n}</span><span id="simTimer" class="timer">${mmss(SIM.end - Date.now())}</span></div>
+      <div class="meta">${tag(q.f)}<span class="tag topic">${TOPICS[q.t]}</span></div>
+      <h2 class="q">${fmtQ(q.q)}</h2>
+      <label class="lbl" for="simAns">Cevabın</label>
+      <textarea id="simAns" rows="5" placeholder="Mülakattaymış gibi cevapla…">${esc(SIM.answers[SIM.i])}</textarea>
+      <div class="tools">${micBtn("sim")}</div>
+      <div class="actions two"><button class="big r0" id="simSkip">Bilmiyorum, geç</button><button class="big show" id="simNext">${last ? "Bitir ve değerlendir" : "Sonraki soru"}</button></div>
+      ${last ? "" : `<p class="hint"><button class="link" id="simEnd">Provayı şimdi bitir</button></p>`}</div>`;
+    tick(); return;
+  }
+  if (SIM.phase === "grading") { el.innerHTML = `<div class="card"><h2 class="q">Cevapların değerlendiriliyor…</h2><p>${SIM.n} cevabı okuyup karne hazırlıyor. Bu biraz sürebilir.</p></div>`; return; }
+  const yourAns = i => `<h3 class="lbl">Senin cevabın</h3><p class="pre">${esc(SIM.answers[i].trim() || "(cevap vermedin)")}</p><h3 class="lbl">Örnek cevap</h3>${fmt(SIM.qs[i].a)}`;
+  if (SIM.phase === "self") {
+    const all = SIM.self.every(x => x >= 0);
+    el.innerHTML = `<div class="card"><h2 class="q">Kendini değerlendir</h2>${SIM.err ? `<p class="err">${esc(SIM.err)}</p>` : ""}<p>Her soruda cevabını örnek cevapla karşılaştırıp işaretle.</p></div>
+      ${SIM.qs.map((q, i) => `<details class="res" open><summary>${tag(q.f)}<span>${inline(q.q.split("\n")[0])}</span></summary><div class="ans">${yourAns(i)}
+        <div class="actions">${[0, 1, 2].map(r => `<button class="big r${r}${SIM.self[i] === r ? " sug" : ""}" data-self="${i}:${r}">${["Bilmedim", "Zorlandım", "Bildim"][r]}</button>`).join("")}</div></div></details>`).join("")}
+      <div class="actions two"><button class="big show" id="selfDone" ${all ? "" : "disabled"}>${all ? "Sonucu kaydet" : "Tüm soruları işaretle"}</button><button class="big r0" id="simNew">Kaydetmeden çık</button></div>`;
+    return;
+  }
+  const res = SIM.res;
+  let head;
+  if (res) {
+    const pts = SIM.qs.map((q, i) => { const it = res.sorular.find(x => +x.no === i + 1) || {}; return {p: Math.max(0, Math.min(10, Math.round(+it.puan || 0))), y: it.yorum || "", e: it.eksik || ""}; });
+    const avg = pts.reduce((s, x) => s + x.p, 0) / pts.length;
+    head = `<div class="card"><span class="lbl">Prova karnen</span><div class="score">${avg.toFixed(1).replace(".", ",")}<small> / 10</small></div><p>${esc(res.genel || "")}</p><p class="hint">Sonuçlar çalışma ilerlemene işlendi: düşük puanlı sorular kartlarda daha sık çıkacak.</p></div>`;
+    el.innerHTML = head + SIM.qs.map((q, i) => `<details class="res"><summary><span class="pt p${scoreToRate(pts[i].p)}">${pts[i].p}/10</span><span>${inline(q.q.split("\n")[0])}</span></summary><div class="ans">${pts[i].y ? `<p>${esc(pts[i].y)}</p>` : ""}${pts[i].e ? `<p><b>Eksik:</b> ${esc(pts[i].e)}</p>` : ""}${yourAns(i)}</div></details>`).join("")
+      + `<div class="actions"><button class="big show" id="simNew">Yeni prova</button></div>`;
+  } else {
+    const cnt = [0, 1, 2].map(r => SIM.self.filter(x => x === r).length);
+    el.innerHTML = `<div class="card"><span class="lbl">Prova sonucun</span><div class="score">${cnt[2]}<small> / ${SIM.n} bildin</small></div><p>${cnt[1]} soruda zorlandın, ${cnt[0]} soruyu bilemedin. Sonuçlar çalışma ilerlemene işlendi.</p></div>
+      <div class="actions"><button class="big show" id="simNew">Yeni prova</button></div>`;
+  }
+}
+$("#sim").addEventListener("click", e => {
+  const t = e.target.closest("[data-simt]"), n = e.target.closest("[data-simn]"), sf = e.target.closest("[data-self]");
+  if (t) { SIM.t = t.dataset.simt; renderSim(); return; }
+  if (n) { SIM.n = +n.dataset.simn; renderSim(); return; }
+  if (sf) { const [i, r] = sf.dataset.self.split(":").map(Number); SIM.self[i] = r; renderSim(); return; }
+  const id = e.target.closest("button") && e.target.closest("button").id;
+  if (id === "simStart") startSim();
+  else if (id === "simSkip" || id === "simNext") {
+    if (id === "simSkip") SIM.answers[SIM.i] = "";
+    stopMic();
+    if (SIM.i < SIM.n - 1) { SIM.i++; renderSim(); } else finishSim();
+  }
+  else if (id === "simEnd") finishSim();
+  else if (id === "selfDone") {
+    SIM.qs.forEach((q, i) => applyRating(q, SIM.self[i]));
+    recordSim(SIM.self.reduce((s, r) => s + [2, 6, 10][r], 0) / SIM.n); save(); renderMeters();
+    SIM.res = null; SIM.phase = "done"; renderSim();
+  }
+  else if (id === "simNew") { SIM.phase = "setup"; renderSim(); }
+});
+$("#sim").addEventListener("input", e => { if (e.target.id === "simAns") SIM.answers[SIM.i] = e.target.value; });
+const LANGS = {js: "JavaScript", java: "Java", sql: "SQL"};
+let KV = {lang: "js", open: null}, RUN = {id: null};
+const newRun = id => ({id, busy: false, out: "", hint: false, sol: false, ai: null, aiBusy: false, aiErr: ""});
+const codeState = id => S.code[id] || (S.code[id] = {draft: null, solved: false, tries: 0});
+const showVal = v => { try { return v === undefined ? "undefined" : JSON.stringify(v); } catch (e) { return String(v); } };
+function markSolved(p) { const c = codeState(p.id); if (!c.solved) { c.solved = true; save(); } }
+
+function runJS(p, code) {
+  const harness = `
+;const __eq = (a, b) => { if (a === b) return true; if (typeof a === "number" && typeof b === "number") return Number.isNaN(a) && Number.isNaN(b); if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false; const ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every(k => Object.prototype.hasOwnProperty.call(b, k) && __eq(a[k], b[k])); };
+const __show = v => { try { return v === undefined ? "undefined" : typeof v === "function" ? "[fonksiyon]" : JSON.stringify(v); } catch (e) { return String(v); } };
+self.onmessage = e => {
+  const fn = typeof ${p.fn} === "function" ? ${p.fn} : null;
+  if (!fn) { postMessage({err: "${p.fn} adında bir fonksiyon bulunamadı. Fonksiyonun adını değiştirme."}); return; }
+  postMessage({out: e.data.map(t => { try { const r = fn(...structuredClone(t[0])); return {ok: __eq(r, t[1]), got: __show(r)}; } catch (err) { return {ok: false, got: "Hata: " + (err && err.message || err)}; } })});
+};`;
+  return new Promise(resolve => {
+    let w, url, done = false;
+    const finish = r => { if (done) return; done = true; clearTimeout(timer); try { w && w.terminate(); } catch (e) {} if (url) URL.revokeObjectURL(url); resolve(r); };
+    const timer = setTimeout(() => finish({err: "Süre aşıldı: kod 3 saniyede bitmedi. Sonsuz döngü olabilir."}), 3000);
+    try {
+      url = URL.createObjectURL(new Blob([code + "\n" + harness], {type: "text/javascript"}));
+      w = new Worker(url);
+      w.onmessage = e => finish(e.data);
+      w.onerror = e => { e.preventDefault && e.preventDefault(); finish({err: (e.message || "Kod çalıştırılamadı").replace(/^Uncaught /, "")}); };
+      w.postMessage(p.tests);
+    } catch (e) { finish({err: "Kod bu ortamda çalıştırılamadı. Yapay zekâya inceletebilirsin."}); }
+  });
+}
+
+let SQLP = null;
+function loadSQL() {
+  if (window.initSqlJs) return SQLP || (SQLP = window.initSqlJs());
+  if (SQLP) return SQLP;
+  SQLP = new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = "sql-asm.js";
+    s.onload = () => window.initSqlJs ? window.initSqlJs().then(res, rej) : rej(new Error("yok"));
+    s.onerror = () => rej(new Error("yüklenemedi"));
+    document.head.appendChild(s);
+  });
+  SQLP.catch(() => { SQLP = null; });
+  return SQLP;
+}
+const normRow = r => JSON.stringify(r.map(v => typeof v === "number" ? Math.round(v * 100) / 100 : v));
+function resTable(res, max) {
+  if (!res || !res.columns.length) return `<p class="hint">Sorgu sonuç döndürmedi.</p>`;
+  const rows = res.values.slice(0, max || 30);
+  return `<div class="scroll"><table class="grid rt"><thead><tr>${res.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${v === null ? "<i>NULL</i>" : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${res.values.length > rows.length ? `<p class="hint">İlk ${rows.length} satır gösteriliyor (toplam ${res.values.length}).</p>` : ""}`;
+}
+async function runSQL(p, code) {
+  let SQL;
+  try { SQL = await loadSQL(); } catch (e) { return {err: "SQL motoru yüklenemedi. Sayfayı yenileyip tekrar dene."}; }
+  const run = q => { const db = new SQL.Database(); try { db.run(SCHEMA); const r = db.exec(q); return r[r.length - 1] || {columns: [], values: []}; } finally { db.close(); } };
+  let got;
+  try { got = run(code); } catch (e) { return {err: "SQL hatası: " + e.message}; }
+  const exp = run(p.sol);
+  let ok = false, why = "";
+  if (got.columns.length !== exp.columns.length) why = `Beklenen ${exp.columns.length} sütun, senin sorgun ${got.columns.length} sütun döndürdü.`;
+  else if (got.values.length !== exp.values.length) why = `Beklenen ${exp.values.length} satır, senin sorgun ${got.values.length} satır döndürdü.`;
+  else {
+    const g = got.values.map(normRow), x = exp.values.map(normRow);
+    const sameSet = JSON.stringify(g.slice().sort()) === JSON.stringify(x.slice().sort());
+    if (!sameSet) why = "Satır sayısı doğru ama değerler farklı. Filtreni, JOIN'ini ve sütun sırasını kontrol et.";
+    else if (p.ordered && JSON.stringify(g) !== JSON.stringify(x)) why = "Değerler doğru ama sıralama farklı.";
+    else ok = true;
+  }
+  return {ok, why, got};
+}
+
+async function runCode() {
+  const p = CODE.find(c => c.id === KV.open), c = codeState(p.id), code = (c.draft ?? p.starter);
+  if (RUN.busy) return;
+  RUN.busy = true; RUN.out = `<p class="hint">Çalışıyor…</p>`; renderKod();
+  c.tries++;
+  if (p.lang === "js") {
+    const r = await runJS(p, code);
+    if (r.err) RUN.out = `<div class="runbox bad"><b>Hata</b><p class="pre">${esc(r.err)}</p></div>`;
+    else {
+      const pass = r.out.filter(x => x.ok).length, all = pass === r.out.length;
+      if (all) markSolved(p);
+      RUN.out = `<div class="runbox ${all ? "good" : "bad"}"><b>${all ? "Tüm testler geçti" : `${pass} / ${r.out.length} test geçti`}</b><ul class="tests">${r.out.map((x, i) => `<li class="${x.ok ? "ok" : "no"}"><span>${x.ok ? "Geçti" : "Kaldı"}</span><code>${esc(p.fn)}(${esc(showVal(p.tests[i][0]).slice(1, -1))})</code>${x.ok ? "" : `<div>Beklenen: <code>${esc(showVal(p.tests[i][1]))}</code> · Senin sonucun: <code>${esc(x.got)}</code></div>`}</li>`).join("")}</ul></div>`;
+    }
+  } else {
+    const r = await runSQL(p, code);
+    if (r.err) RUN.out = `<div class="runbox bad"><b>Hata</b><p class="pre">${esc(r.err)}</p></div>`;
+    else { if (r.ok) markSolved(p); RUN.out = `<div class="runbox ${r.ok ? "good" : "bad"}"><b>${r.ok ? "Doğru sonuç" : "Henüz değil"}</b>${r.why ? `<p>${esc(r.why)}</p>` : ""}<span class="lbl">Senin sorgunun sonucu</span>${resTable(r.got)}</div>`; }
+  }
+  RUN.busy = false; save(); if (RUN.id === p.id) renderKod();
+}
+async function reviewCode() {
+  const p = CODE.find(c => c.id === KV.open), code = (codeState(p.id).draft ?? p.starter).trim();
+  if (!sample || RUN.aiBusy) return;
+  RUN.aiBusy = true; RUN.aiErr = ""; RUN.ai = null; renderKod();
+  try {
+    const r = await sample(`Sen deneyimli bir yazılım mülakatçısısın. Junior seviyedeki bir adayın kodlama sorusuna yazdığı çözümü incele. Türkçe yaz; kısa, somut ve yapıcı ol. Kodu çalıştıramazsın, dikkatle okuyarak değerlendir.
+
+Dil: ${LANGS[p.lang]}
+Soru: ${p.title}
+${p.desc}
+
+Örnek doğru çözüm (tek doğru yol bu değil; farklı ama doğru çözümleri de kabul et):
+${p.sol}
+
+Adayın kodu:
+${code}
+
+Sadece şu biçimde geçerli bir JSON döndür, başka hiçbir şey yazma:
+{"puan": 0 ile 10 arasında tam sayı, "dogru_mu": kod soruyu doğru çözüyorsa true yoksa false, "ozet": "tek cümle", "sorunlar": ["hatalar ve atlanan durumlar; yoksa boş dizi"], "karmasiklik": "zaman ve bellek karmaşıklığı, tek satır", "iyilestirme": ["öneriler; yoksa boş dizi"]}`, {modelTier: "default", cache: false});
+    RUN.ai = parseJSON(r.text);
+    if (p.lang === "java" && RUN.ai.dogru_mu === true && +RUN.ai.puan >= 7) markSolved(p);
+  } catch (e) { RUN.aiErr = e && e.code ? aiErr(e) : "İnceleme okunamadı. Tekrar dene."; }
+  RUN.aiBusy = false; if (RUN.id === p.id) renderKod();
+}
+function aiReviewHtml() {
+  if (RUN.aiBusy) return `<div class="eval"><p>Kodun inceleniyor…</p></div>`;
+  if (RUN.aiErr) return `<p class="err">${esc(RUN.aiErr)}</p>`;
+  const r = RUN.ai; if (!r) return "";
+  const p = Math.max(0, Math.min(10, Math.round(+r.puan || 0)));
+  return `<div class="eval"><div class="score">${p}<small> / 10 · ${r.dogru_mu ? "Doğru çözüm" : "Henüz doğru değil"}</small></div><p>${esc(r.ozet || "")}</p>${listHtml("Sorunlar", r.sorunlar)}${r.karmasiklik ? `<h3>Karmaşıklık</h3><p>${esc(r.karmasiklik)}</p>` : ""}${listHtml("İyileştirme önerileri", r.iyilestirme)}</div>`;
+}
+const seedTables = () => Object.entries(SEED).map(([t, d]) => `<span class="lbl"><code>${t}</code></span>${resTable({columns: d.cols, values: d.rows}, 20)}`).join("");
+
+function renderKod() {
+  const el = $("#kod");
+  if (!KV.open) {
+    const list = CODE.filter(c => c.lang === KV.lang).sort((a, b) => b.f - a.f);
+    const solved = list.filter(c => codeState(c.id).solved).length;
+    el.innerHTML = `<div class="row">${Object.entries(LANGS).map(([k, v]) => `<button class="chip" data-kl="${k}" aria-pressed="${KV.lang === k}">${v}</button>`).join("")}</div>
+      <p class="sub">${solved} / ${list.length} problem çözüldü. ${KV.lang === "js" ? "Kodun sayfada çalıştırılıp testlerle kontrol edilir." : KV.lang === "sql" ? "Sorgun örnek bir veritabanında (SQLite) çalıştırılıp doğru sonuçla karşılaştırılır." : sample ? "Java tarayıcıda çalışmadığı için kodunu yapay zekâ okuyup değerlendirir." : "Java tarayıcıda çalışmadığı için kodunu örnek çözümle kendin karşılaştırırsın."}</p>
+      ${list.map(c => `<button class="prow" data-kopen="${c.id}"><span class="dot ${codeState(c.id).solved ? "s2" : ""}"></span>${tag(c.f)}<span>${esc(c.title)}</span>${codeState(c.id).solved ? `<span class="tag got">Çözüldü</span>` : ""}</button>`).join("")}`;
+    return;
+  }
+  const p = CODE.find(c => c.id === KV.open);
+  if (RUN.id !== p.id) RUN = newRun(p.id);
+  const c = codeState(p.id), code = c.draft ?? p.starter;
+  const canRun = p.lang !== "java";
+  el.innerHTML = `<button class="link" id="kBack">← Tüm problemler</button>
+    <article class="card"><div class="meta">${tag(p.f)}<span class="tag topic">${LANGS[p.lang]}</span>${c.solved ? `<span class="tag got">Çözüldü</span>` : ""}</div>
+    <h2 class="q">${esc(p.title)}</h2><p>${inline(p.desc)}</p>
+    ${p.lang === "sql" ? `<details class="tables"><summary>Tablolar ve örnek veri</summary><div class="ans">${seedTables()}</div></details>` : ""}
+    <label class="lbl" for="codeArea">${p.lang === "sql" ? "Sorgun" : "Kodun"}</label>
+    <textarea id="codeArea" class="code" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(code)}</textarea>
+    <div class="tools">
+      ${canRun ? `<button class="big show" id="kRun" ${RUN.busy ? "disabled" : ""}>${RUN.busy ? "Çalışıyor…" : "Çalıştır"}</button>` : ""}
+      ${sample ? `<button class="ai" id="kAI" ${RUN.aiBusy ? "disabled" : ""}>${RUN.aiBusy ? "İnceleniyor…" : "Yapay zekâ incelesin"}</button>` : ""}
+      ${p.lang === "java" && !sample && !c.solved ? `<button class="mic" id="kMark">Çözdüm olarak işaretle</button>` : ""}
+      <button class="mic" id="kHint">${RUN.hint ? "İpucunu gizle" : "İpucu"}</button>
+      <button class="mic" id="kSol">${RUN.sol ? "Çözümü gizle" : "Çözümü göster"}</button>
+      <button class="link" id="kReset">Başa al</button>
+    </div>
+    ${RUN.hint ? `<div class="eval"><h3>İpucu</h3><p>${inline(p.hint)}</p></div>` : ""}
+    <div id="kOut" aria-live="polite">${RUN.out}</div>
+    ${aiReviewHtml()}
+    ${RUN.sol ? `<div class="ans"><h3 class="lbl">Örnek çözüm</h3><pre><code>${esc(p.sol)}</code></pre></div>` : ""}
+    </article>`;
+}
+$("#kod").addEventListener("click", e => {
+  const l = e.target.closest("[data-kl]"), o = e.target.closest("[data-kopen]");
+  if (l) { KV.lang = l.dataset.kl; renderKod(); return; }
+  if (o) { KV.open = o.dataset.kopen; renderKod(); window.scrollTo(0, 0); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  const p = KV.open && CODE.find(c => c.id === KV.open);
+  if (b.id === "kBack") { KV.open = null; renderKod(); }
+  else if (b.id === "kRun") runCode();
+  else if (b.id === "kAI") reviewCode();
+  else if (b.id === "kHint") { RUN.hint = !RUN.hint; renderKod(); }
+  else if (b.id === "kSol") { RUN.sol = !RUN.sol; renderKod(); }
+  else if (b.id === "kMark" && p) { markSolved(p); renderKod(); }
+  else if (b.id === "kReset" && p) { codeState(p.id).draft = null; save(); RUN.out = ""; renderKod(); }
+});
+$("#kod").addEventListener("input", e => { if (e.target.id === "codeArea" && KV.open) { codeState(KV.open).draft = e.target.value; save(); } });
+$("#kod").addEventListener("keydown", e => {
+  if (e.target.id !== "codeArea" || e.key !== "Tab" || e.shiftKey) return;
+  e.preventDefault();
+  const t = e.target, s = t.selectionStart, en = t.selectionEnd;
+  t.value = t.value.slice(0, s) + "  " + t.value.slice(en); t.selectionStart = t.selectionEnd = s + 2;
+  codeState(KV.open).draft = t.value; save();
+});
+let confirmReset = false;
+function renderProg() {
+  const must = Q.filter(q => q.f === 3), mustOk = must.filter(q => status(q.id) === 2).length;
+  const rows = Object.entries(TOPICS).map(([t, name]) => {
+    const st = tierStats(Q.filter(q => q.t === t));
+    return `<tr><td>${name}</td>${st.map(s => `<td>${s.ok} / ${s.total}</td>`).join("")}</tr>`;
+  }).join("");
+  const askedList = Q.filter(q => S.asked[q.id]).sort((a, b) => S.asked[b.id] - S.asked[a.id] || b.f - a.f);
+  const weak = Q.filter(q => status(q.id) === 0).sort((a, b) => b.f - a.f);
+  $("#prog").innerHTML = `
+  <div class="sec"><div class="big-stat">%${must.length ? Math.round(mustOk / must.length * 100) : 0}</div>
+    <p class="sub" style="margin-top:6px">"Mutlaka çıkar" sorularının ${mustOk} / ${must.length} tanesini öğrendin. Önce bu sayıyı yükselt.</p>
+    ${tierStats(Q).map(s => `<div class="m"><span>${tag(s.f)}</span>${bar(s)}<span class="num">${s.ok} / ${s.total}</span></div>`).join("")}${legend}</div>
+  <div class="sec"><h2>Konu × sıklık (öğrenilen / toplam)</h2>
+    <div class="scroll"><table class="grid"><thead><tr><th>Konu</th><th>Mutlaka</th><th>Sık</th><th>Ara sıra</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="sec"><h2>Zayıf noktaların (${weak.length})</h2>
+    ${weak.length ? weak.map(q => `<details><summary>${tag(q.f)}<span>${inline(q.q.split("\n")[0])} <span class="num">· ${TOPICS[q.t]}</span></span></summary><div class="ans">${fmt(q.a)}</div></details>`).join("") : `<p class="empty">Son cevabında "Bilmedim" dediğin soru yok.</p>`}</div>
+  <div class="sec"><h2>Mülakatta bana sorulanlar (${askedList.length})</h2>
+    ${askedList.length ? askedList.map(q => `<details><summary>${tag(q.f)}<span>${inline(q.q.split("\n")[0])} <span class="num">· ${TOPICS[q.t]}</span> ${gotTag(q.id)}</span></summary><div class="ans">${fmt(q.a)}${askRow(q.id)}</div></details>`).join("") : `<p class="empty">Henüz işaretlediğin soru yok. Bir mülakattan sonra sorulan soruları kartta veya listede "Bu soru bana mülakatta soruldu" ile işaretle; burada en çok sorulandan aza doğru birikir.</p>`}</div>
+  <div class="sec">${confirmReset
+    ? `<p>Çalışma ilerlemen silinecek (mülakat işaretlerin, kendi soruların ve prova geçmişin kalır). Emin misin?</p><div class="row"><button class="reset danger" id="doReset">Evet, sıfırla</button><button class="reset" id="noReset">Vazgeç</button></div>`
+    : `<button class="reset" id="askReset">İlerlemeyi sıfırla</button>`}</div>`;
+}
+$("#prog").addEventListener("click", e => {
+  if (e.target.closest("#askReset")) { confirmReset = true; renderProg(); }
+  else if (e.target.closest("#noReset")) { confirmReset = false; renderProg(); }
+  else if (e.target.closest("#doReset")) { S.n = 0; S.c = {}; save(); confirmReset = false; cur = null; session = 0; renderAll(); }
+});
+const VIEWS = ["calis", "mulakat", "kod", "liste", "ilerleme"];
+let view = "calis";
+function setView(v) {
+  if (!VIEWS.includes(v)) v = "calis";
+  if (v !== view) stopMic();
+  view = v;
+  for (const k of VIEWS) { $("#v-" + k).hidden = k !== v; $("#t-" + k).setAttribute("aria-selected", k === v); }
+  if (v === "liste") renderList(); if (v === "ilerleme") renderProg(); if (v === "mulakat") renderSim(); if (v === "kod") renderKod(); if (v === "calis") renderCard();
+  const showFilters = v === "calis" || v === "liste";
+  $("#fTopic").hidden = !showFilters; $("#fFreq").hidden = !showFilters; $("#fSrc").hidden = !showFilters;
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { location.hash = b.dataset.v; setView(b.dataset.v); } });
+window.addEventListener("hashchange", () => setView(location.hash.slice(1)));
+
+function renderAll() {
+  if (cur) cur = Q.find(q => q.id === cur.id) || null;
+  renderFilters(); renderCard(); renderMeters();
+  if (view === "liste") renderList(); if (view === "ilerleme") renderProg();
+  $("#sub").textContent = `Yazılım mülakatına hazırlık · JavaScript, React, Java ve SQL — ${Q.length} soru`;
+}
+renderAll();
+setView(location.hash.slice(1) || "calis");
+setSync("local0");
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  let rec = null, fFinal = () => {}, fPartial = () => {}, fState = () => {};
+  dict = {
+    onFinal: f => { fFinal = f; },
+    onPartial: f => { fPartial = f; },
+    onState: f => { fState = f; },
+    start: () => new Promise((res, rej) => {
+      try {
+        rec = new SR(); rec.lang = "tr-TR"; rec.continuous = true; rec.interimResults = true;
+        rec.onstart = () => { fState({state: "listening"}); res(); };
+        rec.onresult = e => {
+          let live = "";
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            const t = e.results[i][0].transcript;
+            if (e.results[i].isFinal) fFinal({text: t.trim()}); else live += t;
+          }
+          fPartial({text: live});
+        };
+        rec.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") rej({code: "not_granted"}); };
+        rec.onend = () => { rec = null; fState({state: "idle"}); };
+        rec.start();
+      } catch (err) { rej(err); }
+    }),
+    stop: () => { if (rec) rec.stop(); return Promise.resolve(); }
+  };
+  setupDict();
+  if (view === "calis") renderCard(); if (view === "mulakat") renderSim();
+}
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#install").hidden = false; });
+$("#install").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("#install").hidden = true; });
+window.addEventListener("appinstalled", () => { $("#install").hidden = true; });
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
