@@ -1,4 +1,4 @@
-const CACHE = "hired-v2";
+const CACHE = "hired-v3";
 const FILES = ["./", "index.html", "sql-asm.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
