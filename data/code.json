@@ -1,0 +1,509 @@
+[
+  {
+    "id": "js-c1",
+    "lang": "js",
+    "freq": 3,
+    "title": "Bir string'i ters çevir",
+    "fn": "reverseString",
+    "starter": "function reverseString(s) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`reverseString(s)` fonksiyonu verilen metni tersine çevirip döndürsün.\nÖrnek: `reverseString(\"merhaba\")` → `\"abahrem\"`",
+    "tests": [
+      [["merhaba"],"abahrem"],
+      [[""],""],
+      [["a"],"a"],
+      [["Java Script"],"tpircS avaJ"]
+    ],
+    "hint": "String'i karakter dizisine çevirip (`split`) ters çevirebilir (`reverse`) ve birleştirebilirsin (`join`). Ya da sondan başa giden bir for döngüsü kur.",
+    "sol": "function reverseString(s) {\n  return s.split(\"\").reverse().join(\"\");\n}\n\n// Döngüyle:\n// let out = \"\";\n// for (let i = s.length - 1; i >= 0; i--) out += s[i];\n// return out;"
+  },
+  {
+    "id": "js-c2",
+    "lang": "js",
+    "freq": 3,
+    "title": "Palindrom mu?",
+    "fn": "isPalindrome",
+    "starter": "function isPalindrome(s) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`isPalindrome(s)` metin tersten de aynı okunuyorsa `true`, değilse `false` döndürsün. Büyük/küçük harfi, boşlukları ve noktalama işaretlerini yok say.\nÖrnek: `isPalindrome(\"Ey Edip Adanada pide ye\")` → `true`",
+    "tests": [
+      [["kayak"],true],
+      [["merhaba"],false],
+      [["Ey Edip Adanada pide ye"],true],
+      [["A man, a plan, a canal: Panama"],true],
+      [[""],true]
+    ],
+    "hint": "Önce metni küçük harfe çevir ve harf/rakam dışındaki her şeyi `replace` ile sil. Sonra temizlenmiş metni tersiyle karşılaştır ya da iki uçtan ortaya doğru ilerleyen iki işaretçi kullan.",
+    "sol": "function isPalindrome(s) {\n  const t = s.toLocaleLowerCase(\"tr\").replace(/[^a-z0-9çğıöşü]/g, \"\");\n  return t === [...t].reverse().join(\"\");\n}"
+  },
+  {
+    "id": "js-c3",
+    "lang": "js",
+    "freq": 3,
+    "title": "FizzBuzz",
+    "fn": "fizzBuzz",
+    "starter": "function fizzBuzz(n) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`fizzBuzz(n)` 1'den n'e kadar olan sayılardan bir dizi döndürsün. 3'e bölünenlerin yerine `\"Fizz\"`, 5'e bölünenlerin yerine `\"Buzz\"`, ikisine de bölünenlerin yerine `\"FizzBuzz\"` yazılsın; diğerleri sayı olarak kalsın.\nÖrnek: `fizzBuzz(5)` → `[1, 2, \"Fizz\", 4, \"Buzz\"]`",
+    "tests": [
+      [[5],[1,2,"Fizz",4,"Buzz"]],
+      [[15],[1,2,"Fizz",4,"Buzz","Fizz",7,8,"Fizz","Buzz",11,"Fizz",13,14,"FizzBuzz"]],
+      [[0],[]]
+    ],
+    "hint": "15'e bölünme kontrolünü en başa koy; yoksa 15 önce 'Fizz' olarak yakalanır.",
+    "sol": "function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) out.push(\"FizzBuzz\");\n    else if (i % 3 === 0) out.push(\"Fizz\");\n    else if (i % 5 === 0) out.push(\"Buzz\");\n    else out.push(i);\n  }\n  return out;\n}"
+  },
+  {
+    "id": "js-c4",
+    "lang": "js",
+    "freq": 3,
+    "title": "İki sayının toplamı (Two Sum)",
+    "fn": "twoSum",
+    "starter": "function twoSum(nums, target) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`twoSum(nums, target)` toplamı `target` olan iki elemanın index'lerini `[i, j]` (i < j) olarak döndürsün. Çözüm yoksa `null` döndürsün.\nÖrnek: `twoSum([2, 7, 11, 15], 9)` → `[0, 1]`",
+    "tests": [
+      [[[2,7,11,15],9],[0,1]],
+      [[[3,2,4],6],[1,2]],
+      [[[3,3],6],[0,1]],
+      [[[1,2,3],100],null]
+    ],
+    "hint": "İç içe iki döngü O(n²) ile çalışır. Daha iyisi: diziyi bir kez gezerken gördüğün sayıları index'leriyle bir Map'e koy; her elemanda `target - sayı` Map'te var mı diye bak. Mülakatçılar genelde bu O(n) çözümü bekler.",
+    "sol": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return null;\n}"
+  },
+  {
+    "id": "js-c5",
+    "lang": "js",
+    "freq": 3,
+    "title": "Anagram mı?",
+    "fn": "isAnagram",
+    "starter": "function isAnagram(a, b) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`isAnagram(a, b)` iki metin aynı harflerden oluşuyorsa (sıraları farklı olabilir) `true` döndürsün. Büyük/küçük harfi ve boşlukları yok say.\nÖrnek: `isAnagram(\"listen\", \"silent\")` → `true`",
+    "tests": [
+      [["listen","silent"],true],
+      [["Dormitory","dirty room"],true],
+      [["abc","abd"],false],
+      [["aab","abb"],false]
+    ],
+    "hint": "İki metni de küçük harfe çevirip boşlukları sil, harflerini sıralayıp karşılaştır. Alternatif: bir nesnede harf sayılarını tutmak (O(n)).",
+    "sol": "function isAnagram(a, b) {\n  const norm = s => [...s.toLocaleLowerCase(\"tr\").replace(/\\s/g, \"\")].sort().join(\"\");\n  return norm(a) === norm(b);\n}"
+  },
+  {
+    "id": "js-c6",
+    "lang": "js",
+    "freq": 2,
+    "title": "En büyük sayıyı bul (Math.max olmadan)",
+    "fn": "findMax",
+    "starter": "function findMax(arr) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`findMax(arr)` dizideki en büyük sayıyı `Math.max` kullanmadan döndürsün. Dizi boşsa `null` döndürsün.\nÖrnek: `findMax([3, 9, 2])` → `9`",
+    "tests": [
+      [[[3,9,2]],9],
+      [[[-5,-2,-9]],-2],
+      [[[7]],7],
+      [[[]],null]
+    ],
+    "hint": "En büyüğü 0 ile başlatma; dizi tamamen negatifse yanlış sonuç verir. İlk elemanla başla.",
+    "sol": "function findMax(arr) {\n  if (arr.length === 0) return null;\n  let max = arr[0];\n  for (const x of arr) if (x > max) max = x;\n  return max;\n}"
+  },
+  {
+    "id": "js-c7",
+    "lang": "js",
+    "freq": 2,
+    "title": "Sesli harfleri say",
+    "fn": "countVowels",
+    "starter": "function countVowels(s) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`countVowels(s)` metindeki Türkçe sesli harflerin (a, e, ı, i, o, ö, u, ü) sayısını döndürsün. Büyük/küçük harf fark etmesin.\nÖrnek: `countVowels(\"merhaba\")` → `3`",
+    "tests": [
+      [["merhaba"],3],
+      [["JavaScript"],3],
+      [["xyz"],0],
+      [["ÖĞRENCİ"],3]
+    ],
+    "hint": "Türkçe karakterler için `toLocaleLowerCase(\"tr\")` kullan; düz `toLowerCase` 'İ' harfini doğru çevirmez.",
+    "sol": "function countVowels(s) {\n  let n = 0;\n  for (const ch of s.toLocaleLowerCase(\"tr\")) {\n    if (\"aeıioöuü\".includes(ch)) n++;\n  }\n  return n;\n}"
+  },
+  {
+    "id": "js-c8",
+    "lang": "js",
+    "freq": 2,
+    "title": "Tekrar eden elemanları kaldır",
+    "fn": "unique",
+    "starter": "function unique(arr) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`unique(arr)` tekrar eden elemanları kaldırılmış yeni bir dizi döndürsün; ilk görülme sırası korunsun.\nÖrnek: `unique([1, 2, 2, 3, 1])` → `[1, 2, 3]`",
+    "tests": [
+      [[[1,2,2,3,1]],[1,2,3]],
+      [[["a","b","a"]],["a","b"]],
+      [[[]],[]]
+    ],
+    "hint": "Set sadece benzersiz değer tutar ve ekleme sırasını korur.",
+    "sol": "function unique(arr) {\n  return [...new Set(arr)];\n}"
+  },
+  {
+    "id": "js-c9",
+    "lang": "js",
+    "freq": 2,
+    "title": "Fibonacci",
+    "fn": "fib",
+    "starter": "function fib(n) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`fib(n)` Fibonacci dizisinin n'inci elemanını döndürsün: `fib(0) = 0`, `fib(1) = 1`, sonrakiler önceki ikisinin toplamı.\nÖrnek: `fib(10)` → `55`",
+    "tests": [
+      [[0],0],
+      [[1],1],
+      [[10],55],
+      [[30],832040]
+    ],
+    "hint": "Düz özyineleme (recursion) çalışır ama üstel yavaştır. Son iki değeri tutan bir döngü O(n)'dir; mülakatta ikisini de anlatabilmek artı puan.",
+    "sol": "function fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}"
+  },
+  {
+    "id": "js-c10",
+    "lang": "js",
+    "freq": 2,
+    "title": "İç içe diziyi düzleştir",
+    "fn": "flatten",
+    "starter": "function flatten(arr) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`flatten(arr)` her derinlikteki iç içe dizileri tek seviyeli bir diziye çevirsin. `flat()` kullanma.\nÖrnek: `flatten([1, [2, [3, [4]]], 5])` → `[1, 2, 3, 4, 5]`",
+    "tests": [
+      [[[1,[2,[3,[4]]],5]],[1,2,3,4,5]],
+      [[[]],[]],
+      [[[[1],[2,3]]],[1,2,3]]
+    ],
+    "hint": "Her elemana bak: dizi ise fonksiyonu kendisiyle tekrar çağır (recursion), değilse sonuca ekle.",
+    "sol": "function flatten(arr) {\n  const out = [];\n  for (const x of arr) {\n    if (Array.isArray(x)) out.push(...flatten(x));\n    else out.push(x);\n  }\n  return out;\n}"
+  },
+  {
+    "id": "js-c11",
+    "lang": "js",
+    "freq": 2,
+    "title": "En sık geçen karakter",
+    "fn": "mostFrequent",
+    "starter": "function mostFrequent(s) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`mostFrequent(s)` metinde en çok geçen karakteri döndürsün. Eşitlik varsa metinde önce görüleni döndürsün.\nÖrnek: `mostFrequent(\"javascript\")` → `\"a\"`",
+    "tests": [
+      [["javascript"],"a"],
+      [["aabbb"],"b"],
+      [["abc"],"a"]
+    ],
+    "hint": "Önce bir nesnede ya da Map'te her karakterin sayısını tut, sonra metni baştan gezerek en büyük sayıya sahip karakteri bul.",
+    "sol": "function mostFrequent(s) {\n  const count = {};\n  for (const ch of s) count[ch] = (count[ch] || 0) + 1;\n  let best = \"\";\n  for (const ch of s) {\n    if (best === \"\" || count[ch] > count[best]) best = ch;\n  }\n  return best;\n}"
+  },
+  {
+    "id": "js-c12",
+    "lang": "js",
+    "freq": 2,
+    "title": "Kelimelerin ilk harfini büyüt",
+    "fn": "capitalize",
+    "starter": "function capitalize(s) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`capitalize(s)` metindeki her kelimenin ilk harfini büyük harfe çevirsin.\nÖrnek: `capitalize(\"merhaba dünya\")` → `\"Merhaba Dünya\"`",
+    "tests": [
+      [["merhaba dünya"],"Merhaba Dünya"],
+      [["java script öğren"],"Java Script Öğren"],
+      [[""],""]
+    ],
+    "hint": "`split(\" \")` ile kelimelere ayır, her kelimede `w[0].toLocaleUpperCase(\"tr\") + w.slice(1)` yap, sonra `join(\" \")`. Boş metni unutma.",
+    "sol": "function capitalize(s) {\n  return s.split(\" \")\n    .map(w => w ? w[0].toLocaleUpperCase(\"tr\") + w.slice(1) : w)\n    .join(\" \");\n}"
+  },
+  {
+    "id": "js-c13",
+    "lang": "js",
+    "freq": 2,
+    "title": "Parantezler dengeli mi?",
+    "fn": "isBalanced",
+    "starter": "function isBalanced(s) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`isBalanced(s)` metindeki `()`, `[]`, `{}` parantezleri doğru sırayla açılıp kapanıyorsa `true` döndürsün.\nÖrnek: `isBalanced(\"([]{})\")` → `true`, `isBalanced(\"([)]\")` → `false`",
+    "tests": [
+      [["([]{})"],true],
+      [["([)]"],false],
+      [["(("],false],
+      [[""],true],
+      [["{[()()]}"],true]
+    ],
+    "hint": "Klasik stack sorusu: açılan parantezi diziye `push` et; kapanan parantez gelince son açılanı `pop` et ve eşleşiyor mu bak. Sonda stack boş olmalı.",
+    "sol": "function isBalanced(s) {\n  const pairs = { \")\": \"(\", \"]\": \"[\", \"}\": \"{\" };\n  const stack = [];\n  for (const ch of s) {\n    if (\"([{\".includes(ch)) stack.push(ch);\n    else if (pairs[ch] && stack.pop() !== pairs[ch]) return false;\n  }\n  return stack.length === 0;\n}"
+  },
+  {
+    "id": "js-c14",
+    "lang": "js",
+    "freq": 1,
+    "title": "Diziyi parçalara böl",
+    "fn": "chunk",
+    "starter": "function chunk(arr, size) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`chunk(arr, size)` diziyi `size` uzunluğunda parçalara bölsün; son parça daha kısa olabilir.\nÖrnek: `chunk([1, 2, 3, 4, 5], 2)` → `[[1, 2], [3, 4], [5]]`",
+    "tests": [
+      [[[1,2,3,4,5],2],[[1,2],[3,4],[5]]],
+      [[[1,2,3],3],[[1,2,3]]],
+      [[[],2],[]]
+    ],
+    "hint": "`i`'yi her turda `size` kadar artıran bir döngüde `slice(i, i + size)` kullan.",
+    "sol": "function chunk(arr, size) {\n  const out = [];\n  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));\n  return out;\n}"
+  },
+  {
+    "id": "js-c15",
+    "lang": "js",
+    "freq": 1,
+    "title": "Eksik sayıyı bul",
+    "fn": "missingNumber",
+    "starter": "function missingNumber(arr) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "Dizi 1'den n'e kadar olan sayıları içeriyor ama biri eksik (sıra karışık olabilir). `missingNumber(arr)` eksik sayıyı döndürsün.\nÖrnek: `missingNumber([1, 2, 4, 5])` → `3`",
+    "tests": [
+      [[[1,2,4,5]],3],
+      [[[2,3,1,5]],4],
+      [[[1]],2],
+      [[[2]],1]
+    ],
+    "hint": "1'den n'e kadar toplam `n * (n + 1) / 2`'dir. Burada n = dizi uzunluğu + 1. Beklenen toplamdan dizinin toplamını çıkar.",
+    "sol": "function missingNumber(arr) {\n  const n = arr.length + 1;\n  const expected = n * (n + 1) / 2;\n  return expected - arr.reduce((s, x) => s + x, 0);\n}"
+  },
+  {
+    "id": "js-c16",
+    "lang": "js",
+    "freq": 2,
+    "title": "Nesne dizisini grupla",
+    "fn": "groupBy",
+    "starter": "function groupBy(list, key) {\n  // kodunu buraya yaz\n}\n",
+    "desc": "`groupBy(list, key)` nesne dizisini verilen alana göre gruplasın: her değer bir anahtar, karşılığı o değere sahip nesnelerin dizisi.\nÖrnek: `groupBy([{ad: \"Ali\", sehir: \"İzmir\"}, {ad: \"Can\", sehir: \"İzmir\"}], \"sehir\")` → `{ \"İzmir\": [{...}, {...}] }`",
+    "tests": [
+      [[[{"ad":"Ali","sehir":"İzmir"},{"ad":"Ayşe","sehir":"Ankara"},{"ad":"Can","sehir":"İzmir"}],"sehir"],{"İzmir":[{"ad":"Ali","sehir":"İzmir"},{"ad":"Can","sehir":"İzmir"}],"Ankara":[{"ad":"Ayşe","sehir":"Ankara"}]}],
+      [[[],"sehir"],{}]
+    ],
+    "hint": "`reduce` ile boş bir nesneden başla; her elemanda `acc[item[key]]` yoksa boş dizi oluştur, sonra elemanı ekle.",
+    "sol": "function groupBy(list, key) {\n  return list.reduce((acc, item) => {\n    (acc[item[key]] ||= []).push(item);\n    return acc;\n  }, {});\n}"
+  },
+  {
+    "id": "java-c1",
+    "lang": "java",
+    "freq": 3,
+    "title": "Bir string'i ters çevir",
+    "desc": "`reverse(String s)` metodu verilen metni tersine çevirip döndürsün. Hem `StringBuilder` ile hem de döngüyle yazmayı dene.",
+    "starter": "public class Cozum {\n    public static String reverse(String s) {\n        // kodunu buraya yaz\n        return \"\";\n    }\n}\n",
+    "hint": "`new StringBuilder(s).reverse().toString()` tek satırlık çözüm. Mülakatçı döngüyle de isteyebilir: `char[]` üzerinde sondan başa git.",
+    "sol": "public static String reverse(String s) {\n    return new StringBuilder(s).reverse().toString();\n}\n\n// Döngüyle:\npublic static String reverseLoop(String s) {\n    char[] c = s.toCharArray();\n    for (int i = 0, j = c.length - 1; i < j; i++, j--) {\n        char tmp = c[i]; c[i] = c[j]; c[j] = tmp;\n    }\n    return new String(c);\n}"
+  },
+  {
+    "id": "java-c2",
+    "lang": "java",
+    "freq": 3,
+    "title": "Palindrom mu?",
+    "desc": "`isPalindrome(String s)` metin tersten de aynı okunuyorsa `true` döndürsün. Büyük/küçük harfi, boşlukları ve noktalama işaretlerini yok say.",
+    "starter": "public class Cozum {\n    public static boolean isPalindrome(String s) {\n        // kodunu buraya yaz\n        return false;\n    }\n}\n",
+    "hint": "Önce temizle: küçük harfe çevir, harf ve rakam dışındakileri `replaceAll` ile sil. Sonra iki işaretçiyle (baştan ve sondan) ortaya doğru karşılaştır.",
+    "sol": "public static boolean isPalindrome(String s) {\n    String t = s.toLowerCase().replaceAll(\"[^\\\\p{L}\\\\p{N}]\", \"\");\n    int i = 0, j = t.length() - 1;\n    while (i < j) {\n        if (t.charAt(i++) != t.charAt(j--)) return false;\n    }\n    return true;\n}"
+  },
+  {
+    "id": "java-c3",
+    "lang": "java",
+    "freq": 3,
+    "title": "FizzBuzz",
+    "desc": "1'den 100'e kadar sayıları yazdır. 3'e bölünenler için \"Fizz\", 5'e bölünenler için \"Buzz\", ikisine de bölünenler için \"FizzBuzz\" yazdır.",
+    "starter": "public class Cozum {\n    public static void main(String[] args) {\n        // kodunu buraya yaz\n    }\n}\n",
+    "hint": "15'e bölünme kontrolü en başta olmalı.",
+    "sol": "public static void main(String[] args) {\n    for (int i = 1; i <= 100; i++) {\n        if (i % 15 == 0) System.out.println(\"FizzBuzz\");\n        else if (i % 3 == 0) System.out.println(\"Fizz\");\n        else if (i % 5 == 0) System.out.println(\"Buzz\");\n        else System.out.println(i);\n    }\n}"
+  },
+  {
+    "id": "java-c4",
+    "lang": "java",
+    "freq": 3,
+    "title": "İki sayının toplamı (Two Sum)",
+    "desc": "`twoSum(int[] nums, int target)` toplamı `target` olan iki elemanın index'lerini dizi olarak döndürsün. Çözüm yoksa boş dizi döndürsün. O(n) çözüm bekleniyor.",
+    "starter": "import java.util.*;\n\npublic class Cozum {\n    public static int[] twoSum(int[] nums, int target) {\n        // kodunu buraya yaz\n        return new int[0];\n    }\n}\n",
+    "hint": "Diziyi gezerken her sayıyı index'iyle bir `HashMap<Integer, Integer>`'a koy; her adımda `target - nums[i]` map'te var mı diye bak.",
+    "sol": "public static int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        Integer j = seen.get(target - nums[i]);\n        if (j != null) return new int[]{j, i};\n        seen.put(nums[i], i);\n    }\n    return new int[0];\n}"
+  },
+  {
+    "id": "java-c5",
+    "lang": "java",
+    "freq": 2,
+    "title": "Karakter frekansı",
+    "desc": "`charCount(String s)` metindeki her karakterin kaç kez geçtiğini `Map<Character, Integer>` olarak döndürsün. Boşlukları sayma.",
+    "starter": "import java.util.*;\n\npublic class Cozum {\n    public static Map<Character, Integer> charCount(String s) {\n        // kodunu buraya yaz\n        return new HashMap<>();\n    }\n}\n",
+    "hint": "`map.merge(c, 1, Integer::sum)` hem ilk eklemeyi hem artırmayı tek satırda yapar. Sıra önemliyse `LinkedHashMap` kullan.",
+    "sol": "public static Map<Character, Integer> charCount(String s) {\n    Map<Character, Integer> map = new LinkedHashMap<>();\n    for (char c : s.toCharArray()) {\n        if (c == ' ') continue;\n        map.merge(c, 1, Integer::sum);\n    }\n    return map;\n}"
+  },
+  {
+    "id": "java-c6",
+    "lang": "java",
+    "freq": 2,
+    "title": "İkinci en büyük sayı",
+    "desc": "`secondLargest(int[] arr)` dizideki ikinci en büyük farklı sayıyı döndürsün. Böyle bir sayı yoksa `IllegalArgumentException` fırlatsın. Diziyi sıralamadan, tek geçişte çöz.",
+    "starter": "public class Cozum {\n    public static int secondLargest(int[] arr) {\n        // kodunu buraya yaz\n        return 0;\n    }\n}\n",
+    "hint": "İki değişken tut: `first` ve `second`. Daha büyük bir sayı gelince `second = first; first = x;`. Eşit sayıları atla.",
+    "sol": "public static int secondLargest(int[] arr) {\n    Integer first = null, second = null;\n    for (int x : arr) {\n        if (first == null || x > first) { second = first; first = x; }\n        else if (x != first && (second == null || x > second)) second = x;\n    }\n    if (second == null) throw new IllegalArgumentException(\"İkinci en büyük sayı yok\");\n    return second;\n}"
+  },
+  {
+    "id": "java-c7",
+    "lang": "java",
+    "freq": 2,
+    "title": "Stream ile filtrele ve sırala",
+    "desc": "`record Student(String name, int grade)` var. `passedNames(List<Student> list)` notu 50 ve üzeri olanların isimlerini, notu yüksekten düşüğe sıralı bir liste olarak döndürsün. Stream API kullan.",
+    "starter": "import java.util.*;\n\npublic class Cozum {\n    record Student(String name, int grade) {}\n\n    public static List<String> passedNames(List<Student> list) {\n        // kodunu buraya yaz\n        return List.of();\n    }\n}\n",
+    "hint": "`filter` → `sorted(Comparator.comparingInt(Student::grade).reversed())` → `map(Student::name)` → `toList()`.",
+    "sol": "public static List<String> passedNames(List<Student> list) {\n    return list.stream()\n        .filter(s -> s.grade() >= 50)\n        .sorted(Comparator.comparingInt(Student::grade).reversed())\n        .map(Student::name)\n        .toList();\n}"
+  },
+  {
+    "id": "java-c8",
+    "lang": "java",
+    "freq": 2,
+    "title": "Faktöriyel",
+    "desc": "`factorial(int n)` n! değerini `long` olarak döndürsün. Negatif sayıda `IllegalArgumentException` fırlatsın. Önce döngüyle, sonra özyinelemeyle yaz.",
+    "starter": "public class Cozum {\n    public static long factorial(int n) {\n        // kodunu buraya yaz\n        return 0;\n    }\n}\n",
+    "hint": "0! = 1. `long` 20!'e kadar taşmadan tutar; daha büyükleri için `BigInteger` gerekir. Mülakatta bu sınırdan bahsetmek artı puan.",
+    "sol": "public static long factorial(int n) {\n    if (n < 0) throw new IllegalArgumentException(\"n negatif olamaz\");\n    long result = 1;\n    for (int i = 2; i <= n; i++) result *= i;\n    return result;\n}\n\n// Özyinelemeyle:\npublic static long factorialRec(int n) {\n    if (n < 0) throw new IllegalArgumentException(\"n negatif olamaz\");\n    return n <= 1 ? 1 : n * factorialRec(n - 1);\n}"
+  },
+  {
+    "id": "java-c9",
+    "lang": "java",
+    "freq": 2,
+    "title": "Encapsulation ile bir POJO yaz",
+    "desc": "`id`, `name` ve `email` alanları olan bir `Student` sınıfı yaz: alanlar private, constructor, getter/setter'lar, `id`'ye göre `equals` ve `hashCode`, okunur bir `toString`. Setter'da boş isme izin verme.",
+    "starter": "import java.util.Objects;\n\npublic class Student {\n    // kodunu buraya yaz\n}\n",
+    "hint": "equals'ta önce `this == o`, sonra tip kontrolü, sonra alan karşılaştırması. hashCode'u equals'la aynı alanla (`Objects.hash(id)`) yaz.",
+    "sol": "public class Student {\n    private final long id;\n    private String name;\n    private String email;\n\n    public Student(long id, String name, String email) {\n        this.id = id;\n        setName(name);\n        this.email = email;\n    }\n\n    public long getId() { return id; }\n    public String getName() { return name; }\n    public String getEmail() { return email; }\n\n    public void setName(String name) {\n        if (name == null || name.isBlank()) throw new IllegalArgumentException(\"İsim boş olamaz\");\n        this.name = name;\n    }\n    public void setEmail(String email) { this.email = email; }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Student)) return false;\n        return id == ((Student) o).id;\n    }\n\n    @Override\n    public int hashCode() { return Objects.hash(id); }\n\n    @Override\n    public String toString() { return \"Student{id=\" + id + \", name='\" + name + \"', email='\" + email + \"'}\"; }\n}"
+  },
+  {
+    "id": "java-c10",
+    "lang": "java",
+    "freq": 1,
+    "title": "Thread-safe Singleton",
+    "desc": "`AppConfig` adında, uygulama boyunca tek bir örneği olan ve çok thread'li ortamda güvenli bir singleton sınıf yaz.",
+    "starter": "public class AppConfig {\n    // kodunu buraya yaz\n}\n",
+    "hint": "En temiz iki yol: holder idiom (örneği iç static sınıfta tutmak) ya da `enum` singleton. Double-checked locking'de alanın `volatile` olması şart.",
+    "sol": "public class AppConfig {\n    private AppConfig() { }\n\n    private static class Holder {\n        private static final AppConfig INSTANCE = new AppConfig();\n    }\n\n    public static AppConfig getInstance() {\n        return Holder.INSTANCE;\n    }\n}\n\n// Alternatif: public enum AppConfig { INSTANCE; }"
+  },
+  {
+    "id": "java-c11",
+    "lang": "java",
+    "freq": 2,
+    "title": "Listedeki tekrarları kaldır",
+    "desc": "`removeDuplicates(List<Integer> list)` tekrar eden elemanları kaldırılmış yeni bir liste döndürsün; ilk görülme sırası korunsun. Orijinal liste değişmesin.",
+    "starter": "import java.util.*;\n\npublic class Cozum {\n    public static List<Integer> removeDuplicates(List<Integer> list) {\n        // kodunu buraya yaz\n        return new ArrayList<>();\n    }\n}\n",
+    "hint": "`HashSet` sırayı korumaz, `LinkedHashSet` korur. Stream ile `distinct()` de olur.",
+    "sol": "public static List<Integer> removeDuplicates(List<Integer> list) {\n    return new ArrayList<>(new LinkedHashSet<>(list));\n}\n\n// Stream ile: return list.stream().distinct().toList();"
+  },
+  {
+    "id": "java-c12",
+    "lang": "java",
+    "freq": 2,
+    "title": "Spring: id ile öğrenci getiren endpoint",
+    "desc": "`GET /students/{id}` endpoint'ini yaz. `StudentService`'in `Optional<Student> findById(Long id)` metodu var. Öğrenci varsa 200 ile döndür, yoksa 404 dönsün. Constructor injection kullan.",
+    "starter": "@RestController\n@RequestMapping(\"/students\")\npublic class StudentController {\n    // kodunu buraya yaz\n}\n",
+    "hint": "`@GetMapping(\"/{id}\")` ve `@PathVariable`. `ResponseEntity.ok(...)` ve `ResponseEntity.notFound().build()`; ya da özel bir exception fırlatıp `@ControllerAdvice`'ta 404'e çevir.",
+    "sol": "@RestController\n@RequestMapping(\"/students\")\npublic class StudentController {\n    private final StudentService studentService;\n\n    public StudentController(StudentService studentService) {\n        this.studentService = studentService;\n    }\n\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<Student> getById(@PathVariable Long id) {\n        return studentService.findById(id)\n            .map(ResponseEntity::ok)\n            .orElse(ResponseEntity.notFound().build());\n    }\n}"
+  },
+  {
+    "id": "sql-c1",
+    "lang": "sql",
+    "freq": 3,
+    "ordered": true,
+    "title": "Filtrele ve sırala",
+    "desc": "Maaşı 40.000'den fazla olan çalışanların adını ve maaşını, maaşa göre büyükten küçüğe listele.",
+    "hint": "`WHERE` ile filtrele, `ORDER BY ... DESC` ile sırala.",
+    "sol": "SELECT ad, maas\nFROM calisan\nWHERE maas > 40000\nORDER BY maas DESC;"
+  },
+  {
+    "id": "sql-c2",
+    "lang": "sql",
+    "freq": 3,
+    "title": "İkinci en yüksek maaş",
+    "desc": "Çalışanlar arasındaki ikinci en yüksek maaşı tek bir değer olarak bul.",
+    "hint": "En yüksek maaştan küçük olanların en yükseği. Alt sorgu ya da `LIMIT 1 OFFSET 1` kullanabilirsin.",
+    "sol": "SELECT MAX(maas)\nFROM calisan\nWHERE maas < (SELECT MAX(maas) FROM calisan);"
+  },
+  {
+    "id": "sql-c3",
+    "lang": "sql",
+    "freq": 3,
+    "title": "Departman başına çalışan sayısı",
+    "desc": "Her departmanın adını ve çalışan sayısını listele. Çalışanı olmayan departmanlar da 0 ile görünsün.",
+    "hint": "Departmandan başlayıp `LEFT JOIN` yap ve `COUNT(c.id)` kullan; `COUNT(*)` boş departmanı 1 sayar.",
+    "sol": "SELECT d.ad, COUNT(c.id) AS calisan_sayisi\nFROM departman d\nLEFT JOIN calisan c ON c.departman_id = d.id\nGROUP BY d.id, d.ad;"
+  },
+  {
+    "id": "sql-c4",
+    "lang": "sql",
+    "freq": 3,
+    "title": "Hiç sipariş vermemiş müşteriler",
+    "desc": "Hiç siparişi olmayan müşterilerin adlarını listele.",
+    "hint": "`LEFT JOIN` yapıp sağ tarafı `NULL` kalanları al ya da `NOT EXISTS` kullan.",
+    "sol": "SELECT m.ad\nFROM musteri m\nLEFT JOIN siparis s ON s.musteri_id = m.id\nWHERE s.id IS NULL;"
+  },
+  {
+    "id": "sql-c5",
+    "lang": "sql",
+    "freq": 3,
+    "title": "Çalışan ve yöneticisi (self join)",
+    "desc": "Her çalışanın adını ve yöneticisinin adını listele. Yöneticisi olmayanlarda yönetici `NULL` görünsün.",
+    "hint": "`calisan` tablosunu kendisiyle `LEFT JOIN` et: `c.yonetici_id = y.id`.",
+    "sol": "SELECT c.ad AS calisan, y.ad AS yonetici\nFROM calisan c\nLEFT JOIN calisan y ON c.yonetici_id = y.id;"
+  },
+  {
+    "id": "sql-c6",
+    "lang": "sql",
+    "freq": 2,
+    "title": "Ortalaması yüksek departmanlar",
+    "desc": "Ortalama maaşı 40.000'den yüksek olan departmanların adını ve ortalama maaşını listele.",
+    "hint": "Gruplardan sonra filtrelemek için `WHERE` değil `HAVING` kullanılır.",
+    "sol": "SELECT d.ad, AVG(c.maas) AS ortalama\nFROM calisan c\nJOIN departman d ON d.id = c.departman_id\nGROUP BY d.id, d.ad\nHAVING AVG(c.maas) > 40000;"
+  },
+  {
+    "id": "sql-c7",
+    "lang": "sql",
+    "freq": 2,
+    "ordered": true,
+    "title": "Müşterilerin toplam harcaması",
+    "desc": "Sipariş vermiş her müşterinin adını ve toplam sipariş tutarını, toplamı büyükten küçüğe sıralı listele.",
+    "hint": "`JOIN`, `SUM(tutar)`, `GROUP BY` ve `ORDER BY toplam DESC`.",
+    "sol": "SELECT m.ad, SUM(s.tutar) AS toplam\nFROM musteri m\nJOIN siparis s ON s.musteri_id = m.id\nGROUP BY m.id, m.ad\nORDER BY toplam DESC;"
+  },
+  {
+    "id": "sql-c8",
+    "lang": "sql",
+    "freq": 2,
+    "title": "Her departmanın en yüksek maaşlısı",
+    "desc": "Her departmanda en yüksek maaşı alan çalışanı departman adı, çalışan adı ve maaşıyla listele.",
+    "hint": "Correlated subquery ile departmanın `MAX(maas)`'ına eşit olanları seç ya da `RANK() OVER (PARTITION BY departman_id ORDER BY maas DESC)` kullan.",
+    "sol": "SELECT d.ad AS departman, c.ad, c.maas\nFROM calisan c\nJOIN departman d ON d.id = c.departman_id\nWHERE c.maas = (\n  SELECT MAX(maas) FROM calisan c2\n  WHERE c2.departman_id = c.departman_id\n);"
+  },
+  {
+    "id": "sql-c9",
+    "lang": "sql",
+    "freq": 2,
+    "title": "Yöneticisinden fazla kazananlar",
+    "desc": "Yöneticisinden daha fazla maaş alan çalışanların adlarını listele.",
+    "hint": "Self join yapıp `c.maas > y.maas` koşulunu ekle.",
+    "sol": "SELECT c.ad\nFROM calisan c\nJOIN calisan y ON c.yonetici_id = y.id\nWHERE c.maas > y.maas;"
+  },
+  {
+    "id": "sql-c10",
+    "lang": "sql",
+    "freq": 2,
+    "ordered": true,
+    "title": "Maaş sıralaması (window function)",
+    "desc": "Tüm çalışanların adını, maaşını ve `DENSE_RANK` ile hesaplanmış maaş sırasını, maaşa göre büyükten küçüğe listele.",
+    "hint": "`DENSE_RANK() OVER (ORDER BY maas DESC)`.",
+    "sol": "SELECT ad, maas,\n  DENSE_RANK() OVER (ORDER BY maas DESC) AS sira\nFROM calisan\nORDER BY maas DESC;"
+  },
+  {
+    "id": "sql-c11",
+    "lang": "sql",
+    "freq": 2,
+    "title": "Birden fazla müşterisi olan şehirler",
+    "desc": "Birden fazla müşterinin yaşadığı şehirleri ve o şehirdeki müşteri sayısını listele.",
+    "hint": "`GROUP BY sehir` ve `HAVING COUNT(*) > 1`.",
+    "sol": "SELECT sehir, COUNT(*) AS musteri_sayisi\nFROM musteri\nGROUP BY sehir\nHAVING COUNT(*) > 1;"
+  },
+  {
+    "id": "sql-c12",
+    "lang": "sql",
+    "freq": 1,
+    "ordered": true,
+    "title": "Aylık sipariş toplamı",
+    "desc": "Her ay için toplam sipariş tutarını listele. Ay `YYYY-AA` biçiminde olsun (örnek: `2026-03`), aylar eskiden yeniye sıralansın.",
+    "hint": "Tarih metin olarak tutuluyor: `substr(tarih, 1, 7)` ayı verir (SQLite). Diğer veritabanlarında `DATE_FORMAT` veya `TO_CHAR` kullanılır.",
+    "sol": "SELECT substr(tarih, 1, 7) AS ay, SUM(tutar) AS toplam\nFROM siparis\nGROUP BY ay\nORDER BY ay;"
+  },
+  {
+    "id": "sql-c13",
+    "lang": "sql",
+    "freq": 2,
+    "title": "Departmanı olmayan çalışanlar",
+    "desc": "Herhangi bir departmana atanmamış çalışanların adlarını listele.",
+    "hint": "`NULL` ile `=` karşılaştırması çalışmaz.",
+    "sol": "SELECT ad\nFROM calisan\nWHERE departman_id IS NULL;"
+  }
+]

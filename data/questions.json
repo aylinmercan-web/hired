@@ -1,0 +1,1872 @@
+[
+  {
+    "id": "js-1",
+    "topic": "js",
+    "freq": 3,
+    "question": "var, let ve const arasındaki fark nedir?",
+    "answer": "`var` fonksiyon kapsamlıdır, hoisting'de `undefined` ile başlar ve aynı kapsamda yeniden tanımlanabilir. `let` ve `const` blok kapsamlıdır ve tanımlandıkları satırdan önce erişilemez (TDZ). `const` yeniden atanamaz, ama tuttuğu nesnenin içi değiştirilebilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-2",
+    "topic": "js",
+    "freq": 3,
+    "question": "== ile === arasındaki fark nedir?",
+    "answer": "`==` karşılaştırmadan önce tip dönüşümü yapar: `'5' == 5` → true, `null == undefined` → true. `===` hem tipi hem değeri karşılaştırır, dönüşüm yapmaz. Pratikte hep `===` kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-3",
+    "topic": "js",
+    "freq": 3,
+    "question": "Closure nedir? Bir örnek ver.",
+    "answer": "Bir fonksiyonun, tanımlandığı kapsamdaki değişkenlere o kapsam bittikten sonra da erişebilmesidir.\n```function sayac() {\n  let n = 0;\n  return () => ++n;\n}\nconst s = sayac();\ns(); s(); // 2```\nGizli (private) durum tutmak, callback'ler ve fabrika fonksiyonları için kullanılır."
+  },
+  {
+    "id": "js-4",
+    "topic": "js",
+    "freq": 3,
+    "question": "Hoisting nedir?",
+    "answer": "Tanımlamaların, kod çalışmadan önce kapsamın başına alınmış gibi davranmasıdır. `var` değişkenleri `undefined` olarak, function declaration'lar gövdeleriyle birlikte yukarı taşınır. `let`/`const` da taşınır ama tanımlandıkları satıra kadar TDZ'dedir; erişim ReferenceError verir."
+  },
+  {
+    "id": "js-5",
+    "topic": "js",
+    "freq": 3,
+    "question": "Event loop nasıl çalışır?",
+    "answer": "JavaScript tek thread'lidir. Senkron kod call stack'te çalışır; setTimeout, fetch gibi işler tarayıcıya/Node'a devredilir. Stack boşaldığında önce microtask kuyruğunun tamamı (Promise `then`, queueMicrotask), sonra macrotask kuyruğundan bir görev (setTimeout, I/O) alınır. Döngü böyle devam eder.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-6",
+    "topic": "js",
+    "freq": 3,
+    "question": "Promise nedir? Durumları nelerdir?",
+    "answer": "Gelecekte tamamlanacak asenkron bir işlemin sonucunu temsil eden nesnedir. Üç durumu var: pending (bekliyor), fulfilled (başarılı), rejected (hatalı). Sonuç `then`, hata `catch`, her durumda çalışacak kod `finally` ile ele alınır. Bir kez sonuçlanınca durumu değişmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-7",
+    "topic": "js",
+    "freq": 3,
+    "question": "async/await nedir, Promise'ten farkı ne?",
+    "answer": "Promise'lerin üstüne kurulmuş daha okunaklı bir sözdizimidir. `async` fonksiyon her zaman Promise döner; `await`, Promise çözülene kadar o fonksiyonun devamını bekletir (thread'i bloklamaz). Hatalar `try/catch` ile yakalanır. Bağımsız işleri paralel yapmak için `await Promise.all([...])` kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-8",
+    "topic": "js",
+    "freq": 3,
+    "question": "this anahtar kelimesi neye göre belirlenir?",
+    "answer": "Fonksiyonun nasıl çağrıldığına göre: `obj.metot()` → `obj`; düz çağrı → strict modda `undefined`, değilse global nesne; `new` ile → yeni oluşan nesne; `call/apply/bind` → verilen değer. Arrow function'ın kendi `this`'i yoktur, tanımlandığı dış kapsamınkini kullanır."
+  },
+  {
+    "id": "js-9",
+    "topic": "js",
+    "freq": 3,
+    "question": "Arrow function ile normal function farkları nelerdir?",
+    "answer": "Arrow function'ın kendi `this`'i ve `arguments`'ı yoktur, dış kapsamdan alır. `new` ile çağrılamaz, `prototype`'ı yoktur. Bu yüzden callback'lerde kullanışlıdır ama `this` gereken nesne metotları için uygun değildir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-10",
+    "topic": "js",
+    "freq": 3,
+    "question": "null ile undefined arasındaki fark nedir?",
+    "answer": "`undefined`: değişken tanımlanmış ama değer atanmamış (ya da fonksiyon bir şey döndürmemiş). `null`: geliştiricinin bilinçli olarak 'değer yok' demesi. `typeof undefined` → 'undefined', `typeof null` → 'object' (dildeki tarihî bir hata). `null == undefined` true, `===` ile false."
+  },
+  {
+    "id": "js-11",
+    "topic": "js",
+    "freq": 3,
+    "question": "Prototype ve prototypal inheritance nedir?",
+    "answer": "Her nesnenin gizli bir `[[Prototype]]` bağlantısı vardır. Bir özellik nesnede bulunamazsa prototip zincirinde yukarı doğru aranır. Kalıtım bu zincirle sağlanır; `class` ve `extends` de arka planda bunu kullanır. `Object.create(proto)` ile doğrudan prototip atanabilir."
+  },
+  {
+    "id": "js-12",
+    "topic": "js",
+    "freq": 3,
+    "question": "map, filter, reduce ve forEach arasındaki farklar?",
+    "answer": "`map`: her elemanı dönüştürüp aynı uzunlukta yeni dizi döner. `filter`: koşulu sağlayanlardan yeni dizi döner. `reduce`: diziyi tek bir değere indirger (toplam, nesne vb.). `forEach`: sadece dolaşır, `undefined` döner. Hiçbiri orijinal diziyi kendiliğinden değiştirmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-13",
+    "topic": "js",
+    "freq": 3,
+    "question": "Primitive ve reference tipler arasındaki fark nedir?",
+    "answer": "Primitive'ler (string, number, boolean, null, undefined, symbol, bigint) değer olarak kopyalanır ve değiştirilemez. Nesneler, diziler ve fonksiyonlar referans olarak tutulur: `const b = a` dediğinde ikisi aynı nesneyi gösterir, birindeki değişiklik diğerinde de görünür."
+  },
+  {
+    "id": "js-14",
+    "topic": "js",
+    "freq": 3,
+    "question": "Shallow copy ile deep copy farkı nedir?",
+    "answer": "Shallow copy (`{...obj}`, `Object.assign`, `arr.slice()`) sadece ilk seviyeyi kopyalar; iç içe nesneler hâlâ paylaşılır. Deep copy her seviyeyi kopyalar; modern yolu `structuredClone(obj)`. `JSON.parse(JSON.stringify(obj))` fonksiyonları, Date'i ve undefined'ı bozduğu için sınırlıdır."
+  },
+  {
+    "id": "js-15",
+    "topic": "js",
+    "freq": 3,
+    "question": "Event bubbling, capturing ve event delegation nedir?",
+    "answer": "Bir olay önce yukarıdan hedefe iner (capturing), sonra hedeften yukarı doğru kabarır (bubbling). Dinleyiciler varsayılan olarak bubbling'de çalışır. Event delegation: her çocuğa ayrı dinleyici koymak yerine üst elemana tek dinleyici koyup `event.target` ile hangi elemanın tetiklediğini anlamaktır; sonradan eklenen elemanlarda da çalışır."
+  },
+  {
+    "id": "js-16",
+    "topic": "js",
+    "freq": 3,
+    "question": "Bu kod ne yazdırır?\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+    "answer": "`A D C B`. Önce senkron kod çalışır (A, D). Sonra microtask kuyruğu boşaltılır (Promise → C). En son macrotask çalışır (setTimeout → B). Sürenin 0 ms olması sırayı değiştirmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-17",
+    "topic": "js",
+    "freq": 3,
+    "question": "Debounce ve throttle nedir, farkı ne?",
+    "answer": "Debounce: olay art arda tetiklendiğinde, son tetiklemeden X ms geçince fonksiyon bir kez çalışır (arama kutusu, pencere boyutlandırma). Throttle: olay ne kadar tetiklenirse tetiklensin fonksiyon X ms'de en fazla bir kez çalışır (scroll, fare hareketi)."
+  },
+  {
+    "id": "js-18",
+    "topic": "js",
+    "freq": 3,
+    "question": "Spread ve rest operatörü (...) nedir?",
+    "answer": "Aynı sözdizimi, iki iş. Spread açar: `[...a, ...b]`, `{...obj, yeni: 1}`, `fn(...args)`. Rest toplar: `function f(...args)` kalan argümanları dizi yapar; `const {a, ...diger} = obj` kalan özellikleri nesne yapar.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-19",
+    "topic": "js",
+    "freq": 3,
+    "question": "Destructuring nedir?",
+    "answer": "Dizi veya nesneden değerleri tek satırda değişkenlere açmaktır: `const {ad, yas = 18} = kisi;`, `const [ilk, ikinci] = dizi;`. Varsayılan değer, yeniden adlandırma (`{ad: isim}`) ve fonksiyon parametrelerinde kullanım desteklenir. Değişken takası: `[a, b] = [b, a]`.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-20",
+    "topic": "js",
+    "freq": 3,
+    "question": "Truthy ve falsy değerler nelerdir?",
+    "answer": "Falsy olanlar sadece şunlardır: `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined`, `NaN`. Geri kalan her şey truthy'dir; `'0'`, `'false'`, `[]` ve `{}` dahil.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-21",
+    "topic": "js",
+    "freq": 2,
+    "question": "call, apply ve bind arasındaki fark nedir?",
+    "answer": "Üçü de `this`'i elle belirler. `call(thisArg, a, b)` fonksiyonu hemen, argümanları tek tek vererek çalıştırır. `apply(thisArg, [a, b])` hemen, argümanları dizi olarak verir. `bind(thisArg, a)` çalıştırmaz; `this`'i sabitlenmiş yeni bir fonksiyon döner."
+  },
+  {
+    "id": "js-22",
+    "topic": "js",
+    "freq": 2,
+    "question": "Promise.all, allSettled, race ve any farkları?",
+    "answer": "`all`: hepsi başarılıysa sonuç dizisi döner; biri hata verirse hemen reject olur. `allSettled`: hepsinin bitmesini bekler, her birinin durumunu döner, reject olmaz. `race`: ilk sonuçlanan (başarılı ya da hatalı) kazanır. `any`: ilk başarılı olan kazanır; hepsi hata verirse AggregateError.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-23",
+    "topic": "js",
+    "freq": 2,
+    "question": "Callback hell nedir, nasıl çözülür?",
+    "answer": "İç içe geçmiş asenkron callback'lerin okunamaz, piramit şeklinde bir koda dönüşmesidir; hata yönetimi de zorlaşır. Çözüm: Promise zincirleri, async/await ve kodu küçük, isimli fonksiyonlara bölmek.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-24",
+    "topic": "js",
+    "freq": 2,
+    "question": "Currying nedir?",
+    "answer": "Birden çok argüman alan bir fonksiyonu, her seferinde tek argüman alan fonksiyonlar zincirine dönüştürmektir: `topla(a)(b)(c)`. Bazı argümanları önceden sabitlemek (partial application) ve fonksiyon kompozisyonu için kullanılır."
+  },
+  {
+    "id": "js-25",
+    "topic": "js",
+    "freq": 2,
+    "question": "Higher-order function nedir?",
+    "answer": "Başka bir fonksiyonu argüman olarak alan veya fonksiyon döndüren fonksiyondur. `map`, `filter`, `setTimeout`, `addEventListener` örnektir. Closure ile birlikte JavaScript'te fonksiyonel programlamanın temelidir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-26",
+    "topic": "js",
+    "freq": 2,
+    "question": "IIFE nedir, neden kullanılır?",
+    "answer": "Immediately Invoked Function Expression: tanımlandığı anda çalışan fonksiyon: `(function () { ... })();`. Modüllerden önce değişkenleri global kapsamdan izole etmek için kullanılırdı. Bugün ES modülleri ve blok kapsamı bu ihtiyacı büyük ölçüde azalttı."
+  },
+  {
+    "id": "js-27",
+    "topic": "js",
+    "freq": 2,
+    "question": "Strict mode nedir?",
+    "answer": "`'use strict'` ile açılan, sessiz hataları gerçek hataya çeviren moddur: tanımlanmamış değişkene atama hata verir, düz fonksiyon çağrısında `this` `undefined` olur, aynı isimli iki parametre yasaklanır. ES modülleri ve class'lar otomatik olarak strict çalışır."
+  },
+  {
+    "id": "js-28",
+    "topic": "js",
+    "freq": 2,
+    "question": "typeof ile instanceof farkı nedir?",
+    "answer": "`typeof` değerin temel tipini string olarak döner ('string', 'number', 'object', 'function'...). `instanceof` bir nesnenin prototip zincirinde verilen constructor'ın prototype'ı olup olmadığına bakar: `[] instanceof Array` → true. Dizi kontrolü için en güvenlisi `Array.isArray()`."
+  },
+  {
+    "id": "js-29",
+    "topic": "js",
+    "freq": 2,
+    "question": "NaN nedir, nasıl kontrol edilir?",
+    "answer": "'Not a Number': geçersiz sayısal işlemin sonucudur (`'abc' * 2`). Tipi yine de number'dır ve kendisine bile eşit değildir: `NaN === NaN` → false. Kontrol için `Number.isNaN(x)` kullanılır; global `isNaN` önce dönüşüm yaptığı için `isNaN('abc')` true döner."
+  },
+  {
+    "id": "js-30",
+    "topic": "js",
+    "freq": 2,
+    "question": "localStorage, sessionStorage ve cookie farkı nedir?",
+    "answer": "localStorage: kalıcıdır, yaklaşık 5–10 MB, sadece tarayıcıda kalır. sessionStorage: sekme kapanınca silinir. Cookie: küçüktür (~4 KB), her HTTP isteğiyle sunucuya gider; son kullanma tarihi ve `HttpOnly`, `Secure`, `SameSite` gibi güvenlik ayarları vardır. Oturum token'ları için genelde HttpOnly cookie tercih edilir."
+  },
+  {
+    "id": "js-31",
+    "topic": "js",
+    "freq": 2,
+    "question": "Pure function ve side effect nedir?",
+    "answer": "Pure function aynı girdiye her zaman aynı çıktıyı verir ve dışarıyı değiştirmez. Side effect: global değişkeni, DOM'u ya da parametreyi değiştirmek, ağ isteği atmak, konsola yazmak gibi fonksiyonun dışını etkileyen her şeydir. Pure fonksiyonları test etmek ve önbelleğe almak kolaydır.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-32",
+    "topic": "js",
+    "freq": 2,
+    "question": "Immutability nedir? Object.freeze nasıl çalışır?",
+    "answer": "Veriyi yerinde değiştirmek yerine değiştirilmiş yeni bir kopya oluşturmaktır (React state güncellemeleri böyledir). `Object.freeze` nesneye özellik eklemeyi, silmeyi ve değiştirmeyi engeller ama shallow'dur: iç içe nesneler hâlâ değiştirilebilir."
+  },
+  {
+    "id": "js-33",
+    "topic": "js",
+    "freq": 2,
+    "question": "ES6 class ile constructor function farkı nedir?",
+    "answer": "`class` büyük ölçüde prototip tabanlı constructor function'ların daha temiz bir sözdizimidir. Farklar: class'lar `new` olmadan çağrılamaz, tanımlanmadan önce kullanılamaz (TDZ), içi otomatik strict'tir. Ayrıca `extends`, `super`, `static` ve `#private` alanları destekler."
+  },
+  {
+    "id": "js-34",
+    "topic": "js",
+    "freq": 2,
+    "question": "Optional chaining (?.) ve nullish coalescing (??) nedir? ?? ile || farkı?",
+    "answer": "`a?.b?.c`: aradaki değer `null`/`undefined` ise hata vermek yerine `undefined` döner. `x ?? 'varsayılan'`: sadece `x` `null` veya `undefined` ise sağ tarafı kullanır. `||` ise her falsy değerde (0 ve '' dahil) sağ tarafa geçer: `0 || 10` → 10, `0 ?? 10` → 0.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-35",
+    "topic": "js",
+    "freq": 2,
+    "question": "Bir dizideki tekrar eden elemanlar nasıl kaldırılır?",
+    "answer": "En kısa yol: `[...new Set(dizi)]`. Alternatif: `dizi.filter((x, i) => dizi.indexOf(x) === i)` (O(n²)). Nesne dizilerinde Set referansa baktığı için bir anahtara göre ayıklamak gerekir: `[...new Map(d.map(o => [o.id, o])).values()]`."
+  },
+  {
+    "id": "js-36",
+    "topic": "js",
+    "freq": 2,
+    "question": "Map ile Object, Set ile Array farkı nedir?",
+    "answer": "Map: anahtar herhangi bir tip olabilir, ekleme sırasını korur, `size` özelliği vardır, sık ekleme/silmede daha hızlıdır; Object'in anahtarları string/symbol'dür. Set sadece benzersiz değerler tutar ve `has` kontrolü O(1)'dir; Array'de `includes` O(n)'dir."
+  },
+  {
+    "id": "js-37",
+    "topic": "js",
+    "freq": 2,
+    "question": "Memoization nedir?",
+    "answer": "Pahalı bir fonksiyonun sonucunu girdisine göre önbelleğe alıp aynı girdi tekrar geldiğinde yeniden hesaplamadan dönmektir. Genelde closure içinde bir Map ile yapılır. Pure fonksiyonlarda güvenlidir; React'teki `useMemo` aynı fikirdir."
+  },
+  {
+    "id": "js-38",
+    "topic": "js",
+    "freq": 2,
+    "question": "CORS nedir?",
+    "answer": "Cross-Origin Resource Sharing: tarayıcının, bir sayfanın farklı bir origin'e (protokol + domain + port) istek atmasını kısıtlayan güvenlik kuralıdır. Sunucu `Access-Control-Allow-Origin` gibi header'larla izin verir; bazı isteklerden önce tarayıcı OPTIONS ile preflight isteği atar. CORS hatası sunucu tarafında çözülür."
+  },
+  {
+    "id": "js-39",
+    "topic": "js",
+    "freq": 2,
+    "question": "preventDefault ile stopPropagation farkı nedir?",
+    "answer": "`preventDefault()` tarayıcının varsayılan davranışını durdurur (formun gönderilmesi, linkin açılması). `stopPropagation()` olayın üst elemanlara yayılmasını durdurur. İkisi bağımsızdır; biri diğerini yapmaz."
+  },
+  {
+    "id": "js-40",
+    "topic": "js",
+    "freq": 2,
+    "question": "ES Modules ile CommonJS farkı nedir?",
+    "answer": "CommonJS (`require`, `module.exports`) Node'un eski sistemidir, senkron yüklenir ve çalışma anında çözülür. ES Modules (`import`/`export`) dilin standardıdır, statik analiz edilebilir (tree-shaking), asenkron yüklenebilir ve tarayıcıda da çalışır."
+  },
+  {
+    "id": "js-41",
+    "topic": "js",
+    "freq": 2,
+    "question": "for...in ile for...of farkı nedir?",
+    "answer": "`for...in` nesnenin numaralandırılabilir anahtarlarında döner (prototipten gelenler dahil). `for...of` iterable'ların (dizi, string, Map, Set) değerlerinde döner. Dizilerde `for...of` kullanılmalı; `for...in` indeksleri string olarak verir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-42",
+    "topic": "js",
+    "freq": 2,
+    "question": "0.1 + 0.2 neden 0.3'e eşit değil?",
+    "answer": "JavaScript sayıları IEEE 754 64-bit kayan nokta formatında tutar; 0.1 ve 0.2 ikili sistemde tam ifade edilemez ve sonuç `0.30000000000000004` olur. Karşılaştırmada `Math.abs(a - b) < Number.EPSILON` kullanılır; para hesaplarında kuruş cinsinden tam sayı ile çalışılır."
+  },
+  {
+    "id": "js-43",
+    "topic": "js",
+    "freq": 2,
+    "question": "Generator function nedir?",
+    "answer": "`function*` ile tanımlanır; `yield` ile çalışmayı duraklatıp değer döner, `next()` ile kaldığı yerden devam eder. Tembel (lazy) diziler, sonsuz akışlar ve özel iterator'lar yazmak için kullanılır."
+  },
+  {
+    "id": "js-44",
+    "topic": "js",
+    "freq": 2,
+    "question": "DOM nedir? Bir elemanı nasıl seçip değiştirirsin?",
+    "answer": "Document Object Model: HTML sayfasının tarayıcıdaki ağaç yapılı nesne temsilidir. Seçmek için `document.querySelector('.kart')`, `querySelectorAll`, `getElementById`; değiştirmek için `el.textContent`, `el.classList.add()`, `el.setAttribute()`, `appendChild`. Kullanıcı verisi eklerken XSS'e karşı `innerHTML` yerine `textContent` tercih edilir."
+  },
+  {
+    "id": "js-45",
+    "topic": "js",
+    "freq": 1,
+    "question": "Symbol nedir?",
+    "answer": "Her oluşturulduğunda benzersiz olan primitive tiptir: `Symbol('id') !== Symbol('id')`. Çakışmayan nesne anahtarları için kullanılır. `Symbol.iterator` gibi hazır symbol'ler dilin davranışını özelleştirmeye yarar."
+  },
+  {
+    "id": "js-46",
+    "topic": "js",
+    "freq": 1,
+    "question": "WeakMap ve WeakSet nedir?",
+    "answer": "Anahtarları sadece nesne olabilen ve bu nesneleri zayıf referansla tutan koleksiyonlardır. Nesneye başka referans kalmazsa garbage collector onu silebilir; bu yüzden üzerlerinde dolaşılamaz ve `size`'ları yoktur. Nesnelere ek veri iliştirirken memory leak'i önler."
+  },
+  {
+    "id": "js-47",
+    "topic": "js",
+    "freq": 1,
+    "question": "Proxy ve Reflect nedir?",
+    "answer": "Proxy bir nesneye yapılan okuma, yazma, silme gibi işlemleri yakalayıp (trap) özelleştirir; doğrulama, loglama ve reaktivite için kullanılır (Vue 3 reaktivitesi Proxy tabanlıdır). Reflect bu işlemlerin varsayılan davranışını çağıran yardımcı metotlar sunar."
+  },
+  {
+    "id": "js-48",
+    "topic": "js",
+    "freq": 1,
+    "question": "JavaScript'te garbage collection nasıl çalışır? Memory leak nasıl oluşur?",
+    "answer": "Motor, kök nesnelerden (global, stack) erişilemeyen nesneleri mark-and-sweep yöntemiyle temizler. Tipik sızıntılar: kaldırılmayan event listener'lar, temizlenmeyen `setInterval`'lar, büyük nesneleri gereksiz tutan closure'lar, DOM'dan silinmiş ama değişkende kalan elemanlar, sınırsız büyüyen cache'ler."
+  },
+  {
+    "id": "js-49",
+    "topic": "js",
+    "freq": 1,
+    "question": "Web Worker nedir?",
+    "answer": "Ağır hesaplamaları ana thread'den ayrı bir arka plan thread'inde çalıştırarak arayüzün donmasını önler. DOM'a erişemez; ana thread ile `postMessage` ve `onmessage` üzerinden mesajlaşır."
+  },
+  {
+    "id": "js-50",
+    "topic": "js",
+    "freq": 1,
+    "question": "Service Worker nedir?",
+    "answer": "Tarayıcı ile ağ arasında duran bir arka plan script'idir. İstekleri yakalayıp önbellekten cevap verebilir; offline çalışma, push bildirimleri ve PWA'lar için kullanılır. Sadece HTTPS'te (ve localhost'ta) çalışır."
+  },
+  {
+    "id": "js-51",
+    "topic": "js",
+    "freq": 1,
+    "question": "requestAnimationFrame nedir, neden setTimeout yerine kullanılır?",
+    "answer": "Tarayıcının bir sonraki ekran çiziminden hemen önce callback'i çağırır (genelde saniyede 60 kez). Ekran yenilemesiyle senkron olduğu için animasyonlar daha akıcıdır ve sekme arka plandayken durur. setTimeout çizim döngüsünden bağımsızdır, takılmalara yol açabilir."
+  },
+  {
+    "id": "js-52",
+    "topic": "js",
+    "freq": 1,
+    "question": "Tagged template literal nedir?",
+    "answer": "Bir template literal'ın başına fonksiyon adı yazılarak sabit parçaların ve değerlerin o fonksiyona ayrı ayrı verilmesidir. styled-components, GraphQL'deki `gql` ve güvenli HTML/SQL kaçışlama kütüphaneleri bunu kullanır."
+  },
+  {
+    "id": "js-53",
+    "topic": "js",
+    "freq": 1,
+    "question": "BigInt nedir?",
+    "answer": "`Number.MAX_SAFE_INTEGER`'dan (2^53 − 1) büyük tam sayıları kayıpsız tutan primitive tiptir: `123n` ya da `BigInt('123')`. Number ile doğrudan karıştırılamaz: `1n + 1` TypeError verir."
+  },
+  {
+    "id": "js-54",
+    "topic": "js",
+    "freq": 1,
+    "question": "Getter/setter ve Object.defineProperty nedir?",
+    "answer": "`get`/`set` ile bir özelliğe erişildiğinde veya atama yapıldığında fonksiyon çalıştırılır (hesaplanan değer, doğrulama). `Object.defineProperty` özelliğin `writable`, `enumerable`, `configurable` ayarlarını ve getter/setter'ını ayrıntılı tanımlamaya yarar."
+  },
+  {
+    "id": "js-55",
+    "topic": "js",
+    "freq": 1,
+    "question": "Iterator ve iterable protokolü nedir?",
+    "answer": "Bir nesne, `next()` metodu olan bir iterator döndüren `[Symbol.iterator]()` metoduna sahipse iterable'dır; `next()` `{value, done}` döner. `for...of`, spread ve destructuring bu protokolü kullanır. Generator'lar iterator yazmanın kısa yoludur."
+  },
+  {
+    "id": "js-56",
+    "topic": "js",
+    "freq": 1,
+    "question": "Microtask'lar sürekli yeni microtask eklerse ne olur?",
+    "answer": "Microtask kuyruğu tamamen boşalmadan macrotask'lara ve ekran çizimine geçilmez. Bir microtask sürekli yenisini eklerse sayfa donar (starvation). setTimeout ile kendini yeniden planlayan kod ise arada çizime izin verir."
+  },
+  {
+    "id": "java-1",
+    "topic": "java",
+    "freq": 3,
+    "question": "JDK, JRE ve JVM arasındaki fark nedir?",
+    "answer": "JVM: bytecode'u çalıştıran sanal makinedir, platform bağımsızlığını sağlar. JRE: JVM + çalışmak için gereken kütüphaneler. JDK: JRE + derleyici (`javac`) ve geliştirme araçları. Kısaca JDK ⊃ JRE ⊃ JVM. Java 11'den beri ayrı JRE dağıtımı yerine genelde JDK kullanılıyor.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-2",
+    "topic": "java",
+    "freq": 3,
+    "question": "OOP'nin 4 temel prensibi nedir?",
+    "answer": "Encapsulation (kapsülleme): veriyi gizleyip erişimi metotlarla kontrol etmek. Inheritance (kalıtım): bir sınıfın başka bir sınıfın özelliklerini devralması. Polymorphism (çok biçimlilik): aynı arayüzün farklı davranışlar sergilemesi. Abstraction (soyutlama): detayı gizleyip sadece gerekeni göstermek (abstract class, interface).",
+    "fromNotes": true
+  },
+  {
+    "id": "java-3",
+    "topic": "java",
+    "freq": 3,
+    "question": "Method overloading ile overriding farkı nedir?",
+    "answer": "Overloading: aynı sınıfta aynı isimli, farklı parametre listeli metotlardır; derleme zamanında çözülür. Overriding: alt sınıfın üst sınıftaki metodu aynı imzayla yeniden yazmasıdır; çalışma zamanında çözülür. Overriding'de erişim belirleyici daraltılamaz; `static`, `private` ve `final` metotlar override edilemez.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-4",
+    "topic": "java",
+    "freq": 3,
+    "question": "Abstract class ile interface farkı nedir?",
+    "answer": "Abstract class'ın constructor'ı, state'i (instance alanları) ve her türlü metodu olabilir; bir sınıf sadece birini extend edebilir. Interface bir sözleşmedir: alanları `public static final`'dır, Java 8'den beri `default`/`static`, Java 9'dan beri `private` metot içerebilir; bir sınıf birden çok interface implement edebilir. 'Bir türüdür' ilişkisinde abstract class, 'şunu yapabilir' yeteneğinde interface.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-5",
+    "topic": "java",
+    "freq": 3,
+    "question": "== ile equals() arasındaki fark nedir?",
+    "answer": "`==` primitive'lerde değeri, nesnelerde referansı (aynı nesne mi) karşılaştırır. `equals()` içerik eşitliği içindir ve sınıfta override edilmelidir; edilmezse Object'teki hali `==` gibi davranır. String'leri her zaman `equals` ile karşılaştır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-6",
+    "topic": "java",
+    "freq": 3,
+    "question": "equals() ve hashCode() sözleşmesi nedir?",
+    "answer": "İki nesne `equals` ile eşitse `hashCode`'ları da eşit olmalıdır (tersi gerekmez). `equals`'ı override edip `hashCode`'u etmezsen HashMap ve HashSet nesneni bulamaz, aynı nesneyi iki kez ekler. İkisini hep birlikte ve aynı alanları kullanarak override et.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-7",
+    "topic": "java",
+    "freq": 3,
+    "question": "String neden immutable? String, StringBuilder ve StringBuffer farkı?",
+    "answer": "Immutable olması String pool'da güvenle paylaşılmasını, thread-safe olmasını, hashCode'un önbelleğe alınmasını ve güvenliği (dosya yolu, URL sonradan değişmesin) sağlar; her değişiklik yeni nesne üretir. StringBuilder değiştirilebilir ve hızlıdır ama thread-safe değildir. StringBuffer synchronized'dır ve daha yavaştır. Döngüde birleştirme için StringBuilder kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-8",
+    "topic": "java",
+    "freq": 3,
+    "question": "ArrayList ile LinkedList farkı nedir?",
+    "answer": "ArrayList dinamik dizi tabanlıdır: indeksle erişim O(1), ortaya ekleme/silme O(n). LinkedList çift yönlü bağlı listedir: indeksle erişim O(n), başa/sona ekleme O(1), ama düğüm başına fazla bellek kullanır ve cache dostu değildir. Pratikte neredeyse her zaman ArrayList tercih edilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-9",
+    "topic": "java",
+    "freq": 3,
+    "question": "HashMap nasıl çalışır?",
+    "answer": "Anahtarın `hashCode()`'u ile bir bucket indeksi hesaplanır ve kayıt oraya konur. Çakışma olursa aynı bucket'ta bağlı liste oluşur; Java 8'den beri bir bucket'ta 8'den fazla eleman olursa (ve tablo en az 64 ise) dengeli ağaca dönüşür. Doluluk load factor'ü (varsayılan 0.75) aşınca tablo iki katına çıkar ve kayıtlar yeniden dağıtılır. Bir null anahtara izin verir, sıra garantisi yoktur."
+  },
+  {
+    "id": "java-10",
+    "topic": "java",
+    "freq": 3,
+    "question": "HashMap, Hashtable ve ConcurrentHashMap farkı nedir?",
+    "answer": "HashMap thread-safe değildir; bir null anahtara ve null değerlere izin verir. Hashtable eski bir sınıftır, tüm metotları synchronized'dır, null kabul etmez ve yavaştır. ConcurrentHashMap thread-safe'dir ama bütün tabloyu kilitlemez (bucket seviyesinde kilit ve CAS kullanır), null kabul etmez. Çok thread'li ortamda ConcurrentHashMap kullanılır."
+  },
+  {
+    "id": "java-11",
+    "topic": "java",
+    "freq": 3,
+    "question": "Checked ve unchecked exception farkı nedir?",
+    "answer": "Checked exception'lar (IOException, SQLException) derleme zamanında kontrol edilir: ya yakalanmalı ya da `throws` ile bildirilmelidir. Unchecked olanlar RuntimeException'dan türer (NullPointerException, IllegalArgumentException), genelde programlama hatasıdır ve yakalamak zorunlu değildir. Error'lar (OutOfMemoryError) ise uygulamanın genelde kurtaramayacağı ciddi sorunlardır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-12",
+    "topic": "java",
+    "freq": 3,
+    "question": "final, finally ve finalize farkı nedir?",
+    "answer": "`final`: değişkende yeniden atamayı, metotta override'ı, sınıfta kalıtımı engeller. `finally`: try-catch'ten sonra hata olsa da olmasa da çalışan bloktur (kaynak kapatma). `finalize()`: GC'den önce çağrılan eski bir Object metodudur; deprecated'dır, kullanılmamalı."
+  },
+  {
+    "id": "java-13",
+    "topic": "java",
+    "freq": 3,
+    "question": "static anahtar kelimesi ne işe yarar?",
+    "answer": "Üyenin nesneye değil sınıfa ait olmasını sağlar. Static alan tüm nesnelerce paylaşılır; static metot nesne oluşturmadan çağrılır ve instance üyelere doğrudan erişemez. Static blok sınıf yüklenirken bir kez çalışır. Static nested class dış sınıfın bir örneğine bağlı değildir."
+  },
+  {
+    "id": "java-14",
+    "topic": "java",
+    "freq": 3,
+    "question": "Access modifier'lar nelerdir?",
+    "answer": "`private`: sadece aynı sınıf. Belirteç yoksa (default): aynı paket. `protected`: aynı paket + alt sınıflar. `public`: her yer. Kapsülleme için alanlar genelde private tutulur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-15",
+    "topic": "java",
+    "freq": 3,
+    "question": "Stack ve heap bellek farkı nedir?",
+    "answer": "Stack her thread'e özeldir; metot çağrıları, yerel değişkenler ve referanslar burada tutulur, metot bitince otomatik temizlenir ve hızlıdır. Heap tüm thread'lerce paylaşılır; `new` ile oluşturulan nesneler burada yaşar ve garbage collector temizler. Stack dolarsa StackOverflowError, heap dolarsa OutOfMemoryError alınır."
+  },
+  {
+    "id": "java-16",
+    "topic": "java",
+    "freq": 3,
+    "question": "Garbage collection nasıl çalışır?",
+    "answer": "JVM, GC root'larından (stack'teki referanslar, static alanlar) erişilemeyen nesneleri otomatik siler. Heap nesillere ayrılır: yeni nesneler Young Generation'da başlar, hayatta kalanlar Old Generation'a taşınır; çoğu nesne genç ölür. Güncel JVM'lerde varsayılan toplayıcı G1'dir; ZGC gibi düşük gecikmeli seçenekler de var. `System.gc()` sadece bir öneridir."
+  },
+  {
+    "id": "java-17",
+    "topic": "java",
+    "freq": 3,
+    "question": "Collection framework hiyerarşisini anlat. List, Set ve Map farkı?",
+    "answer": "`Collection` altında List (sıralı, tekrar eden elemana izin verir: ArrayList, LinkedList), Set (benzersiz elemanlar: HashSet, LinkedHashSet, TreeSet) ve Queue (PriorityQueue, ArrayDeque) vardır. Map ayrı bir hiyerarşidir, anahtar-değer tutar (HashMap, LinkedHashMap, TreeMap) ve Collection'dan türemez.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-18",
+    "topic": "java",
+    "freq": 3,
+    "question": "Java 8 ile gelen önemli özellikler nelerdir?",
+    "answer": "Lambda ifadeleri, functional interface'ler (`Function`, `Predicate`, `Consumer`, `Supplier`), Stream API, `Optional`, interface'lerde `default` ve `static` metotlar, method reference (`String::length`) ve yeni tarih-saat API'si (`java.time`)."
+  },
+  {
+    "id": "java-19",
+    "topic": "java",
+    "freq": 3,
+    "question": "Stream API nedir? Intermediate ve terminal işlemler?",
+    "answer": "Koleksiyonlar üzerinde bildirimsel (declarative) işlem yapmayı sağlar. Intermediate işlemler (`filter`, `map`, `sorted`, `distinct`) yeni bir stream döner ve tembeldir: terminal işlem çağrılana kadar çalışmaz. Terminal işlemler (`collect`, `forEach`, `reduce`, `count`) sonucu üretir ve stream'i tüketir; aynı stream tekrar kullanılamaz."
+  },
+  {
+    "id": "java-20",
+    "topic": "java",
+    "freq": 3,
+    "question": "Thread oluşturmanın yolları nelerdir? Runnable ile Callable farkı?",
+    "answer": "Thread sınıfını extend etmek veya Runnable implement edip Thread'e vermek; pratikte ExecutorService ile görev göndermek tercih edilir. Runnable'ın `run()` metodu değer döndürmez ve checked exception fırlatamaz. Callable'ın `call()` metodu değer döner, exception fırlatabilir ve sonucu `Future` ile alınır."
+  },
+  {
+    "id": "java-21",
+    "topic": "java",
+    "freq": 3,
+    "question": "synchronized ne işe yarar? Race condition nedir?",
+    "answer": "Race condition: birden çok thread'in aynı veriyi aynı anda değiştirmesiyle sonucun zamanlamaya bağlı olarak yanlış çıkmasıdır (`count++` gibi). `synchronized` bir metodu veya bloğu, nesnenin kilidiyle aynı anda tek thread'in çalıştırmasını sağlar ve değişikliklerin diğer thread'lere görünmesini garanti eder. Alternatifler: `ReentrantLock`, `AtomicInteger`."
+  },
+  {
+    "id": "java-22",
+    "topic": "java",
+    "freq": 3,
+    "question": "Java pass-by-value mi, pass-by-reference mı?",
+    "answer": "Her zaman pass-by-value. Primitive'lerde değerin kopyası geçer. Nesnelerde referansın kopyası geçer: metot içinde nesnenin alanlarını değiştirirsen dışarıdan görünür, ama parametreye yeni bir nesne atarsan dışarıdaki değişken etkilenmez."
+  },
+  {
+    "id": "java-23",
+    "topic": "java",
+    "freq": 2,
+    "question": "Constructor nedir? this() ve super() ne işe yarar?",
+    "answer": "Nesne oluşturulurken çalışan, sınıfla aynı isimli ve dönüş tipi olmayan özel metottur. Hiç yazmazsan derleyici parametresiz bir tane ekler. `this(...)` aynı sınıftaki başka bir constructor'ı, `super(...)` üst sınıfın constructor'ını çağırır; ikisi de ilk satırda olmalıdır, bu yüzden birlikte kullanılamaz.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-24",
+    "topic": "java",
+    "freq": 2,
+    "question": "Compile-time ve runtime polymorphism farkı nedir?",
+    "answer": "Compile-time (statik) polymorphism overloading'dir; hangi metodun çağrılacağına derleyici parametre tiplerine bakarak karar verir. Runtime (dinamik) polymorphism overriding'dir: `Hayvan h = new Kedi(); h.sesCikar();` çağrısında hangi metodun çalışacağı nesnenin gerçek tipine göre çalışma anında belirlenir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-25",
+    "topic": "java",
+    "freq": 2,
+    "question": "Comparable ile Comparator farkı nedir?",
+    "answer": "Comparable sınıfın kendi 'doğal sıralamasını' tanımlar: sınıf `compareTo` metodunu implement eder (String, Integer gibi). Comparator ayrı, dışarıdan bir sıralama kuralıdır: `Comparator.comparing(Kisi::getYas).thenComparing(Kisi::getAd)`. Birden çok farklı sıralama gerektiğinde Comparator kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-26",
+    "topic": "java",
+    "freq": 2,
+    "question": "HashSet nasıl çalışır?",
+    "answer": "Arka planda bir HashMap kullanır: eklenen eleman anahtar, sabit bir nesne de değer olarak tutulur. Benzersizlik `hashCode` ve `equals` ile sağlanır; bu yüzden elemanların bu iki metodu doğru override edilmelidir. Sıra garantisi yoktur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-27",
+    "topic": "java",
+    "freq": 2,
+    "question": "HashMap, LinkedHashMap ve TreeMap farkı nedir?",
+    "answer": "HashMap: sıra garantisi yok, işlemler ortalama O(1). LinkedHashMap: ekleme (ya da erişim) sırasını korur; erişim sırası modu LRU cache yapmak için kullanılır. TreeMap: anahtarları sıralı tutar (kırmızı-siyah ağaç), işlemler O(log n), null anahtar kabul etmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-28",
+    "topic": "java",
+    "freq": 2,
+    "question": "Fail-fast ve fail-safe iterator nedir?",
+    "answer": "Fail-fast iterator'lar (ArrayList, HashMap), dolaşma sırasında koleksiyon yapısal olarak değiştirilirse `ConcurrentModificationException` fırlatır; döngüde silmek için `iterator.remove()` veya `removeIf` kullanılır. Fail-safe olanlar (ConcurrentHashMap, CopyOnWriteArrayList) bir kopya veya anlık görüntü üzerinde dolaşır ve hata vermez.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-29",
+    "topic": "java",
+    "freq": 2,
+    "question": "volatile anahtar kelimesi ne işe yarar?",
+    "answer": "Değişkenin her thread tarafından doğrudan ana bellekten okunup yazılmasını sağlar; bir thread'in yaptığı değişikliği diğerleri hemen görür (visibility). Ama atomiklik sağlamaz: `count++` volatile olsa da güvenli değildir. Tipik kullanımı durdurma bayraklarıdır (`volatile boolean running`)."
+  },
+  {
+    "id": "java-30",
+    "topic": "java",
+    "freq": 2,
+    "question": "ExecutorService ve thread pool nedir?",
+    "answer": "Her görev için yeni thread açmak yerine sabit bir thread havuzunu yeniden kullanır. `Executors.newFixedThreadPool(4)` ile oluşturulur, `submit()` ile görev gönderilir ve `Future` döner; iş bitince `shutdown()` çağrılmalıdır. Thread oluşturma maliyetini azaltır ve eşzamanlılığı sınırlar."
+  },
+  {
+    "id": "java-31",
+    "topic": "java",
+    "freq": 2,
+    "question": "Deadlock nedir, nasıl önlenir?",
+    "answer": "İki veya daha fazla thread'in birbirinin tuttuğu kilidi sonsuza kadar beklemesidir: T1 A'yı tutup B'yi, T2 B'yi tutup A'yı bekler. Önlemek için kilitler her yerde aynı sırayla alınır, `tryLock` ile zaman aşımı kullanılır ve kilitli bölümler küçük tutulur."
+  },
+  {
+    "id": "java-32",
+    "topic": "java",
+    "freq": 2,
+    "question": "try-with-resources nedir?",
+    "answer": "Java 7 ile geldi: `try (var br = new BufferedReader(...)) { ... }`. Parantez içinde açılan ve `AutoCloseable` implement eden kaynaklar, blok bitince hata olsa bile otomatik kapatılır. finally'de elle kapatma ihtiyacını ve kaynak sızıntısını ortadan kaldırır."
+  },
+  {
+    "id": "java-33",
+    "topic": "java",
+    "freq": 2,
+    "question": "Optional nedir, nasıl doğru kullanılır?",
+    "answer": "Bir değerin olabileceğini ya da olmayabileceğini açıkça ifade eden kaptır; NullPointerException riskini azaltır. `orElse`, `orElseGet`, `orElseThrow`, `map`, `ifPresent` ile kullanılır. Dönüş tipi olarak tasarlanmıştır; alan veya parametre olarak kullanılması ve kontrol etmeden `get()` çağrılması önerilmez."
+  },
+  {
+    "id": "java-34",
+    "topic": "java",
+    "freq": 2,
+    "question": "Functional interface nedir?",
+    "answer": "Tek bir soyut metodu olan interface'tir ve lambda ile implement edilebilir; `@FunctionalInterface` ile işaretlenebilir. Hazır olanlar: `Function<T,R>` (dönüştürür), `Predicate<T>` (boolean döner), `Consumer<T>` (tüketir, bir şey dönmez), `Supplier<T>` (üretir), `Runnable`, `Comparator`."
+  },
+  {
+    "id": "java-35",
+    "topic": "java",
+    "freq": 2,
+    "question": "String pool nedir?",
+    "answer": "String literal'larının heap'te tutulduğu özel alandır. `String a = \"merhaba\";` aynı literal için var olan nesneyi yeniden kullanır; `new String(\"merhaba\")` ise her seferinde yeni nesne oluşturur. Bu yüzden iki literal `==` ile true dönebilir, ama içerik karşılaştırmasında yine `equals` kullanılmalı. `intern()` bir string'i havuza alır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-36",
+    "topic": "java",
+    "freq": 2,
+    "question": "Wrapper class ve autoboxing nedir? Integer cache?",
+    "answer": "Wrapper'lar primitive'lerin nesne karşılıklarıdır (int → Integer); koleksiyonlar sadece nesne tutabildiği için gerekir. Autoboxing/unboxing bu dönüşümü otomatik yapar. Integer -128 ile 127 arasını önbelleğe alır: `Integer a = 127, b = 127; a == b` true'dur ama 128 için false. Bu yüzden wrapper'lar `equals` ile karşılaştırılır; null bir Integer'ı unbox etmek NPE verir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-37",
+    "topic": "java",
+    "freq": 2,
+    "question": "Immutable bir sınıf nasıl yazılır?",
+    "answer": "Sınıfı `final` yap, tüm alanları `private final` yap, setter yazma, değerleri constructor'da ata. Değiştirilebilir alanlar (List, Date) için constructor'da ve getter'da kopya döndür (defensive copy). Java 16+ `record` bunu büyük ölçüde otomatik yapar."
+  },
+  {
+    "id": "java-38",
+    "topic": "java",
+    "freq": 2,
+    "question": "Singleton pattern nasıl yazılır?",
+    "answer": "Sınıfın tek bir örneği olmasını garanti eder: private constructor ve static erişim metodu. Thread-safe yollar: enum singleton (`enum Ayar { INSTANCE; }`), holder idiom (örneği iç static sınıfta tutmak) ya da `volatile` ile double-checked locking. Spring bean'leri varsayılan olarak singleton scope'tadır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-39",
+    "topic": "java",
+    "freq": 2,
+    "question": "throw ile throws farkı nedir?",
+    "answer": "`throw` bir exception nesnesini o anda fırlatır: `throw new IllegalArgumentException(\"geçersiz\");`. `throws` metot imzasında, metodun hangi checked exception'ları fırlatabileceğini bildirir: `void oku() throws IOException`.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-40",
+    "topic": "java",
+    "freq": 2,
+    "question": "Serializable ve transient nedir?",
+    "answer": "Serialization nesneyi byte dizisine çevirip dosyaya veya ağa yazmaktır; sınıfın `Serializable` marker interface'ini implement etmesi gerekir. `transient` işaretli alanlar serileştirilmez (şifre, geçici veri). Sürüm uyumluluğu için `serialVersionUID` tanımlanır."
+  },
+  {
+    "id": "java-41",
+    "topic": "java",
+    "freq": 2,
+    "question": "Generics nedir? Type erasure nedir?",
+    "answer": "Generics, sınıf ve metotların tip parametresiyle (`List<String>`) derleme zamanı tip güvenliği sağlamasıdır ve cast ihtiyacını kaldırır. Type erasure: tip bilgisi derlemeden sonra silinir; çalışma anında `List<String>` ile `List<Integer>` aynı sınıftır, bu yüzden `new T()` yapılamaz. Wildcard'lar: `? extends T` okumak, `? super T` yazmak için."
+  },
+  {
+    "id": "java-42",
+    "topic": "java",
+    "freq": 2,
+    "question": "Spring'de Dependency Injection ve IoC nedir?",
+    "answer": "Inversion of Control: nesnelerin oluşturulması ve bağımlılıkların yönetilmesi sınıfın kendisinden alınıp Spring container'a bırakılır. Dependency Injection bunun uygulanış biçimidir: bağımlılıklar dışarıdan verilir. Constructor injection önerilir; alanlar final olur ve test etmek kolaylaşır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-43",
+    "topic": "java",
+    "freq": 2,
+    "question": "Spring'de @Component, @Service, @Repository ve @Controller farkı nedir?",
+    "answer": "Hepsi sınıfı Spring bean'i olarak kaydeder; `@Service`, `@Repository` ve `@Controller` aslında katmanı belirten özelleşmiş `@Component`'lerdir. `@Repository` ayrıca veritabanı exception'larını Spring'in DataAccessException'ına çevirir. `@RestController` = `@Controller` + `@ResponseBody`.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-44",
+    "topic": "java",
+    "freq": 2,
+    "question": "JPA/Hibernate'te lazy ve eager loading farkı nedir? N+1 problemi?",
+    "answer": "Eager'da ilişkili veri ana nesneyle hemen yüklenir; lazy'de ilişkiye ilk erişildiğinde yüklenir. N+1 problemi: 1 sorguyla N kayıt çekip sonra her birinin ilişkisi için ayrı sorgu atılmasıdır (toplam N+1 sorgu). Çözüm: `JOIN FETCH`, `@EntityGraph` veya batch fetching.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-45",
+    "topic": "java",
+    "freq": 1,
+    "question": "Record nedir?",
+    "answer": "Java 16 ile gelen, değişmez veri taşıyıcı sınıflar için kısa sözdizimidir: `record Kisi(String ad, int yas) {}`. Constructor, erişim metotları (`ad()`), `equals`, `hashCode` ve `toString` otomatik oluşur. Alanlar final'dır ve record extend edilemez."
+  },
+  {
+    "id": "java-46",
+    "topic": "java",
+    "freq": 1,
+    "question": "Sealed class nedir?",
+    "answer": "Java 17 ile kalıcı hale geldi: bir sınıfın veya interface'in hangi sınıflarca extend/implement edilebileceğini `permits` ile kısıtlar. Hiyerarşiyi kapalı tutar ve switch pattern matching'de derleyicinin tüm durumların ele alındığını kontrol etmesini sağlar."
+  },
+  {
+    "id": "java-47",
+    "topic": "java",
+    "freq": 1,
+    "question": "Virtual thread nedir?",
+    "answer": "Java 21 ile gelen, JVM'in yönettiği hafif thread'lerdir. İşletim sistemi thread'ine birebir bağlı olmadıkları için milyonlarcası oluşturulabilir; bloklayıcı I/O'da beklerken taşıyıcı thread'i serbest bırakırlar. Çok sayıda eşzamanlı isteği basit, bloklayıcı kodla ölçeklemeyi sağlar."
+  },
+  {
+    "id": "java-48",
+    "topic": "java",
+    "freq": 1,
+    "question": "ClassLoader nedir?",
+    "answer": "Sınıfları çalışma anında JVM'e yükleyen bileşendir. Hiyerarşisi: Bootstrap (çekirdek sınıflar), Platform ve Application (classpath). Parent delegation modeli kullanılır: önce üst loader'a sorulur, o bulamazsa kendisi yükler."
+  },
+  {
+    "id": "java-49",
+    "topic": "java",
+    "freq": 1,
+    "question": "Reflection nedir?",
+    "answer": "Çalışma anında sınıfların alanlarını, metotlarını ve constructor'larını inceleme ve çağırma yeteneğidir (`Class.forName`, `getDeclaredMethods`, `setAccessible`). Spring, Hibernate ve JUnit yoğun kullanır. Yavaştır, kapsüllemeyi deler ve derleme zamanı kontrolünü kaybettirir."
+  },
+  {
+    "id": "java-50",
+    "topic": "java",
+    "freq": 1,
+    "question": "CompletableFuture nedir?",
+    "answer": "Java 8'deki asenkron programlama aracıdır. `supplyAsync` ile başlatılır; `thenApply`, `thenCompose`, `thenCombine` ile zincirlenir; `exceptionally` ile hata yakalanır; `allOf` ile birden çok iş beklenir. Future'dan farkı, bloklamadan sonuç üzerine işlem kurabilmendir."
+  },
+  {
+    "id": "java-51",
+    "topic": "java",
+    "freq": 1,
+    "question": "wait()/notify() ile sleep() farkı nedir?",
+    "answer": "`sleep()` Thread'in static metodudur; thread'i belirli süre durdurur ama tuttuğu kilidi bırakmaz. `wait()` Object metodudur; synchronized blok içinde çağrılır, kilidi bırakır ve `notify()`/`notifyAll()` gelene kadar bekler. Thread'ler arası koordinasyonda bugün genelde `BlockingQueue` veya `Condition` tercih edilir."
+  },
+  {
+    "id": "java-52",
+    "topic": "java",
+    "freq": 1,
+    "question": "Java'da memory leak nasıl oluşur?",
+    "answer": "GC olmasına rağmen artık gerekmeyen nesnelere referans tutulmaya devam edilirse oluşur. Örnekler: sürekli büyüyen static koleksiyonlar, kaldırılmayan listener'lar, kapatılmayan kaynaklar, temizlenmeyen ThreadLocal'lar, equals/hashCode'u bozuk anahtarlarla dolan HashMap'ler."
+  },
+  {
+    "id": "java-53",
+    "topic": "java",
+    "freq": 1,
+    "question": "Diamond problem nedir, Java'da nasıl çözülür?",
+    "answer": "Bir sınıfın aynı metodu tanımlayan iki üst türden miras alıp hangisini kullanacağının belirsiz olmasıdır. Java sınıflarda çoklu kalıtıma izin vermeyerek bunu önler. İki interface aynı `default` metodu tanımlarsa sınıf o metodu override etmek zorundadır ve istediğini `ArayuzA.super.metot()` ile çağırabilir."
+  },
+  {
+    "id": "java-54",
+    "topic": "java",
+    "freq": 1,
+    "question": "clone() ile shallow ve deep copy farkı nedir?",
+    "answer": "`Object.clone()` (Cloneable gerektirir) varsayılan olarak shallow copy yapar: referans alanlar aynı nesneleri gösterir. Deep copy için iç nesneler de ayrıca kopyalanmalıdır. clone sorunlu bir API olduğundan copy constructor veya static factory metodu (`Kisi.kopyala(k)`) önerilir."
+  },
+  {
+    "id": "sql-1",
+    "topic": "sql",
+    "freq": 3,
+    "question": "JOIN türleri nelerdir?",
+    "answer": "INNER JOIN: iki tabloda da eşleşen satırlar. LEFT JOIN: soldaki tüm satırlar; sağda eşleşme yoksa NULL. RIGHT JOIN: tersi. FULL OUTER JOIN: iki taraftaki tüm satırlar (MySQL desteklemez, LEFT ve RIGHT JOIN'i UNION ile birleştirerek yapılır). CROSS JOIN: tüm kombinasyonlar. SELF JOIN: tablonun kendisiyle birleşmesi."
+  },
+  {
+    "id": "sql-2",
+    "topic": "sql",
+    "freq": 3,
+    "question": "WHERE ile HAVING farkı nedir?",
+    "answer": "WHERE gruplamadan önce tek tek satırları filtreler ve aggregate fonksiyon kullanamaz. HAVING, GROUP BY'dan sonra grupları filtreler ve aggregate kullanabilir.\n```SELECT departman, COUNT(*)\nFROM calisan\nWHERE aktif = 1\nGROUP BY departman\nHAVING COUNT(*) > 5;```"
+  },
+  {
+    "id": "sql-3",
+    "topic": "sql",
+    "freq": 3,
+    "question": "GROUP BY ve aggregate fonksiyonlar nasıl çalışır?",
+    "answer": "GROUP BY aynı değerlere sahip satırları gruplar; aggregate fonksiyonlar her grup için tek bir değer üretir: COUNT, SUM, AVG, MIN, MAX. SELECT'te aggregate olmayan her sütun GROUP BY'da da yer almalıdır. Aggregate fonksiyonlar (COUNT(*) hariç) NULL'ları yok sayar."
+  },
+  {
+    "id": "sql-4",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Primary key, foreign key ve unique key farkı nedir?",
+    "answer": "Primary key satırı benzersiz tanımlar, NULL olamaz ve tabloda bir tane olur. Unique değerlerin benzersiz olmasını sağlar, bir tabloda birden çok olabilir ve çoğu veritabanında NULL'a izin verir. Foreign key başka bir tablonun primary/unique anahtarına referans verir ve referans bütünlüğünü korur (olmayan bir müşteriye sipariş eklenemez)."
+  },
+  {
+    "id": "sql-5",
+    "topic": "sql",
+    "freq": 3,
+    "question": "DELETE, TRUNCATE ve DROP farkı nedir?",
+    "answer": "DELETE satırları (WHERE ile seçerek) siler, satır satır loglar, trigger'ları tetikler ve transaction içinde geri alınabilir. TRUNCATE tablodaki tüm satırları hızlıca siler, WHERE almaz ve çoğu veritabanında identity sayacını sıfırlar. DROP tabloyu yapısı ve index'leriyle birlikte tamamen kaldırır."
+  },
+  {
+    "id": "sql-6",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Index nedir? Avantaj ve dezavantajları?",
+    "answer": "Satırları tüm tabloyu taramadan bulmayı sağlayan veri yapısıdır (genelde B-tree); kitaptaki dizin gibi. WHERE, JOIN ve ORDER BY'ı hızlandırır. Dezavantajı: ek disk alanı kaplar ve her INSERT/UPDATE/DELETE'te index de güncellendiği için yazmayı yavaşlatır. Az farklı değeri olan sütunlarda pek fayda sağlamaz."
+  },
+  {
+    "id": "sql-7",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Normalizasyon nedir? 1NF, 2NF, 3NF'yi açıkla.",
+    "answer": "Veri tekrarını ve güncelleme anomalilerini azaltmak için tabloları düzenlemektir. 1NF: her hücrede tek (atomik) değer, tekrar eden grup yok. 2NF: 1NF + anahtar olmayan her sütun bileşik primary key'in tamamına bağlı (kısmi bağımlılık yok). 3NF: 2NF + anahtar olmayan sütunlar birbirine bağlı değil (geçişli bağımlılık yok)."
+  },
+  {
+    "id": "sql-8",
+    "topic": "sql",
+    "freq": 3,
+    "question": "İkinci en yüksek maaşı nasıl bulursun?",
+    "answer": "```SELECT MAX(maas) FROM calisan\nWHERE maas < (SELECT MAX(maas) FROM calisan);```\nAlternatif: `SELECT DISTINCT maas FROM calisan ORDER BY maas DESC LIMIT 1 OFFSET 1;`. N'inci en yüksek için DENSE_RANK() kullanılır."
+  },
+  {
+    "id": "sql-9",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Tabloda tekrar eden kayıtları nasıl bulursun?",
+    "answer": "```SELECT email, COUNT(*)\nFROM kullanici\nGROUP BY email\nHAVING COUNT(*) > 1;```\nTekrarları silmek için `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)` ile numaralandırıp numarası 1'den büyük olanlar silinir."
+  },
+  {
+    "id": "sql-10",
+    "topic": "sql",
+    "freq": 3,
+    "question": "ACID nedir?",
+    "answer": "Transaction'ların güvenilirlik garantileridir. Atomicity: ya hepsi ya hiçbiri. Consistency: veritabanı bir geçerli durumdan diğerine geçer, kurallar bozulmaz. Isolation: eşzamanlı transaction'lar birbirini bozmaz. Durability: commit edilen veri, sistem çökse bile kalıcıdır."
+  },
+  {
+    "id": "sql-11",
+    "topic": "sql",
+    "freq": 3,
+    "question": "UNION ile UNION ALL farkı nedir?",
+    "answer": "İkisi de iki sorgunun sonucunu alt alta birleştirir; sütun sayıları ve tipleri uyumlu olmalıdır. UNION tekrar eden satırları kaldırır, bunun için ek karşılaştırma maliyeti vardır. UNION ALL tekrarları korur ve daha hızlıdır. Tekrar olmayacağını biliyorsan UNION ALL kullan."
+  },
+  {
+    "id": "sql-12",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Subquery ile JOIN farkı nedir? Hangisi tercih edilir?",
+    "answer": "Subquery başka bir sorgunun içindeki sorgudur; correlated subquery dış sorgunun her satırı için yeniden çalışabilir. JOIN tabloları yan yana birleştirir. Modern optimizer'lar birçok subquery'yi JOIN'e çevirir, ama JOIN genelde daha okunaklı ve performansı daha öngörülebilirdir. Varlık kontrolü için EXISTS iyi bir seçimdir."
+  },
+  {
+    "id": "sql-13",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Bir SQL sorgusunun mantıksal çalışma sırası nedir?",
+    "answer": "FROM ve JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/OFFSET. Bu yüzden SELECT'te verilen bir takma ad (alias) WHERE'de kullanılamaz ama ORDER BY'da kullanılabilir."
+  },
+  {
+    "id": "sql-14",
+    "topic": "sql",
+    "freq": 3,
+    "question": "Clustered ve non-clustered index farkı nedir?",
+    "answer": "Clustered index tablonun satırlarını fiziksel olarak index sırasına göre saklar; tabloda bir tane olur (genelde primary key). Non-clustered index ayrı bir yapıdır; anahtarı ve satırın yerini gösteren bir işaretçiyi tutar, birden çok olabilir. Clustered index aralık sorgularında çok hızlıdır."
+  },
+  {
+    "id": "sql-15",
+    "topic": "sql",
+    "freq": 3,
+    "question": "COUNT(*), COUNT(sütun) ve COUNT(DISTINCT sütun) farkı nedir?",
+    "answer": "COUNT(*) NULL'lar dahil tüm satırları sayar. COUNT(sütun) o sütunun NULL olmayan değerlerini sayar. COUNT(DISTINCT sütun) NULL olmayan benzersiz değerleri sayar."
+  },
+  {
+    "id": "sql-16",
+    "topic": "sql",
+    "freq": 3,
+    "question": "NULL değerler nasıl karşılaştırılır?",
+    "answer": "NULL 'bilinmeyen' demektir; `= NULL` veya `<> NULL` hiçbir zaman true olmaz, `IS NULL` ve `IS NOT NULL` kullanılır. NULL ile yapılan her aritmetik işlem NULL döner; yerine varsayılan değer koymak için `COALESCE(sutun, 0)`. Dikkat: `NOT IN (...)` listesinde NULL varsa sorgu hiç satır döndürmez."
+  },
+  {
+    "id": "sql-17",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Window function nedir? ROW_NUMBER, RANK ve DENSE_RANK farkı?",
+    "answer": "Satırları tek satıra indirmeden, her satır için bir pencere üzerinde hesap yapar: `OVER (PARTITION BY ... ORDER BY ...)`. Eşit değerlerde ROW_NUMBER hep farklı numara verir (1, 2, 3). RANK aynı sırayı verip boşluk bırakır (1, 1, 3). DENSE_RANK boşluk bırakmaz (1, 1, 2)."
+  },
+  {
+    "id": "sql-18",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Her departmanda en yüksek maaş alan çalışanı nasıl bulursun?",
+    "answer": "```SELECT * FROM (\n  SELECT c.*, RANK() OVER (\n    PARTITION BY departman_id\n    ORDER BY maas DESC) AS r\n  FROM calisan c\n) t\nWHERE r = 1;```\nAlternatif: departman bazında MAX(maas) hesaplayan bir alt sorguyla JOIN yapmak."
+  },
+  {
+    "id": "sql-19",
+    "topic": "sql",
+    "freq": 2,
+    "question": "CTE (WITH) nedir?",
+    "answer": "Common Table Expression: sorgu içinde isim verilen geçici bir sonuç kümesidir: `WITH aktif AS (SELECT ...) SELECT ... FROM aktif`. Karmaşık sorguları okunur adımlara böler, aynı alt sorguyu tekrar yazmayı önler ve recursive sorgulara imkân verir."
+  },
+  {
+    "id": "sql-20",
+    "topic": "sql",
+    "freq": 2,
+    "question": "View nedir?",
+    "answer": "Kayıtlı bir SELECT sorgusudur; sanal tablo gibi kullanılır ve kendi verisini saklamaz (materialized view hariç). Karmaşık sorguları basitleştirir ve kullanıcılara sadece belirli sütun ve satırları göstererek güvenlik sağlar."
+  },
+  {
+    "id": "sql-21",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Stored procedure ile function farkı nedir?",
+    "answer": "Function bir değer (veya tablo) döndürmek zorundadır, SELECT içinde kullanılabilir ve genelde veri değiştirmez. Stored procedure değer döndürmek zorunda değildir; output parametreleri ve birden çok sonuç kümesi dönebilir, INSERT/UPDATE yapabilir, transaction yönetebilir ve `CALL`/`EXEC` ile çağrılır."
+  },
+  {
+    "id": "sql-22",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Transaction isolation level'ları nelerdir?",
+    "answer": "Read Uncommitted: commit edilmemiş veriyi görebilir (dirty read). Read Committed: sadece commit edilmiş veriyi görür, ama aynı satır iki okumada farklı gelebilir (non-repeatable read). Repeatable Read: okunan satırlar değişmez ama yeni satırlar görünebilir (phantom read). Serializable: hepsini önler ama en yavaşıdır. PostgreSQL ve SQL Server'da varsayılan Read Committed, MySQL InnoDB'de Repeatable Read'dir."
+  },
+  {
+    "id": "sql-23",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Self join nedir? Örnek ver.",
+    "answer": "Bir tablonun kendisiyle birleştirilmesidir; hiyerarşik ilişkilerde kullanılır.\n```SELECT c.ad AS calisan, y.ad AS yonetici\nFROM calisan c\nLEFT JOIN calisan y ON c.yonetici_id = y.id;```"
+  },
+  {
+    "id": "sql-24",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Denormalizasyon nedir, ne zaman yapılır?",
+    "answer": "Okuma performansını artırmak için bilinçli olarak veri tekrarı eklemek veya tabloları birleştirmektir (örneğin siparişte müşteri adını da tutmak). Raporlamada ve çok okunan sistemlerde JOIN maliyetini azaltır; bedeli tutarlılığı korumanın zorlaşması ve yazmanın yavaşlamasıdır."
+  },
+  {
+    "id": "sql-25",
+    "topic": "sql",
+    "freq": 2,
+    "question": "CHAR ile VARCHAR farkı nedir?",
+    "answer": "CHAR(n) sabit uzunluktadır, kısa değerler boşlukla doldurulur; ülke kodu gibi hep aynı uzunluktaki veriler için uygundur. VARCHAR(n) değişken uzunluktadır, sadece gereken kadar yer (artı uzunluk bilgisi) kullanır. Çoğu metin için VARCHAR tercih edilir."
+  },
+  {
+    "id": "sql-26",
+    "topic": "sql",
+    "freq": 2,
+    "question": "IN ile EXISTS farkı nedir?",
+    "answer": "IN değeri bir liste veya alt sorgu sonucuyla karşılaştırır. EXISTS alt sorgunun en az bir satır döndürüp döndürmediğine bakar ve ilk eşleşmede durur; büyük alt sorgularda genelde daha verimlidir. Alt sorguda NULL varsa NOT IN hiç sonuç döndürmez; NOT EXISTS bu sorunu yaşamaz."
+  },
+  {
+    "id": "sql-27",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Composite index nedir? Sütun sırası neden önemli?",
+    "answer": "Birden çok sütun üzerindeki index'tir, örneğin (soyad, ad). Leftmost prefix kuralı geçerlidir: index soldan başlayan sütunlar için kullanılabilir. (soyad) veya (soyad, ad) ile filtrelemede işe yarar, sadece (ad) ile filtrelemede genelde yaramaz. Eşitlik koşulu olan ve daha seçici sütunlar başa konur."
+  },
+  {
+    "id": "sql-28",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Trigger nedir?",
+    "answer": "Bir tabloda INSERT, UPDATE veya DELETE olduğunda otomatik çalışan prosedürdür (BEFORE veya AFTER). Denetim kaydı (audit log) tutmak ya da karmaşık kuralları uygulamak için kullanılır. İş mantığını gizlediği ve hata ayıklamayı zorlaştırdığı için dikkatli kullanılmalıdır."
+  },
+  {
+    "id": "sql-29",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Constraint'ler nelerdir?",
+    "answer": "Veri bütünlüğünü sağlayan kurallardır: NOT NULL (boş olamaz), UNIQUE (benzersiz), PRIMARY KEY, FOREIGN KEY (referans bütünlüğü), CHECK (koşul, örneğin `yas >= 18`), DEFAULT (değer verilmezse kullanılacak değer)."
+  },
+  {
+    "id": "sql-30",
+    "topic": "sql",
+    "freq": 2,
+    "question": "LIKE ve wildcard karakterler nasıl kullanılır?",
+    "answer": "`%` sıfır veya daha fazla karakteri, `_` tek bir karakteri temsil eder. `LIKE 'Ah%'` Ah ile başlayanları, `LIKE '%can'` can ile bitenleri, `LIKE '_li'` üç harfli ve 'li' ile bitenleri bulur. Başında % olan aramalar normal index'i kullanamaz."
+  },
+  {
+    "id": "sql-31",
+    "topic": "sql",
+    "freq": 2,
+    "question": "CASE WHEN nasıl kullanılır?",
+    "answer": "SQL'in if-else yapısıdır; sorgu içinde koşula göre değer üretir.\n```SELECT ad,\n  CASE WHEN maas >= 50000 THEN 'Yüksek'\n       WHEN maas >= 30000 THEN 'Orta'\n       ELSE 'Düşük' END AS seviye\nFROM calisan;```\nKoşullu sayım için de kullanılır: `SUM(CASE WHEN durum = 'iptal' THEN 1 ELSE 0 END)`."
+  },
+  {
+    "id": "sql-32",
+    "topic": "sql",
+    "freq": 2,
+    "question": "SQL injection nedir, nasıl önlenir?",
+    "answer": "Kullanıcı girdisinin doğrudan sorgu metnine eklenmesiyle saldırganın sorguyu değiştirebilmesidir; örneğin girdi olarak `' OR '1'='1` vermek. Önlemek için parametreli sorgular kullanılır (Java'da PreparedStatement, ORM'lerde parametre bağlama). Ek olarak en az yetki prensibi ve girdi doğrulama uygulanır."
+  },
+  {
+    "id": "sql-33",
+    "topic": "sql",
+    "freq": 2,
+    "question": "N'inci en yüksek maaşı genel olarak nasıl bulursun?",
+    "answer": "```SELECT DISTINCT maas FROM (\n  SELECT maas,\n    DENSE_RANK() OVER (ORDER BY maas DESC) AS r\n  FROM calisan\n) t\nWHERE r = 3; -- 3. en yüksek```\nDENSE_RANK aynı maaşı alanları tek sıra saydığı için doğru sonucu verir."
+  },
+  {
+    "id": "sql-34",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Yavaş bir sorguyu nasıl optimize edersin?",
+    "answer": "Önce EXPLAIN (veya EXPLAIN ANALYZE) ile çalışma planına bak: tam tablo taraması var mı? WHERE ve JOIN sütunlarına uygun index ekle, `SELECT *` yerine gereken sütunları seç, index'li sütuna fonksiyon uygulamaktan kaçın, gereksiz alt sorguları JOIN'e çevir, sonucu LIMIT ile sınırla ve istatistiklerin güncel olduğundan emin ol."
+  },
+  {
+    "id": "sql-35",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Hiç sipariş vermemiş müşterileri nasıl bulursun?",
+    "answer": "```SELECT m.*\nFROM musteri m\nLEFT JOIN siparis s ON s.musteri_id = m.id\nWHERE s.id IS NULL;```\nAlternatif: `WHERE NOT EXISTS (SELECT 1 FROM siparis s WHERE s.musteri_id = m.id)`."
+  },
+  {
+    "id": "sql-36",
+    "topic": "sql",
+    "freq": 2,
+    "question": "CROSS JOIN nedir, ne zaman kullanılır?",
+    "answer": "İki tablonun tüm satır kombinasyonlarını üretir (kartezyen çarpım): 10 × 20 = 200 satır. Tüm beden-renk kombinasyonlarını ya da bir tarih takvimini üretmek gibi durumlarda kullanılır. JOIN koşulunu unutmak da yanlışlıkla bu sonucu verir."
+  },
+  {
+    "id": "sql-37",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Veritabanında deadlock nedir?",
+    "answer": "İki transaction'ın birbirinin kilitlediği satırı beklemesidir. Veritabanı bunu tespit edip birini iptal eder (rollback). Önlemek için tablolara ve satırlara hep aynı sırayla erişilir, transaction'lar kısa tutulur ve uygun index'ler kullanılır (gereksiz kilitlenen satır sayısı azalır)."
+  },
+  {
+    "id": "sql-38",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Partitioning ile sharding farkı nedir?",
+    "answer": "Partitioning büyük bir tabloyu aynı veritabanı sunucusu içinde parçalara bölmektir (örneğin tarihe göre aylık bölümler). Sharding veriyi bir anahtara göre (örneğin kullanıcı ID) birden çok sunucuya dağıtmaktır; yatay ölçekleme sağlar ama sunucular arası JOIN ve transaction'ı zorlaştırır."
+  },
+  {
+    "id": "sql-39",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Replication nedir?",
+    "answer": "Verinin birden çok veritabanı sunucusuna kopyalanmasıdır. Primary-replica modelinde yazmalar ana sunucuya gider, okumalar kopyalara dağıtılabilir. Yüksek erişilebilirlik ve okuma ölçeklemesi sağlar; asenkron replikasyonda kopyalar kısa süre geride kalabilir (replication lag)."
+  },
+  {
+    "id": "sql-40",
+    "topic": "sql",
+    "freq": 1,
+    "question": "SQL ile NoSQL farkı nedir?",
+    "answer": "SQL veritabanları sabit şemalı ilişkisel tablolar kullanır, JOIN ve güçlü ACID transaction'lar sunar, genelde dikey ölçeklenir. NoSQL (doküman: MongoDB, anahtar-değer: Redis, geniş sütun: Cassandra, graf: Neo4j) esnek şemalıdır ve yatay ölçeklemeye uygundur; tutarlılık garantileri ürüne göre değişir. Seçim veri yapısına ve erişim desenine göre yapılır."
+  },
+  {
+    "id": "sql-41",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Materialized view nedir?",
+    "answer": "Sorgu sonucunu fiziksel olarak saklayan view'dır. Normal view'dan farkı, her sorgulamada yeniden hesaplanmamasıdır: okuma çok hızlıdır ama veri eskiyebilir ve periyodik olarak yenilenmesi (REFRESH) gerekir. Raporlama ve ağır aggregate sorguları için kullanılır."
+  },
+  {
+    "id": "sql-42",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Recursive CTE nedir?",
+    "answer": "Kendine referans veren CTE'dir; organizasyon şeması, kategori ağacı gibi hiyerarşik verileri sorgulamak için kullanılır. Bir başlangıç (anchor) sorgusu ile UNION ALL'la bağlanan, kendini çağıran bir kısımdan oluşur: `WITH RECURSIVE ...`."
+  },
+  {
+    "id": "sql-43",
+    "topic": "sql",
+    "freq": 1,
+    "question": "LAG ve LEAD fonksiyonları ne işe yarar?",
+    "answer": "Window function'lardır: LAG bir önceki satırın, LEAD bir sonraki satırın değerini getirir. Ay ay satış değişimi gibi ardışık satırları karşılaştırmak için kullanılır: `satis - LAG(satis) OVER (ORDER BY ay)`."
+  },
+  {
+    "id": "sql-44",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Optimistic ve pessimistic locking farkı nedir?",
+    "answer": "Pessimistic locking veriyi okurken kilitler (`SELECT ... FOR UPDATE`), başkası değiştiremez; çakışmanın sık olduğu durumlara uygundur. Optimistic locking kilitlemez; satırda bir version sütunu tutar, güncellerken version değişmişse işlem reddedilir ve tekrar denenir. Çakışmanın nadir olduğu durumlarda daha performanslıdır (JPA'da `@Version`)."
+  },
+  {
+    "id": "sql-45",
+    "topic": "sql",
+    "freq": 1,
+    "question": "Cursor nedir?",
+    "answer": "Sorgu sonucunda satır satır dolaşıp her satır üzerinde işlem yapmayı sağlayan yapıdır. Küme tabanlı (set-based) SQL işlemlerinden çok daha yavaş olduğu için mümkün olduğunca kaçınılır."
+  },
+  {
+    "id": "sql-46",
+    "topic": "sql",
+    "freq": 1,
+    "question": "COALESCE ve NULLIF ne işe yarar?",
+    "answer": "`COALESCE(a, b, c)` NULL olmayan ilk değeri döner; varsayılan değer atamak için kullanılır. `NULLIF(a, b)` iki değer eşitse NULL, değilse a döner; sıfıra bölme hatasından kaçınmak için kullanılır: `x / NULLIF(y, 0)`."
+  },
+  {
+    "id": "sql-47",
+    "topic": "sql",
+    "freq": 1,
+    "question": "OLTP ile OLAP farkı nedir?",
+    "answer": "OLTP günlük işlemler içindir: çok sayıda kısa okuma ve yazma (sipariş, banka işlemi), normalize şema. OLAP analiz ve raporlama içindir: büyük veri üzerinde az sayıda ağır okuma sorgusu, veri ambarı ve denormalize (yıldız) şema."
+  },
+  {
+    "id": "react-1",
+    "topic": "react",
+    "freq": 3,
+    "question": "React nedir? Virtual DOM nasıl çalışır?",
+    "answer": "React, arayüzü küçük ve tekrar kullanılabilir component'lere bölerek kurmayı sağlayan bir JavaScript kütüphanesidir; bildirimseldir (declarative): ekranın state'e göre nasıl görüneceğini tarif edersin, DOM'u elle değiştirmezsin. State değişince React yeni bir sanal ağaç (virtual DOM) oluşturur, öncekiyle karşılaştırır (reconciliation/diffing) ve gerçek DOM'da sadece değişen kısımları günceller. Gerçek DOM işlemleri pahalı olduğu için bu yaklaşım hem hızlı hem de yazması kolaydır."
+  },
+  {
+    "id": "react-2",
+    "topic": "react",
+    "freq": 3,
+    "question": "Props ile state arasındaki fark nedir?",
+    "answer": "Props, bir component'e üst component'ten dışarıdan gelen verilerdir ve component içinde değiştirilmez (read-only). State, component'in kendi içinde tuttuğu ve zamanla değişebilen veridir; `useState` ile tanımlanır. State değişince component yeniden render edilir. Veri yukarıdan aşağıya props ile akar (one-way data flow); alt component'in üsttekini değiştirmesi gerekirse üstten bir fonksiyon props olarak verilir."
+  },
+  {
+    "id": "react-3",
+    "topic": "react",
+    "freq": 3,
+    "question": "useState nasıl çalışır? State güncellemesi neden hemen görünmez?",
+    "answer": "`const [sayi, setSayi] = useState(0)` bir değer ve onu güncelleyen fonksiyon döner (dizi destructuring'i bu yüzden). `setSayi` çağrılınca değer hemen değişmez; React güncellemeyi planlar, birden fazla güncellemeyi birleştirir (batching) ve bir sonraki render'da yeni değeri verir. Bu yüzden set'ten hemen sonra değişkeni okumak eski değeri verir. Önceki değere göre güncellerken fonksiyonlu hâli kullanılır: `setSayi(s => s + 1)`."
+  },
+  {
+    "id": "react-4",
+    "topic": "react",
+    "freq": 3,
+    "question": "useEffect ne işe yarar? Dependency array nasıl çalışır?",
+    "answer": "Render'dan sonra yan etkileri (API isteği, abonelik, zamanlayıcı, DOM işlemi) çalıştırır. Dependency array yoksa her render'dan sonra çalışır; `[]` ise sadece ilk render'dan sonra bir kez; `[id]` ise ilk seferde ve `id` her değiştiğinde. Effect'ten döndürülen fonksiyon cleanup'tır: bir sonraki effect'ten önce ve component kaldırılırken çalışır (aboneliği iptal etmek, interval'i temizlemek). Geliştirme ortamında StrictMode effect'leri hataları yakalamak için iki kez çalıştırabilir."
+  },
+  {
+    "id": "react-5",
+    "topic": "react",
+    "freq": 3,
+    "question": "Liste render ederken key neden gerekli? Index'i key yapmak neden sorunlu?",
+    "answer": "`key`, React'in listedeki hangi elemanın eklendiğini, silindiğini ya da yer değiştirdiğini anlamasını sağlar; her eleman için benzersiz ve sabit olmalıdır: `items.map(i => <Item key={i.id} ... />)`. Index'i key yapmak, liste sıralanınca, başa eleman eklenince ya da silinince yanlış elemanın state'inin (örneğin bir input'taki yazının) başka satıra kaymasına ve gereksiz yeniden render'a yol açar. Sadece hiç değişmeyen statik listelerde index kabul edilebilir."
+  },
+  {
+    "id": "react-6",
+    "topic": "react",
+    "freq": 3,
+    "question": "State neden doğrudan değiştirilmez? Dizi ve nesne state'i nasıl güncellenir?",
+    "answer": "React state'in değişip değişmediğini referansa bakarak anlar. `user.name = 'Ali'` ya da `list.push(x)` aynı referansı değiştirdiği için React değişikliği fark etmeyebilir ve ekran güncellenmez. Bunun yerine her zaman yeni bir kopya oluşturulur: `setUser({...user, name: 'Ali'})`, eklemek için `setList([...list, x])`, silmek için `setList(list.filter(i => i.id !== id))`, güncellemek için `map`. Bu immutability ilkesidir.",
+    "fromNotes": true
+  },
+  {
+    "id": "react-7",
+    "topic": "react",
+    "freq": 2,
+    "question": "Controlled ve uncontrolled component farkı nedir?",
+    "answer": "Controlled component'te form elemanının değeri React state'inde tutulur: `<input value={ad} onChange={e => setAd(e.target.value)} />`; doğrulama ve anlık işlem kolaydır. Uncontrolled component'te değer DOM'da durur ve gerektiğinde `useRef` ile okunur. React'te genelde controlled yapı tercih edilir; dosya input'u gibi bazı elemanlar doğası gereği uncontrolled'dır."
+  },
+  {
+    "id": "react-8",
+    "topic": "react",
+    "freq": 2,
+    "question": "Bir component ne zaman yeniden render olur?",
+    "answer": "Kendi state'i değiştiğinde, üst component'i yeniden render olduğunda (props değişmese bile) ve kullandığı bir Context'in değeri değiştiğinde. Render, DOM'un mutlaka değişmesi demek değildir; React sonucu karşılaştırır ve sadece farkı uygular. Gereksiz render'lar `React.memo`, `useMemo` ve `useCallback` ile azaltılabilir, ama önce gerçekten bir performans sorunu olup olmadığına bakılmalıdır."
+  },
+  {
+    "id": "react-9",
+    "topic": "react",
+    "freq": 2,
+    "question": "useMemo, useCallback ve React.memo arasındaki fark nedir?",
+    "answer": "`useMemo` pahalı bir hesaplamanın sonucunu bağımlılıklar değişmedikçe saklar: `useMemo(() => hesapla(liste), [liste])`. `useCallback` bir fonksiyonun kendisini saklar, her render'da yeni fonksiyon oluşmasını engeller. `React.memo` bir component'i sarar ve props'u değişmediyse yeniden render etmez. `useCallback` genelde `React.memo`'lu bir alt component'e fonksiyon verirken anlam kazanır. Gereksiz kullanımı kodu karmaşıklaştırır."
+  },
+  {
+    "id": "react-10",
+    "topic": "react",
+    "freq": 2,
+    "question": "Context API nedir? Prop drilling ne demek?",
+    "answer": "Prop drilling, bir veriyi derindeki bir component'e ulaştırmak için aradaki, veriyi kullanmayan component'lerden props olarak geçirmektir. Context, veriyi bir `Provider` ile sağlayıp ağacın altındaki her component'in `useContext` ile doğrudan okumasını sağlar: tema, dil, giriş yapmış kullanıcı gibi global veriler için uygundur. Context değeri değişince onu kullanan tüm component'ler yeniden render olur; sık değişen büyük state için Redux, Zustand gibi araçlar daha uygun olabilir."
+  },
+  {
+    "id": "react-11",
+    "topic": "react",
+    "freq": 2,
+    "question": "Custom hook nedir? Hook kuralları nelerdir?",
+    "answer": "Custom hook, adı `use` ile başlayan ve içinde başka hook'lar kullanan fonksiyondur; component'ler arasında state'li mantığı paylaşmayı sağlar (örneğin `useFetch(url)` loading, data ve error döner). Kurallar: hook'lar sadece function component'lerin veya başka hook'ların en üst seviyesinde çağrılır; döngü, koşul veya iç içe fonksiyon içinde çağrılmaz. React hook'ları çağrılma sırasına göre eşleştirdiği için sıra her render'da aynı kalmalıdır."
+  },
+  {
+    "id": "react-12",
+    "topic": "react",
+    "freq": 2,
+    "question": "useRef ne işe yarar? useState'ten farkı ne?",
+    "answer": "`useRef` render'lar arasında korunan, `.current` alanı olan bir kutu döner. İki tipik kullanımı var: bir DOM elemanına erişmek (`inputRef.current.focus()`) ve render'ı tetiklemeden değer saklamak (interval id'si, önceki değer). Farkı: ref değişince component yeniden render olmaz; state değişince olur. Ekranda görünecek veri state'te, görünmeyecek yardımcı veri ref'te tutulur."
+  },
+  {
+    "id": "react-13",
+    "topic": "react",
+    "freq": 2,
+    "question": "Class component ile function component farkı nedir?",
+    "answer": "Eskiden state ve lifecycle metotları (`componentDidMount`, `componentDidUpdate`, `componentWillUnmount`) sadece class component'lerde vardı. Hook'larla (React 16.8) function component'ler de bunları yapabilir hale geldi ve bugün standart oldular: daha kısa, `this` karmaşası yok, mantık custom hook'larla paylaşılabilir. Eşleşme: mount → `useEffect(..., [])`, update → bağımlılıklı `useEffect`, unmount → effect'in cleanup fonksiyonu."
+  },
+  {
+    "id": "react-14",
+    "topic": "react",
+    "freq": 1,
+    "question": "Koşullu render'da && kullanmanın tuzağı nedir?",
+    "answer": "`{liste.length && <Liste />}` liste boşken ekrana `0` yazdırır, çünkü `&&` sol taraf falsy ise onu döndürür ve React sayıları render eder (`false`, `null`, `undefined` ise render edilmez). Çözüm koşulu boolean yapmaktır: `{liste.length > 0 && <Liste />}` veya ternary: `{liste.length ? <Liste /> : null}`."
+  },
+  {
+    "id": "react-15",
+    "topic": "react",
+    "freq": 1,
+    "question": "SPA nedir? React Router ne işe yarar?",
+    "answer": "Single Page Application: tarayıcı sayfayı bir kez yükler, sonraki gezinmelerde sunucudan yeni HTML istemek yerine JavaScript ile içeriği değiştirir; bu yüzden geçişler hızlıdır. React Router, URL'e göre hangi component'in gösterileceğini belirler (`<Route path=\"/profil\" element={<Profil />} />`), sayfayı yenilemeden adres değiştirir (`<Link>`, `useNavigate`) ve URL parametrelerini okur (`useParams`). SPA'larda ilk yükleme ve SEO için Next.js gibi sunucu taraflı render çözümleri de kullanılır."
+  },
+  {
+    "id": "java-n1",
+    "topic": "java",
+    "freq": 2,
+    "question": "Java'nın temel özellikleri nelerdir?",
+    "answer": "Statik tiplidir: değişkenin tipi baştan yazılır ve değişmez, tip hataları derleme anında yakalanır (type-safe). Nesne yönelimlidir: her şey class ve nesneler üzerine kuruludur. Platform bağımsızdır: 'write once, run anywhere'; aynı bytecode JVM olan her makinede çalışır. Case-sensitive'dir: `name` ile `Name` farklı değişkenlerdir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n2",
+    "topic": "java",
+    "freq": 2,
+    "question": "Java kodu nasıl çalışır? Derleme süreci nedir?",
+    "answer": "Kod `.java` dosyasına yazılır, `javac` derleyicisi onu bytecode'a (`.class`) çevirir. Bytecode makineye özgü değildir; JVM onu çalıştırırken makine diline çevirir (yorumlama + JIT derleme). JavaScript'in aksine Java önce derlenir, sonra çalışır. Programın giriş noktası `public static void main(String[] args)` metodudur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n3",
+    "topic": "java",
+    "freq": 2,
+    "question": "Java'da primitive tipler nelerdir? String primitive mi?",
+    "answer": "8 primitive tip vardır: `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`. Küçük harfle yazılırlar ve değeri doğrudan tutarlar. String primitive değildir, bir class'tır (referans tip); literal ile oluşturulabildiği için primitive gibi rahat kullanılır. `Integer`, `Double` gibi büyük harfle başlayanlar primitive'lerin wrapper class'larıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n4",
+    "topic": "java",
+    "freq": 1,
+    "question": "Integer.parseInt ile Integer.valueOf farkı nedir? String.valueOf ile toString farkı?",
+    "answer": "`Integer.parseInt(\"5\")` primitive `int` döner, `Integer.valueOf(\"5\")` ise `Integer` nesnesi döner. `String.valueOf(x)` null'a dayanıklıdır: x null ise \"null\" döner. `x.toString()` ise x null ise NullPointerException fırlatır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n5",
+    "topic": "java",
+    "freq": 2,
+    "question": "switch-case'te break yazmazsan ne olur?",
+    "answer": "Fall-through olur: eşleşen case çalıştıktan sonra alttaki case'ler de break'e ya da switch'in sonuna kadar çalışır. Bu yüzden her case'in sonuna `break` konur. Java 14+ arrow sözdizimi (`case MONDAY -> ...`) fall-through yapmaz ve switch'i değer döndüren bir ifade olarak kullanmaya izin verir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n6",
+    "topic": "java",
+    "freq": 2,
+    "question": "Metot imzası nedir? Sadece dönüş tipi farklı iki metot yazılabilir mi?",
+    "answer": "İmza = metot adı + parametrelerin tipi, sayısı ve sırası. Dönüş tipi imzaya dahil değildir. Bu yüzden `int topla(int a, int b)` ve `String topla(int a, int b)` aynı class'ta derleme hatası verir; overloading için parametre listesi farklı olmalıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n7",
+    "topic": "java",
+    "freq": 1,
+    "question": "Varargs nedir?",
+    "answer": "Bir metodun değişken sayıda argüman almasını sağlar: `int toplam(int... sayilar)`. Metot içinde parametre dizi gibi kullanılır. Bir metotta tek bir varargs olabilir ve son parametre olmalıdır. JavaScript'teki rest parametresinin karşılığıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n8",
+    "topic": "java",
+    "freq": 2,
+    "question": "Array ile ArrayList farkı nedir?",
+    "answer": "Array sabit boyutludur, oluşturulduktan sonra büyümez; primitive tutabilir (`int[]`) ve kendi sort/search metotları yoktur (Arrays yardımcı sınıfı hariç). ArrayList dinamik boyutludur, eleman eklemek/silmek kolaydır, sadece nesne tutar (`List<Integer>` olur, `List<int>` olmaz) ve hazır metotları vardır. Dizide olmayan index'e erişmek ArrayIndexOutOfBoundsException, listede IndexOutOfBoundsException verir. Dizilerin varsayılan değerleri: nesnelerde null, sayılarda 0, boolean'da false.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n9",
+    "topic": "java",
+    "freq": 1,
+    "question": "Türkçe karakterlerde toUpperCase neden hatalı sonuç verebilir?",
+    "answer": "Dil belirtilmezse sistemin varsayılan locale'i kullanılır; İngilizce kurallarda 'i' → 'I' olur, Türkçede 'İ' olmalıdır. Doğru sonuç için locale verilir: `\"istanbul\".toUpperCase(Locale.forLanguageTag(\"tr-TR\"))` → \"İSTANBUL\". Tersine, Türkçe locale'li bir sunucuda teknik anahtar kelimeleri karşılaştırırken sorun çıkmaması için `Locale.ROOT` kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n10",
+    "topic": "java",
+    "freq": 3,
+    "question": "Class, object, instance ve reference arasındaki fark nedir?",
+    "answer": "Class: şablon, taslak (blueprint); somut değildir. Object/instance: class'tan `new` ile üretilen somut nesnedir, heap'te yaşar. Reference: nesnenin kendisini değil, heap'teki adresini tutan değişkendir. `House house1 = new House();` satırında `House` class, `new House()` nesne, `house1` referanstır. Instance variable'lar her nesnede ayrı ayrı tutulur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n11",
+    "topic": "java",
+    "freq": 2,
+    "question": "Encapsulation nasıl uygulanır? Setter'da this neden kullanılır?",
+    "answer": "Alanlar `private` yapılır, erişim `public` getter/setter metotlarıyla kontrollü verilir. Böylece veriye kontrolsüz müdahale engellenir ve setter'da doğrulama yapılabilir (data integrity). `this.salary = salary;` satırında `this.salary` nesnenin alanını, sağdaki `salary` parametreyi gösterir; aynı isimdeki çakışmayı `this` ayırır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n12",
+    "topic": "java",
+    "freq": 2,
+    "question": "Inheritance ile composition farkı nedir? Hangisi tercih edilir?",
+    "answer": "Inheritance 'is-a' ilişkisidir: `Cat extends Animal`, kedi bir hayvandır. Composition 'has-a' ilişkisidir: `Person` sınıfı `Insurance` tipinde bir alan tutar, kişinin bir sigortası vardır. Genel tavsiye 'composition over inheritance'tır: kalıtım sınıfları sıkı bağlar ve Java'da tek bir sınıf extend edilebilir; composition daha esnektir ve her sınıf kendi işini yapar.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n13",
+    "topic": "java",
+    "freq": 2,
+    "question": "Object sınıfı nedir? Hangi metotları miras alırız?",
+    "answer": "Java'daki tüm sınıflar doğrudan ya da dolaylı olarak `Object`'i extend eder. Bu yüzden her nesnede `equals()`, `hashCode()`, `toString()`, `getClass()`, `clone()`, `wait()`/`notify()` gibi metotlar vardır. `equals`, `hashCode` ve `toString` genelde override edilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n14",
+    "topic": "java",
+    "freq": 1,
+    "question": "Enum nedir? Constructor'ı neden private?",
+    "answer": "Sabit ve sınırlı seçenekleri tip güvenli şekilde tutar: gün, cinsiyet, sipariş durumu. Alan ve constructor alabilir; constructor her zaman private'tır çünkü enum değerleri sadece enum'un içinde tanımlanır, dışarıdan `new` yapılamaz. `ordinal()` sırasını, `name()` adını, `values()` tüm değerleri döner. Veritabanına `@Enumerated(EnumType.STRING)` ile yazmak, sıra değişince verinin bozulmaması için tercih edilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n15",
+    "topic": "java",
+    "freq": 1,
+    "question": "POJO nedir?",
+    "answer": "Plain Old Java Object: hiçbir framework'e bağlı olmayan sade Java sınıfı. Genelde private alanlar, constructor'lar, getter/setter'lar ve override edilmiş `toString()` içerir. Entity ve DTO'lar çoğunlukla POJO olarak yazılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n16",
+    "topic": "java",
+    "freq": 2,
+    "question": "Computer c = new Laptop(); dersek c.startup(), c.type ve c.openLid() nasıl davranır?",
+    "answer": "Hangi metotların çağrılabileceğini referansın tipi (Computer), hangi hâlinin çalışacağını nesnenin tipi (Laptop) belirler. `c.startup()` Laptop'ın override ettiği hâli çalıştırır. `c.type` ise Computer'daki alanı verir, çünkü alanlarda polymorphism yoktur (field hiding). `c.openLid()` derleme hatasıdır: Computer'da böyle bir metot yok.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n17",
+    "topic": "java",
+    "freq": 2,
+    "question": "Downcasting nedir? ClassCastException ne zaman olur?",
+    "answer": "Parent tipindeki bir referansı child tipine çevirmektir: `((Child) obj).childMethod()`. Nesne gerçekten o child'dan oluşturulmadıysa çalışma anında ClassCastException alınır. Güvenli yol önce `instanceof` ile kontrol etmektir; Java 16+'da `if (obj instanceof Child c) { c.childMethod(); }` yazılabilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n18",
+    "topic": "java",
+    "freq": 3,
+    "question": "SOLID prensipleri nelerdir?",
+    "answer": "S – Single Responsibility: bir sınıfın tek bir sorumluluğu (değişmek için tek bir nedeni) olmalı. O – Open/Closed: genişlemeye açık, değişikliğe kapalı; yeni özellik eski kodu değiştirmeden eklenmeli. L – Liskov Substitution: alt sınıf, üst sınıfın yerine sorunsuz geçebilmeli. I – Interface Segregation: interface'ler küçük ve amaca yönelik olmalı, kimse kullanmadığı metodu implement etmeye zorlanmamalı. D – Dependency Inversion: somut sınıflara değil soyutlamalara (interface) bağımlı olunmalı.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n19",
+    "topic": "java",
+    "freq": 2,
+    "question": "Liskov Substitution prensibini bir örnekle açıkla.",
+    "answer": "Alt sınıf, üst sınıfın kullanıldığı her yerde programın davranışını bozmadan kullanılabilmeli. Klasik ihlal: `Bird` sınıfında `fly()` var ama `Penguin extends Bird` uçamaz; metodu boş bırakır ya da exception fırlatır. Çözüm: uçabilme yeteneğini ayrı bir `Flyable` interface'ine almak; sadece uçabilen kuşlar onu implement eder.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n20",
+    "topic": "java",
+    "freq": 1,
+    "question": "Open/Closed prensibine örnek ver.",
+    "answer": "Kötü örnek: alan hesaplayan bir sınıfa her yeni şekil için `if/else` eklenir. İyi örnek: `Shape` interface'i `calculateArea()` tanımlar, `Circle` ve `Square` onu implement eder. Yeni şekil eklemek için yeni bir sınıf yazılır; hesaplayan sınıf hiç değişmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n21",
+    "topic": "java",
+    "freq": 1,
+    "question": "Interface Segregation prensibi nedir?",
+    "answer": "Her şeyi içeren büyük interface'ler yerine küçük, amaca yönelik interface'ler yazılmalıdır. Örneğin `Worker { work(); eat(); sleep(); }` interface'ini implement eden bir `Robot` yemek yemediği halde `eat()` yazmak zorunda kalır. Çözüm `Workable`, `Eatable`, `Sleepable` gibi ayrı interface'lerdir; herkes ihtiyacı olanı implement eder.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n22",
+    "topic": "java",
+    "freq": 2,
+    "question": "Dependency Inversion ile Dependency Injection aynı şey mi?",
+    "answer": "Hayır. Dependency Inversion bir tasarım prensibidir: üst seviye sınıflar somut sınıflara değil soyutlamalara bağımlı olmalıdır (`OrderService`, `EmailService` yerine `NotificationService` interface'ine bağlı). Dependency Injection ise bir tekniktir: bağımlılığı sınıfın içinde `new` ile oluşturmak yerine dışarıdan (constructor veya setter ile) vermek. DI, bu prensibi uygulamanın yaygın yoludur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n23",
+    "topic": "java",
+    "freq": 2,
+    "question": "Tight coupling ve loose coupling nedir?",
+    "answer": "Tight (sıkı) coupling: bir sınıf başka bir somut sınıfa doğrudan bağlıdır (`new EmailService()`); birini değiştirmek diğerini de etkiler ve test etmek zorlaşır. Loose (gevşek) coupling: sınıflar interface üzerinden konuşur ve bağımlılık dışarıdan verilir; uygulama değiştirilebilir (e-posta yerine SMS) ve testlerde sahte (mock) nesne kullanılabilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n24",
+    "topic": "java",
+    "freq": 2,
+    "question": "Constructor, setter ve field injection farkı nedir? Hangisi önerilir?",
+    "answer": "Constructor injection: bağımlılıklar constructor'dan gelir; alanlar `final` olabilir, nesne her zaman eksiksiz oluşur ve test etmek kolaydır. En çok önerilen yoldur. Setter injection opsiyonel bağımlılıklar için uygundur. Field injection (alana `@Autowired`) kısadır ama alan final olamaz, bağımlılıklar gizlenir ve Spring olmadan test etmek zorlaşır. Sınıfta tek constructor varsa `@Autowired` yazmak gerekmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n25",
+    "topic": "java",
+    "freq": 2,
+    "question": "Spring Boot nedir, Spring Framework'ten farkı ne?",
+    "answer": "Spring Boot, Spring Framework'ün otomatik konfigürasyon yapılmış hâlidir. Bağımlılıklara bakarak ayarları kendisi yapar (auto-configuration), hazır 'starter' paketleri sunar ve gömülü bir web sunucusuyla (Tomcat) gelir; uygulama tek bir `.jar` olarak çalıştırılabilir. Ayarlar `application.properties` veya `application.yml` dosyasında tutulur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n26",
+    "topic": "java",
+    "freq": 2,
+    "question": "@SpringBootApplication anotasyonu neleri kapsar?",
+    "answer": "Üç anotasyonun birleşimidir: `@SpringBootConfiguration` (ana konfigürasyon sınıfı olduğunu belirtir), `@EnableAutoConfiguration` (classpath'teki bağımlılıklara göre otomatik ayar yapar), `@ComponentScan` (bulunduğu paketi ve alt paketleri tarayıp `@Component` işaretli sınıfları bean yapar). Bu yüzden ana sınıf en üst pakette durmalıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n27",
+    "topic": "java",
+    "freq": 2,
+    "question": "Bean nedir? @Component ile @Bean farkı ne?",
+    "answer": "Bean, Spring IoC container'ının oluşturduğu ve yaşam döngüsünü yönettiği nesnedir. `@Component` sınıfın üstüne yazılır; Spring component scan ile sınıfı bulup bean yapar. `@Bean` ise bir `@Configuration` sınıfındaki metodun üstüne yazılır; metodun döndürdüğü nesne bean olur. Kodunu değiştiremediğin üçüncü parti sınıflar (örneğin `BCryptPasswordEncoder`) için `@Bean` kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n28",
+    "topic": "java",
+    "freq": 2,
+    "question": "Spring'de bean scope'ları nelerdir?",
+    "answer": "Varsayılan scope singleton'dır: container'da o bean'den tek bir nesne vardır ve her yere aynısı inject edilir. Prototype'ta her istendiğinde yeni nesne oluşturulur (`@Scope(\"prototype\")`). Web uygulamalarında ayrıca request, session ve application scope'ları vardır. Singleton bean'ler paylaşıldığı için içlerinde değişen durum (state) tutulmamalıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n29",
+    "topic": "java",
+    "freq": 1,
+    "question": "Spring'de eager ve lazy bean initialization farkı nedir?",
+    "answer": "Eager (varsayılan): tüm singleton bean'ler uygulama açılırken oluşturulur; açılış yavaşlar ama konfigürasyon hataları erken yakalanır ve istekler hızlıdır. Lazy: bean ilk ihtiyaç anında oluşturulur; açılış hızlanır ama ilk istek yavaşlar ve hatalar geç ortaya çıkar. `@Lazy` veya `spring.main.lazy-initialization=true` ile açılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n30",
+    "topic": "java",
+    "freq": 2,
+    "question": "@Qualifier ne zaman gerekir? @Primary ile farkı?",
+    "answer": "Aynı tipte (örneğin aynı interface'i implement eden) birden fazla bean varsa Spring hangisini inject edeceğini bilemez ve hata verir. `@Qualifier(\"firstBean\")` ile injection noktasında hangisinin isteneceği belirtilir; bean adı varsayılan olarak sınıf adının küçük harfle başlayan hâlidir. `@Primary` ise bean tarafına yazılır ve aksi belirtilmedikçe o bean'in kullanılmasını sağlar.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n31",
+    "topic": "java",
+    "freq": 3,
+    "question": "REST nedir? HTTP metotları hangi işlemlere karşılık gelir?",
+    "answer": "REST, istemci ile sunucunun HTTP üzerinden kaynaklar (`/students`, `/students/5`) hakkında konuştuğu, durumsuz (stateless) bir mimari yaklaşımdır. GET okur, POST yeni kayıt oluşturur, PUT kaydı bütünüyle günceller, PATCH kısmen günceller, DELETE siler. GET, PUT ve DELETE idempotent'tir (aynı isteği tekrarlamak sonucu değiştirmez), POST değildir. Cevaplarda uygun durum kodları kullanılır: 200, 201, 204, 400, 404, 500.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n32",
+    "topic": "java",
+    "freq": 2,
+    "question": "@PathVariable, @RequestParam ve @RequestBody farkı nedir?",
+    "answer": "`@PathVariable` URL yolundaki değeri alır: `/students/{id}` → id. `@RequestParam` sorgu parametresini alır: `/students?sinif=3`. `@RequestBody` istek gövdesindeki JSON'u bir Java nesnesine çevirir; genelde POST ve PUT'ta kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n33",
+    "topic": "java",
+    "freq": 2,
+    "question": "Controller, Service ve Repository katmanlarının görevi nedir?",
+    "answer": "Controller (`@RestController`) HTTP isteğini karşılar ve cevabı döner; iş mantığı içermemelidir. Service (`@Service`) iş kurallarını uygular. Repository (`@Repository`) veritabanına erişir. İstek bu sırayla aşağı iner, cevap yukarı çıkar. Her katman tek bir işten sorumlu olduğu için kod test edilebilir ve kolay değiştirilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n34",
+    "topic": "java",
+    "freq": 1,
+    "question": "Maven ve pom.xml nedir?",
+    "answer": "Maven, Java projelerinde bağımlılıkları yöneten; projeyi derleyen, test eden ve paketleyen (`.jar`) bir build aracıdır. `pom.xml` projenin ayar dosyasıdır: bağımlılıklar, Java sürümü ve eklentiler burada tanımlanır. `mvn clean install` önceki derlemeyi temizler, bağımlılıkları indirir, derler, testleri çalıştırır ve paketi oluşturur.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n35",
+    "topic": "java",
+    "freq": 1,
+    "question": "Lombok nedir? @Data neleri üretir?",
+    "answer": "Getter, setter, constructor gibi tekrar eden kodu derleme sırasında üreten kütüphanedir. `@Data` = `@Getter` + `@Setter` + `@ToString` + `@EqualsAndHashCode` + `@RequiredArgsConstructor`. Dikkat: JPA entity'lerinde `@Data`'nın ürettiği equals/hashCode ve toString, ilişkili tablolarda sorun çıkarabilir (lazy ilişkileri yüklemek, sonsuz döngü); entity'lerde genelde `@Getter`/`@Setter` tercih edilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n36",
+    "topic": "java",
+    "freq": 1,
+    "question": "@PostConstruct ne işe yarar?",
+    "answer": "Bean oluşturulup bağımlılıkları inject edildikten sonra bir metodun bir kez otomatik çalışmasını sağlar. Başlangıç verisi yüklemek veya kaynak hazırlamak için kullanılır. Constructor çalışırken henüz inject edilmemiş bağımlılıklar burada hazırdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n37",
+    "topic": "java",
+    "freq": 2,
+    "question": "Spring'de hataları merkezi olarak nasıl yönetirsin?",
+    "answer": "`@ControllerAdvice` (REST için `@RestControllerAdvice`) işaretli bir sınıf tüm controller'lardaki hataları tek yerde yakalar. İçindeki `@ExceptionHandler(StudentException.class)` metotları belirli hata tiplerini yakalar ve `ResponseEntity` ile uygun durum kodlu, JSON gövdeli düzgün bir hata cevabı döner. `@ExceptionHandler(Exception.class)` ile kalan beklenmedik hatalar da yakalanır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n38",
+    "topic": "java",
+    "freq": 2,
+    "question": "ResponseEntity nedir?",
+    "answer": "İstemciye dönen HTTP cevabını tamamen kontrol etmeyi sağlayan sınıftır: durum kodu, header'lar ve gövde. Örnekler: `new ResponseEntity<>(response, HttpStatus.NOT_FOUND)`, `ResponseEntity.ok(student)`, `ResponseEntity.status(201).body(saved)`.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n39",
+    "topic": "java",
+    "freq": 2,
+    "question": "Kendi exception sınıfını nasıl yazarsın? Exception mı RuntimeException mı extend edilmeli?",
+    "answer": "Bir exception sınıfını extend edip constructor'da mesajı `super(message)` ile iletirsin; HTTP durum kodu gibi ek alanlar ekleyebilirsin. RuntimeException'dan türetirsen unchecked olur: metot imzalarına `throws` yazmak gerekmez; Spring uygulamalarında yaygın tercih budur. Exception'dan türetirsen checked olur ve çağıran her yer yakalamak ya da bildirmek zorunda kalır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n40",
+    "topic": "java",
+    "freq": 3,
+    "question": "ORM nedir? JPA ile Hibernate arasındaki fark nedir?",
+    "answer": "ORM (Object Relational Mapping), Java nesnelerini veritabanı tablolarına eşleyerek SQL yazmadan nesnelerle çalışmayı sağlar. JPA bir spesifikasyondur: anotasyonları (`@Entity`, `@Id`) ve `EntityManager` gibi arayüzleri tanımlar ama tek başına çalışmaz. Hibernate ise JPA'nın en yaygın uygulamasıdır (implementation); Spring Boot varsayılan olarak Hibernate kullanır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n41",
+    "topic": "java",
+    "freq": 2,
+    "question": "@Entity, @Table, @Id, @GeneratedValue ve @Column ne işe yarar?",
+    "answer": "`@Entity` sınıfın bir veritabanı tablosuna eşlendiğini belirtir. `@Table(name, schema)` tablo adını ve şemayı verir. `@Id` primary key alanını işaretler. `@GeneratedValue(strategy = GenerationType.IDENTITY)` id'nin veritabanı tarafından otomatik artırılmasını sağlar. `@Column(name = \"first_name\")` alanı belirli bir sütun adına eşler.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n42",
+    "topic": "java",
+    "freq": 2,
+    "question": "JPQL ile SQL farkı nedir?",
+    "answer": "SQL tablolar ve sütunlar üzerinde çalışır. JPQL ise entity sınıfları ve alan adları üzerinden yazılır, sonucu nesne olarak döner ve veritabanından bağımsızdır: `SELECT s FROM Student s WHERE s.email = :email`. Değerler `:email` gibi isimli parametrelerle bağlanır; bu da SQL injection'ı önler.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n43",
+    "topic": "java",
+    "freq": 3,
+    "question": "@Transactional ne işe yarar?",
+    "answer": "İşaretlenen metottaki veritabanı işlemlerini tek bir transaction içinde çalıştırır: hepsi başarılı olursa commit edilir, bir hata çıkarsa tüm değişiklikler geri alınır (rollback). Varsayılan olarak sadece unchecked exception'larda (RuntimeException) rollback yapar. Spring bunu proxy ile yaptığı için aynı sınıfın içinden çağrılan metotta etkisi olmaz. Sadece okuma yapan metotlarda `@Transactional(readOnly = true)` kullanılabilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n44",
+    "topic": "java",
+    "freq": 2,
+    "question": "EntityManager'ın persist, merge, remove ve find metotları ne yapar?",
+    "answer": "`persist(entity)` yeni nesneyi kaydedilmek üzere yönetime alır. `merge(entity)` yönetim dışındaki (detached) bir nesnenin değişikliklerini veritabanına yansıtır ve yönetilen kopyasını döner. `remove(entity)` yönetilen bir nesneyi siler. `find(Class, id)` kaydı primary key ile getirir, yoksa null döner. Veriyi değiştiren işlemler transaction içinde yapılmalıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n45",
+    "topic": "java",
+    "freq": 2,
+    "question": "JpaRepository nedir?",
+    "answer": "Spring Data JPA'nın hazır repository interface'idir. `interface UserRepository extends JpaRepository<AppUser, Long>` yazınca `save`, `findById`, `findAll`, `deleteById` gibi metotlar implementasyon yazmadan gelir. Metot adından sorgu üretilebilir (`findByEmail`); özel sorgular `@Query` ile JPQL olarak yazılır. CrudRepository'nin üzerine sayfalama, sıralama ve toplu işlemler ekler.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n46",
+    "topic": "java",
+    "freq": 1,
+    "question": "spring.jpa.hibernate.ddl-auto ayarı nedir? Production'da neden create kullanılmaz?",
+    "answer": "Hibernate'in açılışta şemayla ne yapacağını belirler: `create` tabloları silip yeniden oluşturur, `create-drop` kapanışta da siler, `update` eksikleri eklemeye çalışır, `validate` sadece entity'lerle tabloların uyumunu kontrol eder, `none` hiçbir şey yapmaz. `create` her açılışta veriyi siler; production'da `validate` veya `none` kullanılır ve şema Flyway, Liquibase gibi migration araçlarıyla yönetilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n47",
+    "topic": "java",
+    "freq": 2,
+    "question": "Authentication ile authorization farkı nedir?",
+    "answer": "Authentication (kimlik doğrulama) 'Sen kimsin?' sorusudur: kullanıcı adı-şifre, token vb. ile kimliğin doğrulanması. Authorization (yetkilendirme) 'Neye erişebilirsin?' sorusudur: doğrulanmış kullanıcıya rolüne göre izin verilmesi (örneğin `/admin/**` için ADMIN yetkisi). Önce authentication gelir, sonra authorization. Kimlik doğrulanamazsa 401, yetki yoksa 403 dönülür.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n48",
+    "topic": "java",
+    "freq": 2,
+    "question": "Spring Security'de istekler nasıl korunur? SecurityFilterChain ne yapar?",
+    "answer": "Her istek controller'a ulaşmadan önce Spring Security'nin filtre zincirinden geçer. `SecurityFilterChain` bean'inde kurallar yazılır: `requestMatchers(\"/login/**\").permitAll()` herkese açar, `hasAuthority(\"ADMIN\")` rol ister, `anyRequest().authenticated()` geri kalan her yer için giriş şartı koyar. Giriş sırasında kullanıcı `UserDetailsService.loadUserByUsername` ile yüklenir, şifre `PasswordEncoder` ile kontrol edilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n49",
+    "topic": "java",
+    "freq": 2,
+    "question": "Şifreler veritabanında nasıl saklanmalı? Neden BCrypt?",
+    "answer": "Şifreler asla düz metin olarak saklanmaz, geri çevrilemeyen bir hash fonksiyonuyla saklanır. Şifreleme (encryption) geri çözülebilir, hash çözülemez. BCrypt her şifreye rastgele bir salt ekler (aynı şifre farklı hash üretir) ve bilerek yavaştır; bu da kaba kuvvet saldırılarını zorlaştırır. Spring'de kayıtta `passwordEncoder.encode()`, girişte `matches()` kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n50",
+    "topic": "java",
+    "freq": 1,
+    "question": "UserDetails ve UserDetailsService nedir?",
+    "answer": "`UserDetails`, Spring Security'nin kullanıcıyı temsil ettiği interface'tir: kullanıcı adı, şifre, yetkiler ve hesabın aktif/kilitli olup olmadığı. `UserDetailsService`'in tek metodu `loadUserByUsername`, giriş sırasında kullanıcıyı veritabanından bulup döner; bulamazsa `UsernameNotFoundException` fırlatır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n51",
+    "topic": "java",
+    "freq": 1,
+    "question": "CSRF nedir? Ne zaman kapatılabilir?",
+    "answer": "Cross-Site Request Forgery: kullanıcının tarayıcısındaki oturum çerezini kullanarak başka bir sitenin onun adına istek göndermesidir. Spring Security CSRF korumasını varsayılan olarak açar. Çerez tabanlı oturum kullanmayan, token (JWT gibi) ile çalışan durumsuz REST API'lerde genelde kapatılır; tarayıcıda çerezle oturum tutan uygulamalarda açık kalmalıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n52",
+    "topic": "java",
+    "freq": 1,
+    "question": "Spring Boot Actuator nedir?",
+    "answer": "Uygulamanın sağlığını ve çalışma bilgilerini HTTP endpoint'leriyle sunan bağımlılıktır: `/actuator/health`, `/actuator/info`, `/actuator/beans`, `/actuator/mappings`, metrikler. Hangi endpoint'lerin açılacağı `management.endpoints.web.exposure.include` ile ayarlanır; production'da hassas endpoint'ler korunmalıdır.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n53",
+    "topic": "java",
+    "freq": 1,
+    "question": "TreeSet'te compareTo iki nesne için 0 dönerse ne olur?",
+    "answer": "TreeSet iki nesnenin aynı olup olmadığına `equals` ile değil `compareTo` ile karar verir. Öğrencileri nota göre sıralıyorsan, notu aynı olan ikinci öğrenci için compareTo 0 döner ve o öğrenci sete eklenmez. Çözüm: eşitlik durumunda ikinci bir alana (örneğin e-posta) göre karşılaştırmak, yani compareTo'yu equals ile tutarlı yazmak.",
+    "fromNotes": true
+  },
+  {
+    "id": "java-n54",
+    "topic": "java",
+    "freq": 1,
+    "question": "Map'teki tüm key-value çiftlerini nasıl dolaşırsın?",
+    "answer": "En verimli yol `entrySet()`: `for (Map.Entry<Integer, String> e : map.entrySet())` ile hem `getKey()` hem `getValue()` alınır. Sadece anahtarlar için `keySet()`, sadece değerler için `values()` kullanılır. Java 8+ ile `map.forEach((k, v) -> ...)` da yazılabilir. Aynı key'e tekrar `put` yapmak hata vermez, eski değerin üzerine yazar.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n1",
+    "topic": "js",
+    "freq": 2,
+    "question": "JavaScript'te kaç veri tipi var?",
+    "answer": "8 veri tipi vardır. 7'si primitive: string, number, boolean, null, undefined, bigint, symbol. Sekizincisi object'tir; diziler ve fonksiyonlar da aslında birer object'tir: `typeof [1, 2]` → 'object'. Fonksiyonlar için `typeof` 'function' döner; dizi kontrolü için `Array.isArray()` kullanılır.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n2",
+    "topic": "js",
+    "freq": 3,
+    "question": "Scope nedir? Global, function ve block scope farkı?",
+    "answer": "Scope, bir değişkene kodun neresinden erişilebileceğini belirleyen sınırdır. Global scope'taki değişkene her yerden erişilir. Fonksiyon içinde tanımlanan değişken sadece o fonksiyonda yaşar (function/local scope). `let` ve `const` ayrıca blok kapsamlıdır: `{ }` içinde (if, for) tanımlananlar dışarıdan görülmez; `var` blok kapsamını tanımaz. İç kapsam dıştakine erişebilir, dış kapsam içtekine erişemez (lexical scope).",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n3",
+    "topic": "js",
+    "freq": 2,
+    "question": "Parametre ile argüman arasındaki fark nedir?",
+    "answer": "Parametre, fonksiyon tanımlanırken yazılan değişkendir: `function selamla(isim)` → `isim`. Argüman, fonksiyon çağrılırken verilen gerçek değerdir: `selamla(\"Aylin\")` → \"Aylin\". Argüman verilmezse parametre `undefined` olur (varsayılan değer tanımlanmadıysa).",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n4",
+    "topic": "js",
+    "freq": 1,
+    "question": "return olan ve olmayan fonksiyon farkı nedir? return'den sonraki kod çalışır mı?",
+    "answer": "return varsa fonksiyon bir değer üretir ve bu değer dışarıda kullanılabilir (değişkene atanır, başka fonksiyona verilir). return yoksa fonksiyon sadece işini yapar ve `undefined` döner. return çalıştığı anda fonksiyon durur; altındaki kodlar çalışmaz.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n5",
+    "topic": "js",
+    "freq": 2,
+    "question": "1 ile 6 arasında rastgele bir tam sayı nasıl üretirsin?",
+    "answer": "`Math.floor(Math.random() * 6) + 1`. `Math.random()` 0 (dahil) ile 1 (hariç) arasında sayı üretir; 6 ile çarpınca 0–5.99 olur, `Math.floor` ile 0–5'e iner, +1 ile 1–6 olur. Genel formül: `Math.floor(Math.random() * (max - min + 1)) + min`. `Math.round` kullanmak uç değerlerin daha seyrek gelmesine yol açar.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n6",
+    "topic": "js",
+    "freq": 2,
+    "question": "Hangi dizi metotları orijinal diziyi değiştirir?",
+    "answer": "Değiştirenler (mutating): `push`, `pop`, `shift`, `unshift`, `splice`, `sort`, `reverse`, `fill`. Değiştirmeyenler yeni değer döner: `slice`, `map`, `filter`, `concat`, `join`, `includes`, `indexOf`, `find`. React'te state'i değiştirmemek için değiştirmeyenler veya spread ile kopya kullanılır; ES2023 ile `toSorted`, `toReversed`, `toSpliced` da geldi.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n7",
+    "topic": "js",
+    "freq": 2,
+    "question": "slice ile splice farkı nedir?",
+    "answer": "`slice(başlangıç, bitiş)` dizinin bir parçasının kopyasını döner; bitiş dahil değildir ve orijinal dizi değişmez: `['a','b','c','d'].slice(1, 3)` → ['b','c']. `splice(başlangıç, silinecekSayı, ...eklenecekler)` orijinal diziyi değiştirir: eleman siler ve/veya ekler, silinenleri dizi olarak döner.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n8",
+    "topic": "js",
+    "freq": 1,
+    "question": "for, for...of ve while ne zaman kullanılır? break ile continue farkı?",
+    "answer": "Kaç tur döneceği belliyse `for`, dizinin elemanlarını sırayla geziyorsan `for...of`, bir koşul gerçekleşene kadar dönecekse `while`. `break` döngüyü tamamen bitirir; `continue` sadece o turu atlayıp sonraki turdan devam eder. Koşul hiç false olmazsa sonsuz döngü oluşur ve sayfa donar.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n9",
+    "topic": "js",
+    "freq": 2,
+    "question": "Nesnelerde dot notation ile bracket notation farkı nedir?",
+    "answer": "`ogrenci.isim` en yaygın ve okunur yoldur. `ogrenci[\"isim\"]` ise key bir değişkende tutuluyorsa (`ogrenci[alan]`), key boşluk veya tire gibi karakterler içeriyorsa ya da rakamla başlıyorsa zorunludur. Olmayan bir key'e erişmek hata vermez, `undefined` döner.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n10",
+    "topic": "js",
+    "freq": 1,
+    "question": "Ne zaman dizi, ne zaman nesne kullanırsın?",
+    "answer": "Aynı türden ve sırası önemli bir liste tutuyorsan dizi (not listesi, ürünler). Tek bir şeyin farklı özelliklerini etiketleriyle tutuyorsan nesne (bir öğrencinin adı, okulu, haftası). Gerçek projelerde en sık görülen yapı ikisinin birleşimidir: nesne dizisi (API'den gelen kullanıcı listesi gibi).",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n11",
+    "topic": "js",
+    "freq": 1,
+    "question": "Arrow function'da implicit return nedir? Nesne döndürürken neden parantez gerekir?",
+    "answer": "Süslü parantez kullanılmazsa ifadenin sonucu otomatik döner: `const ikiKati = x => x * 2;`. Süslü parantez varsa `return` yazmak zorunludur. Nesne döndürürken `o => ({ ...o })` şeklinde normal parantez gerekir; yoksa JS süslü parantezi fonksiyon gövdesi sanar ve `undefined` döner.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n12",
+    "topic": "js",
+    "freq": 1,
+    "question": "Template literal nedir?",
+    "answer": "Backtick ile yazılan string'lerdir. Değişkenler ve ifadeler `${ }` içinde doğrudan yazılır, `+` ile birleştirmeye gerek kalmaz. Çok satırlı metin yazmaya da izin verir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n13",
+    "topic": "js",
+    "freq": 1,
+    "question": "Default parameter nedir?",
+    "answer": "Argüman verilmediğinde (ya da `undefined` verildiğinde) parametrenin alacağı varsayılan değerdir: `const selamla = (isim = \"misafir\") => ...`. `null` verilirse varsayılan değer kullanılmaz.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n14",
+    "topic": "js",
+    "freq": 2,
+    "question": "find ile filter farkı nedir? findIndex ne döner?",
+    "answer": "`filter` koşulu sağlayan tüm elemanlarla yeni bir dizi döner; hiçbiri yoksa boş dizi. `find` koşulu sağlayan ilk elemanın kendisini döner (dizi değil); bulamazsa `undefined`. `findIndex` o elemanın index'ini döner, bulamazsa -1. Tek bir kayıt arıyorsan `find` daha verimlidir, çünkü ilk eşleşmede durur.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n15",
+    "topic": "js",
+    "freq": 1,
+    "question": "some ve every ne işe yarar?",
+    "answer": "İkisi de boolean döner. `some` en az bir eleman koşulu sağlıyorsa, `every` tüm elemanlar sağlıyorsa true döner. İkisi de sonucu bildikleri anda durur. Boş dizide `some` false, `every` true döner.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n16",
+    "topic": "js",
+    "freq": 2,
+    "question": "[10, 2, 1].sort() neden [1, 10, 2] döner?",
+    "answer": "`sort` varsayılan olarak elemanları string'e çevirip alfabetik sıralar; '10', '2'den önce gelir. Sayılar için karşılaştırma fonksiyonu verilir: `sort((a, b) => a - b)` küçükten büyüğe, `(a, b) => b - a` büyükten küçüğe. Ayrıca `sort` orijinal diziyi değiştirir; korumak için önce `[...dizi].sort(...)` ile kopyalanır.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n17",
+    "topic": "js",
+    "freq": 3,
+    "question": "Senkron ve asenkron kod farkı nedir?",
+    "answer": "Senkron kodda satırlar sırayla çalışır, biri bitmeden diğeri başlamaz. Asenkron kodda uzun süren bir iş (API isteği, zamanlayıcı) başlatılır ama JavaScript onu beklemeden alttaki kodlara devam eder; iş bitince sonucu callback, Promise veya async/await ile ele alınır. Böylece tek thread'li JavaScript uzun işler sırasında donmaz.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n18",
+    "topic": "js",
+    "freq": 2,
+    "question": "fetch 404 veya 500 döndüğünde hata fırlatır mı?",
+    "answer": "Hayır. fetch sadece ağ seviyesinde bir sorunda (bağlantı yok, CORS engeli gibi) reject olur. 404 veya 500 gibi cevaplarda Promise başarıyla çözülür; bu yüzden `response.ok` (veya `response.status`) kontrol edilip gerekirse `throw new Error(...)` ile hata elle fırlatılır. Veri `await response.json()` ile alınır.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n19",
+    "topic": "js",
+    "freq": 2,
+    "question": "JSON nedir? JSON.stringify ve JSON.parse ne yapar?",
+    "answer": "JSON, sistemler arasında veri taşımak için kullanılan metin formatıdır; JS nesnesine benzer ama bir string'dir ve key'ler çift tırnak içinde yazılır. `JSON.stringify(nesne)` nesneyi JSON metnine, `JSON.parse(metin)` JSON metnini nesneye çevirir. Fonksiyonlar ve `undefined` değerler JSON'a çevrilmez.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n20",
+    "topic": "js",
+    "freq": 2,
+    "question": "Callback nedir?",
+    "answer": "Başka bir fonksiyona argüman olarak verilen ve uygun zamanda o fonksiyon tarafından çağrılan fonksiyondur: `dizi.map(x => x * 2)` içindeki arrow function ya da `setTimeout(() => ..., 1000)`. Senkron (map, filter) veya asenkron (setTimeout, olay dinleyicileri) olabilir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n21",
+    "topic": "js",
+    "freq": 2,
+    "question": "try / catch / finally nasıl çalışır?",
+    "answer": "`try` bloğundaki kod hata fırlatırsa program çökmez, `catch` bloğu hata nesnesiyle çalışır. `finally` hata olsa da olmasa da en sonda çalışır (yükleniyor göstergesini kapatmak gibi). async/await ile asenkron hatalar da bu şekilde yakalanır. Kendi hatanı `throw new Error(\"mesaj\")` ile fırlatabilirsin.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n22",
+    "topic": "js",
+    "freq": 2,
+    "question": "'5' + 3 ve '5' - 3 ne döner? Neden?",
+    "answer": "'5' + 3 → '53': `+` operatöründe taraflardan biri string ise birleştirme (concatenation) yapılır. '5' - 3 → 2: `-`, `*`, `/` sadece sayısal işlemdir, string sayıya çevrilir. Benzer şekilde `true + 1` → 2, `'abc' - 1` → NaN. Bu örtük tip dönüşümüne type coercion denir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n23",
+    "topic": "js",
+    "freq": 1,
+    "question": "Bir sayının çift olup olmadığını nasıl anlarsın?",
+    "answer": "Mod operatörüyle: `sayi % 2 === 0` ise çifttir; `%` bölümden kalanı verir. Negatif sayılarda kalan negatif olabilir (`-3 % 2` → -1); bu yüzden tek sayı kontrolünde `% 2 === 1` yerine `% 2 !== 0` yazmak daha güvenlidir.",
+    "fromNotes": true
+  },
+  {
+    "id": "js-n24",
+    "topic": "js",
+    "freq": 1,
+    "question": "JavaScript'te değişken isimlendirme kuralları nelerdir?",
+    "answer": "İsim harf, `_` veya `$` ile başlamalıdır; rakamla başlayamaz ve boşluk içeremez. `function`, `if`, `return` gibi ayrılmış kelimeler kullanılamaz. Büyük-küçük harf duyarlıdır. Gelenek olarak camelCase kullanılır (`ogrenciAdi`). Türkçe karakter teknik olarak geçerlidir (`const şehir` çalışır) ama okunabilirlik ve ekip uyumu için kullanılmaz.",
+    "fromNotes": true
+  }
+]
