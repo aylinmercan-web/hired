@@ -12,7 +12,7 @@ Yazılım mülakatına hazırlık uygulaması. JavaScript, React, Java ve SQL so
 - **Prova:** Süreli mülakat provası. Sonunda cevaplarını örnek cevaplarla karşılaştırıp kendini değerlendirirsin.
 - **Kod yazma:** JavaScript çözümlerin testlerle, SQL sorguların örnek bir veritabanında çalıştırılıp kontrol edilir. Java sorularında örnek çözümle karşılaştırma yapılır.
 - **Sorular:** Arama ve filtreleme, kendi sorunu ekleme, "Bu soru bana mülakatta soruldu" işareti.
-- **Sesli cevap:** Chrome ve Edge'de cevabını Türkçe söyleyebilirsin, yazıya çevrilir. Firefox desteklemiyor.
+- **Sesli cevap:** Destekleyen tarayıcılarda (Chrome, Edge, Safari) cevabını Türkçe söyleyebilirsin, yazıya çevrilir. Firefox desteklemiyor.
 - **İlerleme:** Konuya ve sıklık grubuna göre hakimiyet, zayıf noktalar, mülakatta sorulan sorular.
 
 İlerleme her kullanıcının kendi tarayıcısında saklanır; sunucu veya hesap yoktur.
@@ -77,6 +77,6 @@ npx serve .
 
 ## Notlar
 
-- Sıklık etiketleri yaygın mülakat derlemelerine dayanan bir tahmindir, resmî bir istatistik değildir.
-- "Ders notumda var" etiketli sorular WorkinTech Java ders notlarından ve JavaScript Notion notlarından derlenmiştir.
-- Bu sürümde yapay zekâ değerlendirmesi yoktur; uygulamanın Claude üzerinde çalışan sürümünde bulunur.
+- Sıklık etiketleri yaygın mülakat kaynaklarına dayanan bir tahmindir ve derslerde eğitmenlerin vurguladığı konular dikkate alınarak derlenmiştir. Resmi bir istatistiğe dayanmaz.
+- "Ders notumda var" etiketli sorular Workintech Java ders notlarından ve JavaScript Notion notlarından derlenmiştir.
+
