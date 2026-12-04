@@ -65,13 +65,13 @@ function historyRow(s) {
 function setupHtml() {
   const avail = Q.filter(q => SIM.t === "all" || q.t === SIM.t).length;
   const minutes = String(Math.min(SIM.n, avail) * SECONDS_PER_QUESTION / 60).replace(".", ",");
-  return `<div class="card"><h2 class="q">Mülakat provası</h2>
-    <p>Sorular tek tek gelir, cevabını yazarsın ya da sesle söylersin. Örnek cevaplar prova bitene kadar görünmez. Sonunda örnek cevaplarla karşılaştırıp kendin değerlendirirsin. Sonuçlar çalışma ilerlemene de işlenir.</p>
+  return `<div class="${S.sims.length ? "pgrid" : ""}"><div class="card"><h2 class="q">Mülakat provası</h2>
+    <p>Sorular tek tek gelir, cevabını yazarsın ya da sesli söylersin. Örnek cevaplar prova bitene kadar görünmez. Sonunda örnek cevaplarla karşılaştırıp kendin değerlendirirsin. Sonuçlar çalışma ilerlemene de işlenir.</p>
     <span class="lbl">Konu</span><div class="row">${chips("simt", [["all", "Karışık"], ...Object.entries(TOPICS)], SIM.t)}</div>
     <span class="lbl">Soru sayısı</span><div class="row">${chips("simn", [[5, "5 soru"], [10, "10 soru"], [15, "15 soru"]], SIM.n)}</div>
     <p class="hint">Süre: ${minutes} dakika. Sorular ağırlıkla "Mutlaka çıkar", zayıf olduğun ve mülakatta sana sorulmuş konulardan seçilir.</p>
     <div class="actions"><button class="big show" id="simStart">Başla</button></div></div>
-    ${S.sims.length ? `<div class="sec"><h2>Son provaların</h2>${S.sims.slice(0, 8).map(historyRow).join("")}</div>` : ""}`;
+    ${S.sims.length ? `<div class="sec simhist"><h2>Son provaların</h2>${S.sims.slice(0, 8).map(historyRow).join("")}</div>` : ""}</div>`;
 }
 
 function runHtml() {

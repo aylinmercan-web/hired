@@ -48,7 +48,7 @@ export function renderCard() {
   const c = S.c[cur.id];
   const seen = c ? `${c.k}. kez görüyorsun` : "Yeni soru";
   const tryBox = isSupported() ? `<div class="try">
-      <label class="lbl" for="myAns">Cevabını sesle söyle ya da yaz, sonra örnek cevapla karşılaştır</label>
+      <label class="lbl" for="myAns">Cevabını sesli söyle ya da yaz, sonra örnek cevapla karşılaştır</label>
       <textarea id="myAns" rows="3" placeholder="Cevabın…">${esc(draftFor(cur).text)}</textarea>
       <div class="tools">${micBtn("card")}</div></div>` : "";
   const actions = shown

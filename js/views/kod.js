@@ -82,7 +82,7 @@ function problemHtml(p) {
   const c = codeState(p.id), code = c.draft ?? p.starter;
   const canRun = p.lang !== "java";
   return `<button class="link" id="kBack">← Tüm problemler</button>
-    <article class="card"><div class="meta">${tag(p.f)}<span class="tag topic">${LANGS[p.lang]}</span>${c.solved ? `<span class="tag got">Çözüldü</span>` : ""}</div>
+    <article class="card kgrid"><div class="kmain"><div class="meta">${tag(p.f)}<span class="tag topic">${LANGS[p.lang]}</span>${c.solved ? `<span class="tag got">Çözüldü</span>` : ""}</div>
     <h2 class="q">${esc(p.title)}</h2><p>${inline(p.desc)}</p>
     ${p.lang === "sql" ? `<details class="tables"><summary>Tablolar ve örnek veri</summary><div class="ans">${seedTables()}</div></details>` : ""}
     <label class="lbl" for="codeArea">${p.lang === "sql" ? "Sorgun" : "Kodun"}</label>
@@ -95,9 +95,10 @@ function problemHtml(p) {
       <button class="link" id="kReset">Başa al</button>
     </div>
     ${RUN.hint ? `<div class="eval"><h3>İpucu</h3><p>${inline(p.hint)}</p></div>` : ""}
-    <div id="kOut" aria-live="polite">${RUN.out}</div>
+    </div><div class="kside">
+    <div id="kOut" aria-live="polite">${RUN.out || `<p class="hint kempty">${canRun ? "Çalıştır'a bastığında sonuçlar burada görünecek." : "Kodunu yazdıktan sonra örnek çözümle karşılaştır."}</p>`}</div>
     ${RUN.sol ? `<div class="ans"><h3 class="lbl">Örnek çözüm</h3><pre><code>${esc(p.sol)}</code></pre></div>` : ""}
-    </article>`;
+    </div></article>`;
 }
 
 export function renderKod() {

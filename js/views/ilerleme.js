@@ -49,7 +49,8 @@ function resetHtml() {
 }
 
 export function renderProg() {
-  $("#prog").innerHTML = summaryHtml() + tableHtml() + weakHtml() + askedHtml() + resetHtml();
+  $("#prog").innerHTML = `<div class="pgrid">${summaryHtml()}${tableHtml()}</div>` +
+    `<div class="pgrid">${weakHtml()}${askedHtml()}</div>` + resetHtml();
 }
 
 export function initIlerleme() {

@@ -16,7 +16,7 @@ export function onSpeechUnavailable(fn) { onUnavailable = fn; }
 export const micBtn = name => {
   if (!supported) return "";
   const on = listening && target === name;
-  return `<button class="mic" type="button" data-mic="${name}" aria-pressed="${on}">${on ? "Dinliyorum… durdur" : "Sesle cevapla"}</button><span class="live" id="live-${name}"></span>`;
+  return `<button class="mic" type="button" data-mic="${name}" aria-pressed="${on}">${on ? "Dinliyorum… durdur" : "Sesli cevapla"}</button><span class="live" id="live-${name}"></span>`;
 };
 
 function setLive(text) {
@@ -27,7 +27,7 @@ function setLive(text) {
 function updateButtons() {
   for (const b of document.querySelectorAll("[data-mic]")) {
     const on = listening && target === b.dataset.mic;
-    b.textContent = on ? "Dinliyorum… durdur" : "Sesle cevapla";
+    b.textContent = on ? "Dinliyorum… durdur" : "Sesli cevapla";
     b.setAttribute("aria-pressed", on);
   }
 }

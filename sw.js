@@ -1,4 +1,4 @@
-const CACHE = "hired-v4";
+const CACHE = "hired-v5";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/main.js", "js/router.js", "js/data.js", "js/store.js", "js/srs.js", "js/format.js", "js/speech.js", "js/pwa.js",
