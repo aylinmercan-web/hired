@@ -27,7 +27,7 @@ export function setView(v) {
     $("#v-" + k).hidden = k !== v;
     $("#t-" + k).setAttribute("aria-selected", k === v);
   }
-  for (const id of ["#fTopic", "#fFreq", "#fSrc"]) $(id).hidden = !FILTERED.includes(v);
+  $("#filterbar").hidden = !FILTERED.includes(v);
   VIEWS[v]();
 }
 

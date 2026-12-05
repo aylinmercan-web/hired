@@ -1,5 +1,5 @@
 import {Q, S, save} from "../store.js";
-import {TOPICS, FREQ} from "../data.js";
+import {TOPICS} from "../data.js";
 import {pick, filterPool, applyRating} from "../srs.js";
 import {$, esc, fmt, fmtQ, tag, gotTag, noteTag, askRow, chips, setVal, RATE_LABELS} from "../format.js";
 import {micBtn, stopMic, onSpeech, appendText, isSupported} from "../speech.js";
@@ -25,10 +25,22 @@ export function refreshCurrent() {
   if (cur) cur = Q.find(q => q.id === cur.id) || null;
 }
 
+const SRC_LABELS = {1: "Ders notlarım", 2: "Kendi sorularım", 3: "Bana sorulanlar"};
+
+function filterSummary() {
+  const parts = [];
+  if (S.F.t !== "all") parts.push(TOPICS[S.F.t]);
+  if (S.F.s) parts.push(SRC_LABELS[S.F.s]);
+  return parts;
+}
+
 export function renderFilters() {
+  const parts = filterSummary();
+  $("#fSum").textContent = parts.length ? parts.join(" · ") : "Tüm sorular";
+  $("#fOpen").textContent = parts.length ? `Filtrele (${parts.length})` : "Filtrele";
+  $("#fOpen").setAttribute("aria-pressed", parts.length > 0);
   $("#fTopic").innerHTML = chips("t", [["all", "Tümü"], ...Object.entries(TOPICS)], S.F.t);
-  $("#fFreq").innerHTML = chips("f", [[0, "Hepsi"], [3, FREQ[3]], [2, FREQ[2]], [1, FREQ[1]], [-1, "Bana sorulanlar"]], S.F.f);
-  $("#fSrc").innerHTML = chips("s", [[0, "Tüm kaynaklar"], [1, "Ders notlarımdaki konular"], [2, "Kendi sorularım"]], S.F.s);
+  $("#fSrc").innerHTML = chips("s", [[0, "Tüm kaynaklar"], [1, "Ders notlarım"], [2, "Kendi sorularım"], [3, "Bana sorulanlar"]], S.F.s);
 }
 
 function setFilter(key, value) {
@@ -82,8 +94,13 @@ function rate(r) {
 }
 
 export function initCalis() {
+  const dlg = $("#fDialog");
+  $("#fOpen").addEventListener("click", () => dlg.showModal());
+  $("#fClose").addEventListener("click", () => dlg.close());
+  $("#fReset").addEventListener("click", () => { S.F = {t: "all", s: 0}; save(); cur = null; renderAll(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
   $("#fTopic").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) setFilter("t", b.dataset.t); });
-  $("#fFreq").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) setFilter("f", +b.dataset.f); });
   $("#fSrc").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) setFilter("s", +b.dataset.s); });
 
   $("#card").addEventListener("click", e => {

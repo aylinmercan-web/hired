@@ -2,7 +2,7 @@ import {BASE} from "./data.js";
 
 const KEY = "mulakat-kartlari-v1";
 
-export const S = {n: 0, c: {}, asked: {}, custom: [], gone: [], sims: [], code: {}, F: {t: "all", f: 0, s: 0}};
+export const S = {n: 0, c: {}, asked: {}, custom: [], gone: [], sims: [], code: {}, F: {t: "all", s: 0}};
 export const Q = [];
 export let canSave = true;
 
@@ -20,7 +20,9 @@ export function load() {
 function normalize() {
   S.c = S.c || {}; S.asked = S.asked || {}; S.custom = S.custom || []; S.gone = S.gone || [];
   S.sims = S.sims || []; S.code = S.code || {}; S.n = S.n || 0;
-  S.F = Object.assign({t: "all", f: 0, s: 0}, S.F || {});
+  S.F = Object.assign({t: "all", s: 0}, S.F || {});
+  if (S.F.f === -1) S.F.s = 3;
+  delete S.F.f;
 }
 
 export function rebuild() {
