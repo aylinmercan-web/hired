@@ -15,11 +15,10 @@ export function status(S, id) {
 }
 
 export function filterPool(Q, S) {
-  const {t, f, s} = S.F;
+  const {t, s} = S.F;
   return Q.filter(q =>
     (t === "all" || q.t === t) &&
-    (!f || (f === -1 ? S.asked[q.id] > 0 : q.f === f)) &&
-    (!s || (s === 1 ? q.not : q.mine))
+    (!s || (s === 1 ? q.not : s === 2 ? q.mine : S.asked[q.id] > 0))
   );
 }
 

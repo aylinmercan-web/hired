@@ -133,4 +133,14 @@ footer{color:var(--mut);font-size:13px;margin-top:30px;border-top:1px solid var(
 .pgrid>.card{margin-top:0}
 .pgrid>.sec{margin-bottom:30px}
 }
+.filterbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.fbtn{display:inline-flex;align-items:center;gap:8px}
+.fbtn::before{content:"";width:14px;height:10px;background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 4px/70% 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 8px/40% 2px no-repeat}
+.fsum{color:var(--mut);font-size:15px}
+.fdialog{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(560px,calc(100vw - 32px));box-shadow:0 30px 60px -20px #000c}
+.fdialog::backdrop{background:#0009}
+.fdialog h2{margin:0 0 4px;font-size:20px}
+.fdialog .row{margin-bottom:4px}
+.fdlg-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.fdlg-actions .big{min-width:140px}
 

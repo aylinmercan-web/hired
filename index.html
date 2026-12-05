@@ -31,9 +31,16 @@
     <button role="tab" data-v="liste" id="t-liste">Sorular</button>
     <button role="tab" data-v="ilerleme" id="t-ilerleme">İlerleme</button>
   </nav>
-  <div class="row" id="fTopic" aria-label="Konu"></div>
-  <div class="row" id="fFreq" aria-label="Sıklık"></div>
-  <div class="row" id="fSrc" aria-label="Kaynak"></div>
+  <div class="filterbar" id="filterbar">
+    <button class="chip fbtn" id="fOpen" type="button" aria-haspopup="dialog">Filtrele</button>
+    <span class="fsum" id="fSum"></span>
+  </div>
+  <dialog class="fdialog" id="fDialog" aria-labelledby="fTitle">
+    <h2 id="fTitle">Filtrele</h2>
+    <span class="lbl">Konu</span><div class="row" id="fTopic"></div>
+    <span class="lbl">Kaynak</span><div class="row" id="fSrc"></div>
+    <div class="fdlg-actions"><button class="reset" id="fReset" type="button">Filtreleri temizle</button><button class="big show" id="fClose" type="button">Tamam</button></div>
+  </dialog>
 
   <section id="v-calis">
     <article class="card" id="card" aria-live="polite"></article>
