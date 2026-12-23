@@ -2,84 +2,20 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hired</title>
-<meta name="description" content="Yazılım mülakatına hazırlık: JavaScript, React, Java ve SQL soruları, prova ve kod alıştırmaları.">
-<meta name="theme-color" content="#0a2540">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="Yazılım mülakatına hazırlık: JavaScript, React, Java, SQL, Node.js, HTML/CSS, Git/GitHub ve davranışsal sorular, mülakat provası ve kod alıştırmaları.">
+<meta name="theme-color" content="#050f1c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script data-goatcounter="https://aylinhired.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="brand">
-    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#133a63"/><rect x="30" y="28" width="15" height="64" rx="3" fill="#fff"/><rect x="66" y="28" width="15" height="64" rx="3" fill="#fff"/><rect x="30" y="53" width="51" height="13" fill="#fff"/><rect x="87" y="83" width="18" height="9" rx="2" fill="#ff5c8a"/></svg>
-    <div><h1 class="logo">Hired<span class="cur" aria-hidden="true">_</span></h1>
-    <p class="slogan">If you get tired, you'll be hired.</p></div>
-  </header>
-  <p class="sub" id="sub">Yazılım mülakatına hazırlık · JavaScript, React, Java ve SQL</p>
-  <button class="askbtn addbtn" id="install" type="button" hidden>Uygulama olarak yükle</button>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-v="calis" id="t-calis">Çalış</button>
-    <button role="tab" data-v="mulakat" id="t-mulakat">Prova</button>
-    <button role="tab" data-v="kod" id="t-kod">Kod yazma</button>
-    <button role="tab" data-v="liste" id="t-liste">Sorular</button>
-    <button role="tab" data-v="ilerleme" id="t-ilerleme">İlerleme</button>
-  </nav>
-  <div class="filterbar" id="filterbar">
-    <button class="chip fbtn" id="fOpen" type="button" aria-haspopup="dialog">Filtrele</button>
-    <span class="fsum" id="fSum"></span>
-  </div>
-  <dialog class="fdialog" id="fDialog" aria-labelledby="fTitle">
-    <h2 id="fTitle">Filtrele</h2>
-    <span class="lbl">Konu</span><div class="row" id="fTopic"></div>
-    <span class="lbl">Kaynak</span><div class="row" id="fSrc"></div>
-    <div class="fdlg-actions"><button class="reset" id="fReset" type="button">Filtreleri temizle</button><button class="big show" id="fClose" type="button">Tamam</button></div>
-  </dialog>
-
-  <section id="v-calis">
-    <article class="card" id="card" aria-live="polite"></article>
-    <div class="meters" id="meters"></div>
-  </section>
-
-  <section id="v-mulakat" hidden>
-    <div id="sim"></div>
-  </section>
-
-  <section id="v-kod" hidden>
-    <div id="kod"></div>
-  </section>
-
-  <section id="v-liste" hidden>
-    <button class="askbtn addbtn" id="addOpen" type="button">+ Kendi sorunu ekle</button>
-    <p class="hint" id="addMsg" aria-live="polite"></p>
-    <form id="addForm" class="addform" hidden>
-      <div class="frow">
-        <label>Konu<select id="nT"><option value="js">JavaScript</option><option value="react">React</option><option value="java">Java</option><option value="sql">SQL</option></select></label>
-        <label>Sıklık<select id="nF"><option value="3">Mutlaka çıkar</option><option value="2" selected>Sık çıkar</option><option value="1">Ara sıra</option></select></label>
-      </div>
-      <label>Soru<textarea id="nQ" rows="2"></textarea></label>
-      <label>Cevap<textarea id="nA" rows="5"></textarea></label>
-      <label class="check"><input type="checkbox" id="nAsked"> Bu soru bana mülakatta soruldu</label>
-      <p class="err" id="nErr" aria-live="polite"></p>
-      <div class="row"><button class="big show" type="submit">Kaydet</button><button class="reset" type="button" id="addCancel">Vazgeç</button></div>
-    </form>
-    <input type="search" id="search" placeholder="Soru veya cevapta ara…" aria-label="Ara">
-    <div class="count" id="lcount"></div>
-    <div id="list"></div>
-  </section>
-
-  <section id="v-ilerleme" hidden>
-    <div id="prog"></div>
-  </section>
-
-  <footer id="foot">Sıklık etiketleri yaygın mülakat kaynaklarına dayanan bir tahmindir ve derslerde eğitmenlerin vurguladığı konular dikkate alınarak derlenmiştir. "Ders notumda var" etiketli sorular Workintech Java ders notlarından ve JavaScript Notion notlarından derlendi. SQL alıştırmaları açık kaynak sql.js (SQLite, MIT lisansı) ile tarayıcında çalışır. <span id="sync"></span></footer>
-</div>
-<script type="module" src="js/main.js"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

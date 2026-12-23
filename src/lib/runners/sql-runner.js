@@ -1,4 +1,5 @@
-import {SEED} from "../data.js";
+let SEED = {types: {}, tables: {}};
+export const setSeed = s => { SEED = s; schema = null; };
 
 let enginePromise = null;
 let schema = null;
@@ -7,7 +8,7 @@ function loadEngine() {
   if (enginePromise) return enginePromise;
   enginePromise = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = "lib/sql-asm.js";
+    s.src = import.meta.env.BASE_URL + "lib/sql-asm.js";
     s.onload = () => window.initSqlJs ? window.initSqlJs().then(resolve, reject) : reject(new Error("initSqlJs yok"));
     s.onerror = () => reject(new Error("lib/sql-asm.js yüklenemedi"));
     document.head.appendChild(s);
