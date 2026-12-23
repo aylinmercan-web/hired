@@ -20,6 +20,8 @@ function read() {
   } catch (e) { /* storage blocked */ }
   S.F = Object.assign({t: "all", s: 0}, S.F || {});
   S.days = S.days || {};
+  // Without accounts yet, "entered" decides landing page vs app. People with progress go straight in.
+  if (S.entered === undefined) S.entered = S.n > 0;
   return S;
 }
 
@@ -86,7 +88,10 @@ export function AppProvider({children}) {
     setName(name) { S.name = name.trim().slice(0, 30); commit(); },
     setTourDone(v = true) { S.tourDone = v; commit(); },
     setFilter(F) { S.F = {...S.F, ...F}; commit(); },
-    savePrep(prep) { S.prep = prep; commit(); }
+    savePrep(prep) { S.prep = prep; commit(); },
+    // Demo sign-in until the backend exists: nothing is checked, the password is never stored.
+    enter(name, email) { if (name) S.name = name.trim().slice(0, 30); if (email) S.email = email.trim(); S.entered = true; commit(); },
+    leave() { S.entered = false; commit(); }
   }), [S, commit]);
 
   const stats = useMemo(() => {
