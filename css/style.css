@@ -144,3 +144,22 @@ footer{color:var(--mut);font-size:13px;margin-top:30px;border-top:1px solid var(
 .fdlg-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 .fdlg-actions .big{min-width:140px}
 
+.tag.pat{background:var(--s2);color:var(--sky);border:0}
+.ksteps{background:var(--s2);border-radius:14px;padding:14px 16px;margin:14px 0 4px}
+.ksh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ksh h3{margin:0;font-size:15px;font-weight:600}.ksh span{font-size:13px;color:var(--mut)}
+.ksteps .hint{margin:6px 0 10px}
+.ksteps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.kstep{display:flex;gap:10px}.kstep>div{flex:1;min-width:0}
+.kstep label{display:block;font-size:14px;font-weight:600;margin:2px 0 6px}
+.kstep textarea{width:100%;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px/1.5 "Hanken Grotesk",system-ui,sans-serif;padding:8px 10px}
+.kno{flex:none;width:24px;height:24px;border-radius:50%;border:1px dashed var(--line);color:var(--mut);font:700 12px "JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center}
+.kstep.done .kno{background:var(--ink);color:var(--bg);border:0}
+.kstep.cur .kno{background:var(--pink);color:#050f1c;border:0}
+.kstep.cur textarea{border-color:var(--pink)}
+.krate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.krate .kr{min-height:48px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:600}
+.krate [data-krate="2"]{background:var(--pink);color:#050f1c;border-color:var(--pink)}
+.krate [data-krate="1"].on{background:var(--ink);color:#050f1c;border-color:var(--ink)}
+.krate .kr.on{outline:2px solid var(--ink);outline-offset:2px}
+.krate [data-krate="0"].on{background:var(--weak);color:#050f1c;border-color:var(--weak)}

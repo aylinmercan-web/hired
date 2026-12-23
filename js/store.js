@@ -57,7 +57,12 @@ export function deleteQuestion(id) {
   save(); rebuild();
 }
 
-export const codeState = id => S.code[id] || (S.code[id] = {draft: null, solved: false, tries: 0});
+export const codeState = id => {
+  const c = S.code[id] || (S.code[id] = {draft: null, solved: false, tries: 0});
+  if (!Array.isArray(c.steps)) c.steps = ["", "", "", ""];
+  if (c.rating === undefined) c.rating = c.solved ? 2 : null;
+  return c;
+};
 
 export function resetProgress() {
   S.n = 0; S.c = {};
