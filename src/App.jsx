@@ -9,11 +9,22 @@ import Coding from "./pages/Coding.jsx";
 import Bank from "./pages/Bank.jsx";
 import Progress from "./pages/Progress.jsx";
 import {Logo} from "./components/ui.jsx";
+import Landing, {GuestDone, Register} from "./pages/Landing.jsx";
 
 export default function App() {
-  const {data, error} = useApp();
+  const {data, error, S} = useApp();
   if (error) return <div className="boot"><Logo size={28} /><p>Sorular yüklenemedi: {error}</p><button type="button" className="btn pink" onClick={() => location.reload()}>Tekrar dene</button></div>;
   if (!data) return <div className="boot"><Logo size={28} /><p className="muted">Yükleniyor…</p></div>;
+  if (!S.entered) return (
+    <HashRouter>
+      <Routes>
+        <Route index element={<Landing />} />
+        <Route path="kayit" element={<Register />} />
+        <Route path="deneme-bitti" element={<GuestDone />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </HashRouter>
+  );
   return (
     <HashRouter>
       <Routes>
