@@ -15,13 +15,13 @@ export function bar(s) {
   const w = v => s.total ? (v / s.total * 100).toFixed(1) + "%" : "0%";
   return `<div class="bar" role="img" aria-label="${s.ok} öğrenildi, ${s.mid} çalışılıyor, ${s.bad} zayıf, toplam ${s.total}">` +
     `<i style="width:${w(s.ok)};background:var(--ok)"></i>` +
-    `<i style="width:${w(s.mid)};background:#f3d27a"></i>` +
+    `<i style="width:${w(s.mid)};background:var(--mid)"></i>` +
     `<i style="width:${w(s.bad)};background:var(--pink)"></i></div>`;
 }
 
 export const meterRow = s => `<div class="m"><span>${tag(s.f)}</span>${bar(s)}<span class="num">${s.ok} / ${s.total}</span></div>`;
 
-export const legend = `<div class="legend"><span style="--c:var(--ok)">Öğrenildi</span><span style="--c:#f3d27a">Çalışılıyor</span><span style="--c:var(--pink)">Zayıf</span><span style="--c:var(--s2)">Görülmedi</span></div>`;
+export const legend = `<div class="legend"><span style="--c:var(--ok)">Öğrenildi</span><span style="--c:var(--mid)">Çalışılıyor</span><span style="--c:var(--pink)">Zayıf</span><span style="--c:var(--s2)">Görülmedi</span></div>`;
 
 export function renderMeters() {
   const list = Q.filter(q => S.F.t === "all" || q.t === S.F.t);

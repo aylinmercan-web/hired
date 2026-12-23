@@ -21,7 +21,7 @@ export const fmtQ = s => {
 
 export const firstLine = s => inline(s.split("\n")[0]);
 
-export const tag = f => `<span class="tag f${f}">${FREQ[f]}</span>`;
+export const tag = f => `<span class="tag stars" role="img" aria-label="Sıklık: ${FREQ[f]}" title="${FREQ[f]}"><b>${"★".repeat(f)}</b>${"★".repeat(3 - f)}</span>`;
 
 export const noteTag = q =>
   q.mine ? `<span class="tag mine">Kendi sorum</span>`
