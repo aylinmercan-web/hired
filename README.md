@@ -2,7 +2,7 @@
 
 **If you get tired, you'll be hired.**
 
-Yazılım mülakatına hazırlık uygulaması. JavaScript, React, Java, SQL, Node.js, HTML/CSS, Git ve davranışsal mülakat soruları, süreli mülakat provası ve kod alıştırmaları içerir. Üyelik gerektirmez; tarayıcıda açılır, istenirse bilgisayara ve telefona uygulama olarak yüklenir, temel özellikleri internetsiz de çalışır.
+Yazılım mülakatına hazırlık uygulaması. JavaScript, React, Java, SQL, Node.js, HTML/CSS, Git/GitHub ve davranışsal mülakat soruları, süreli mülakat provası ve kod alıştırmaları içerir. Üyelik gerektirmez; tarayıcıda açılır, istenirse bilgisayara ve telefona uygulama olarak yüklenir, temel özellikleri internetsiz de çalışır.
 
 **Uygulama:** https://aylinmercan-web.github.io/hired/
 

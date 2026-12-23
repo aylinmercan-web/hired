@@ -1,4 +1,4 @@
-export const TOPICS = {js: "JavaScript", react: "React", java: "Java", sql: "SQL", node: "Node.js", web: "HTML/CSS", git: "Git", davranis: "Davranışsal"};
+export const TOPICS = {js: "JavaScript", react: "React", java: "Java", sql: "SQL", node: "Node.js", web: "HTML/CSS", git: "Git/GitHub", davranis: "Davranışsal"};
 export const FREQ = {3: "Mutlaka çıkar", 2: "Sık çıkar", 1: "Ara sıra"};
 export const LANGS = {js: "JavaScript", java: "Java", sql: "SQL"};
 
