@@ -1045,8 +1045,9 @@
     "id": "sql-34",
     "topic": "sql",
     "freq": 2,
-    "question": "Yavaş bir sorguyu nasıl optimize edersin?",
-    "answer": "Önce EXPLAIN (veya EXPLAIN ANALYZE) ile çalışma planına bak: tam tablo taraması var mı? WHERE ve JOIN sütunlarına uygun index ekle, `SELECT *` yerine gereken sütunları seç, index'li sütuna fonksiyon uygulamaktan kaçın, gereksiz alt sorguları JOIN'e çevir, sonucu LIMIT ile sınırla ve istatistiklerin güncel olduğundan emin ol."
+    "question": "Bir SQL sorgun yavaş çalışıyor ve veri frontend'e geç gidiyor. Sorgunun performansını nasıl artırırsın?",
+    "answer": "Önce EXPLAIN (veya EXPLAIN ANALYZE) ile çalışma planına bak: tam tablo taraması var mı? WHERE ve JOIN sütunlarına uygun index ekle, `SELECT *` yerine gereken sütunları seç, index'li sütuna fonksiyon uygulamaktan kaçın, gereksiz alt sorguları JOIN'e çevir, sonucu LIMIT ile sınırla ve istatistiklerin güncel olduğundan emin ol.",
+    "source": "egitmen"
   },
   {
     "id": "sql-35",
@@ -1164,8 +1165,9 @@
     "id": "react-4",
     "topic": "react",
     "freq": 3,
-    "question": "useEffect ne işe yarar? Dependency array nasıl çalışır?",
-    "answer": "Render'dan sonra yan etkileri (API isteği, abonelik, zamanlayıcı, DOM işlemi) çalıştırır. Dependency array yoksa her render'dan sonra çalışır; `[]` ise sadece ilk render'dan sonra bir kez; `[id]` ise ilk seferde ve `id` her değiştiğinde. Effect'ten döndürülen fonksiyon cleanup'tır: bir sonraki effect'ten önce ve component kaldırılırken çalışır (aboneliği iptal etmek, interval'i temizlemek). Geliştirme ortamında StrictMode effect'leri hataları yakalamak için iki kez çalıştırabilir."
+    "question": "React'ta Hooks nedir? useState ve useEffect nasıl birlikte çalışır, dependency array ne işe yarar?",
+    "answer": "Hook'lar, fonksiyonel component'lere state ve yaşam döngüsü gibi özellikler kazandıran `use` ile başlayan fonksiyonlardır; sadece component'in en üst seviyesinde çağrılır. `useState` değeri tutar, değişince component yeniden render olur. `useEffect` ise render'dan sonra yan etkileri (API isteği, abonelik, zamanlayıcı, DOM işlemi) çalıştırır. Dependency array yoksa her render'dan sonra çalışır; `[]` ise sadece ilk render'dan sonra bir kez; `[id]` ise ilk seferde ve `id` her değiştiğinde. Effect'ten döndürülen fonksiyon cleanup'tır: bir sonraki effect'ten önce ve component kaldırılırken çalışır (aboneliği iptal etmek, interval'i temizlemek). Geliştirme ortamında StrictMode effect'leri hataları yakalamak için iki kez çalıştırabilir. Birlikte kullanım örneği: `useEffect(() => { fetch(`/api/user/${id}`).then(r => r.json()).then(setUser); }, [id]);` id değişince veri yeniden çekilir, gelen veri `setUser` ile state'e yazılır ve ekran güncellenir.",
+    "source": "egitmen"
   },
   {
     "id": "react-5",
@@ -1868,5 +1870,597 @@
     "question": "JavaScript'te değişken isimlendirme kuralları nelerdir?",
     "answer": "İsim harf, `_` veya `$` ile başlamalıdır; rakamla başlayamaz ve boşluk içeremez. `function`, `if`, `return` gibi ayrılmış kelimeler kullanılamaz. Büyük-küçük harf duyarlıdır. Gelenek olarak camelCase kullanılır (`ogrenciAdi`). Türkçe karakter teknik olarak geçerlidir (`const şehir` çalışır) ama okunabilirlik ve ekip uyumu için kullanılmaz.",
     "fromNotes": true
+  },
+  {
+    "id": "react-e1",
+    "topic": "react",
+    "freq": 3,
+    "question": "React'ta hangi event'leri kullandın?",
+    "answer": "En sık kullandıklarım `onClick` (buton ve tıklanabilir öğeler), `onChange` (input, select, textarea değeri değiştiğinde), `onSubmit` (form gönderildiğinde; sayfanın yenilenmemesi için `e.preventDefault()` çağrılır) ve `onKeyDown` (Enter ile gönderme, kısayollar). React bunları SyntheticEvent ile sarar; tüm tarayıcılarda aynı davranır. İsimler camelCase yazılır ve fonksiyon referansı verilir: `onClick={handleClick}`; parametre gerekiyorsa `onClick={() => sil(id)}`.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e1",
+    "topic": "java",
+    "freq": 2,
+    "question": "Java'da neden pointer kullanılmıyor?",
+    "answer": "Java'da C/C++'taki gibi bellek adresini doğrudan tutan ve aritmetiği yapılabilen pointer yoktur; nesnelere referanslarla erişilir. Bunun amacı güvenlik ve sadelik: yanlış adrese yazma, bellek sızıntısı ve dangling pointer gibi hatalar önlenir. Belleği Garbage Collector otomatik yönetir. Referans da bir adresi gösterir ama onu değiştiremez ya da üzerinde hesap yapamazsın; JVM nesneyi bellekte taşıyabilir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "js-e1",
+    "topic": "js",
+    "freq": 3,
+    "question": "DOM'da dinamik olarak bir liste elemanı nasıl oluşturulur? Hangi adımları izlersin?",
+    "answer": "1) Listeyi seç: `const ul = document.querySelector('#liste')`. 2) Elemanı oluştur: `const li = document.createElement('li')`. 3) İçeriği ver: `li.textContent = metin` (kullanıcı verisi için `innerHTML` yerine `textContent`, XSS'e karşı). 4) Gerekirse sınıf ve olay ekle: `li.classList.add('item')`, `li.addEventListener('click', ...)`. 5) Sayfaya ekle: `ul.appendChild(li)` ya da `ul.append(li)`. Çok eleman ekliyorsan `DocumentFragment` ile tek seferde eklemek daha performanslıdır; çok sayıda li'ye ayrı ayrı listener yerine ul'ye tek listener (event delegation) koymak da iyi bir yöntemdir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "web-1",
+    "topic": "web",
+    "freq": 3,
+    "question": "CSS'te Flexbox modeli nedir, hangi durumlarda tercih edersin?",
+    "answer": "Flexbox tek boyutlu (bir satır ya da bir sütun) yerleşim modelidir. Kapsayıcıya `display: flex` verilir; `flex-direction` yönü, `justify-content` ana eksende, `align-items` çapraz eksende hizalamayı, `gap` boşluğu, `flex-wrap` alta geçmeyi belirler. Çocuklarda `flex: 1` ile kalan alanı paylaştırırsın. Navbar, buton grupları, kart içi hizalama, bir şeyi dikey ve yatay ortalama gibi tek yönlü dizilimlerde tercih ederim. Satır ve sütunun birlikte önemli olduğu sayfa ızgaralarında Grid daha uygundur.",
+    "source": "egitmen"
+  },
+  {
+    "id": "web-2",
+    "topic": "web",
+    "freq": 2,
+    "question": "CSS'te yazı rengini değiştirmek ve yazıyı ortalamak için hangi özellikleri kullanırsın?",
+    "answer": "Yazı rengi için `color` (ör. `color: #ff5c8a;`), metni yatay ortalamak için `text-align: center`. Bir bloğu kapsayıcı içinde ortalamak ayrı bir iştir: genişliği belli bir blok için `margin: 0 auto`, hem yatay hem dikey için kapsayıcıda `display: flex; justify-content: center; align-items: center;` ya da `display: grid; place-items: center;`. Tek satırlık metni dikey ortalamak için `line-height` yüksekliğe eşitlenebilir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "react-e2",
+    "topic": "react",
+    "freq": 3,
+    "question": "Fonksiyonel component'lerde yaşam döngüsü nasıl işler, hangi hook'lar kullanılır?",
+    "answer": "Bir component'in üç evresi vardır: mount (ilk kez ekrana gelir), update (state ya da props değişip yeniden render olur), unmount (ekrandan kalkar). Fonksiyonel component'lerde bunlar `useEffect` ile yönetilir: `useEffect(fn, [])` mount'ta bir kez çalışır; `useEffect(fn, [x])` mount'ta ve `x` her değiştiğinde çalışır; effect'ten döndürülen cleanup fonksiyonu unmount'ta (ve bir sonraki effect'ten önce) çalışır: abonelik, zamanlayıcı ve event listener temizliği burada yapılır. State için `useState`, render'lar arasında değer tutmak ve DOM'a erişmek için `useRef`, pahalı hesapları saklamak için `useMemo` ve `useCallback` kullanılır. Ekran çizilmeden önce ölçüm gerekiyorsa `useLayoutEffect`.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e2",
+    "topic": "java",
+    "freq": 2,
+    "question": "Java'da sonsuz döngü nedir, nasıl oluşturulur? Örnek ver.",
+    "answer": "Koşulu hiçbir zaman yanlış olmayan, kendiliğinden bitmeyen döngüdür: `while (true) { ... }` ya da `for (;;) { ... }`. Bilerek kullanıldığı yerler vardır: sunucunun sürekli istek dinlemesi, oyun döngüsü, kuyruktan mesaj okuyan worker. Bu durumda çıkış `break`, `return` ya da bir bayrakla (`while (calisiyor)`) kontrol edilir. Yanlışlıkla oluşanı ise genelde sayacın artırılmamasından ya da koşulun hiç değişmemesinden kaynaklanır ve CPU'yu %100 kullanıp programı kilitler.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e3",
+    "topic": "java",
+    "freq": 2,
+    "question": "Iterator'ın yapıp for döngüsünün yapamadığı şey nedir?",
+    "answer": "Gezinirken koleksiyondan güvenli şekilde eleman silmek. For-each döngüsü içinde `list.remove(x)` çağırırsan `ConcurrentModificationException` alırsın, çünkü ArrayList gibi koleksiyonlar fail-fast'tir. `Iterator` ile `while (it.hasNext()) { if (kosul(it.next())) it.remove(); }` hatasız çalışır. Ayrıca Iterator, indeksi olmayan koleksiyonlarda (Set, Queue) da aynı arayüzle gezinmeyi sağlar. Java 8+ ile kısa yolu `list.removeIf(x -> kosul(x))`.",
+    "source": "egitmen"
+  },
+  {
+    "id": "web-3",
+    "topic": "web",
+    "freq": 2,
+    "question": "HTML form elemanlarında `name` niteliği neden önemlidir?",
+    "answer": "Form gönderildiğinde veriler `name=değer` çiftleri olarak gider; `name`'i olmayan input sunucuya hiç gönderilmez. Backend'de değeri bu adla okursun (ör. Spring'de `@RequestParam(\"email\")`). JavaScript'te `new FormData(form).get('email')` ya da `form.elements.email` ile erişimi sağlar. Radio butonlarda aynı `name` verilenler bir grup olur ve içlerinden yalnızca biri seçilebilir. `id` ise sayfa içi seçim ve `label for` bağlantısı içindir, ikisi farklı işler görür.",
+    "source": "egitmen"
+  },
+  {
+    "id": "web-4",
+    "topic": "web",
+    "freq": 2,
+    "question": "CSS ile animasyon oluştururken hangi özellikleri kullanırsın?",
+    "answer": "İki yol var. Basit geçişler için `transition`: hangi özelliğin, ne sürede, hangi eğriyle değişeceğini söylersin (`transition: transform .2s ease`); hover gibi durum değişikliklerinde çalışır. Çok adımlı ya da kendiliğinden tekrarlayan animasyonlar için `@keyframes` ile adımları tanımlayıp `animation` ile bağlarsın: `animation-name`, `animation-duration`, `animation-timing-function`, `animation-delay`, `animation-iteration-count` (ör. `infinite`), `animation-direction`, `animation-fill-mode`. Performans için `transform` ve `opacity`'yi canlandırmak en iyisidir; `width`, `top` gibi özellikler yeniden yerleşim (layout) yaptırır. Erişilebilirlik için `prefers-reduced-motion` ile hareketi kapatma seçeneği sunulmalı.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e4",
+    "topic": "java",
+    "freq": 3,
+    "question": "İki sınıf arasında kalıtım var ve bir sınıftaki kodlar eksik. Hata almadan nasıl devam edebiliriz?",
+    "answer": "Eksik metodu üst sınıfta `abstract` tanımlarsın: üst sınıf `abstract class` olur, gövdesi olmayan metodu alt sınıflar doldurmak zorundadır ve derleyici bunu kontrol eder. Sadece bir sözleşme gerekiyorsa `interface` kullanılır; ortak bir davranış varsa interface'te `default` metotla varsayılan gövde verilebilir. Henüz yazılmamış bir metot için geçici olarak `throw new UnsupportedOperationException(\"Henüz yok\")` koymak kodun derlenmesini sağlar ama çağrıldığında hata verir; bu yüzden sadece geçiş dönemi için uygundur.",
+    "source": "egitmen"
+  },
+  {
+    "id": "react-e3",
+    "topic": "react",
+    "freq": 3,
+    "question": "React'ta state management nedir? Context API global state'te nasıl kullanılır, Redux'tan farkı nedir?",
+    "answer": "State management, uygulamadaki verinin nerede tutulacağı, nasıl değişeceği ve hangi component'lerin onu okuyacağıdır. Yerel state için `useState` yeterlidir; birçok component aynı veriyi kullanıyorsa state yukarı taşınır ya da global bir yere konur. Context API React'ın kendi çözümüdür: `createContext` ile oluşturulur, `Provider` ile değer verilir, alttaki component'ler `useContext` ile okur; tema, dil, giriş yapmış kullanıcı gibi seyrek değişen veriler için idealdir. Redux (bugün Redux Toolkit) ayrı bir kütüphanedir: tek bir store, değişiklikler action ve reducer ile öngörülebilir şekilde yapılır, DevTools ile her değişikliği izleyebilirsin, middleware desteği vardır. Fark: Context değeri değişince onu okuyan tüm component'ler yeniden render olur; sık değişen büyük state'te Redux daha performanslı ve düzenlidir. Küçük ve orta projede Context + `useReducer` çoğu zaman yeter.",
+    "source": "egitmen"
+  },
+  {
+    "id": "node-1",
+    "topic": "node",
+    "freq": 3,
+    "question": "Node.js ile Java arasındaki temel farklar nelerdir, hangi senaryoda hangisini seçersin?",
+    "answer": "Node.js bir JavaScript çalışma ortamıdır; tek thread'li event loop ve non-blocking I/O ile çalışır, aynı anda çok sayıda bekleyen isteği (API, sohbet, gerçek zamanlı uygulama) az kaynakla yönetir. Frontend ile aynı dili kullanmak ve hızlı prototip çıkarmak avantajdır. Java derlenen, statik tipli bir dildir; JVM üzerinde çok thread'li çalışır, CPU yoğun işlerde ve büyük kurumsal sistemlerde güçlüdür. Spring ekosistemi güvenlik, transaction ve mikroservis için olgun araçlar sunar. Seçim: I/O ağırlıklı, gerçek zamanlı, hızlı geliştirilecek servisler için Node.js; bankacılık gibi karmaşık iş kuralları olan, uzun ömürlü ve büyük ekiplerin çalıştığı sistemler için Java.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e5",
+    "topic": "java",
+    "freq": 3,
+    "question": "Java'da bir ürün listeleme uygulaması geliştirirken hangi adımları izlersin, hangi sınıfları tasarlarsın?",
+    "answer": "Katmanlı düşünürüm. 1) Model: `Product` entity'si (id, ad, fiyat, stok, kategori); kapsülleme için private alanlar ve getter/setter, fiyat için `BigDecimal`. Gerekirse `Category` ayrı sınıf. 2) Repository: veriye erişim; Spring'de `ProductRepository extends JpaRepository<Product, Long>`. 3) Service: iş kuralları (stok kontrolü, fiyat doğrulama, filtreleme), `ProductService`. 4) Controller: `GET /products`, `GET /products/{id}`, `POST /products` gibi endpoint'ler. 5) DTO: dışarıya entity yerine `ProductResponse` döndürmek. 6) Sayfalama ve sıralama (`Pageable`), arama ve filtre. 7) Doğrulama (`@Valid`, `@NotBlank`) ve global hata yönetimi (`@ControllerAdvice`). Her sınıfın tek sorumluluğu olur (SRP): entity veriyi tutar, repository saklar, service kuralları uygular, controller HTTP ile konuşur.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e6",
+    "topic": "java",
+    "freq": 3,
+    "question": "Microservice mimarisi ile monolitik mimari arasındaki farklar nelerdir?",
+    "answer": "Monolitte tüm uygulama tek kod tabanı ve tek deploy birimidir: geliştirmesi, test etmesi ve başlangıçta yönetmesi kolaydır; ama büyüdükçe bir modüldeki değişiklik tüm uygulamanın yeniden deploy edilmesini gerektirir ve ölçekleme hepsi bir arada yapılır. Microservice'te uygulama, her biri kendi işinden sorumlu, ayrı deploy edilen küçük servislere bölünür (kullanıcı, sipariş, ödeme); servisler HTTP/REST ya da mesaj kuyruğu ile konuşur, genelde her birinin kendi veritabanı vardır. Avantajları bağımsız deploy ve ölçekleme, ekiplerin ayrı çalışması, farklı teknoloji kullanabilmek. Dezavantajları ağ gecikmesi, dağıtık hata ayıklama, veri tutarlılığı, izleme ve altyapı karmaşıklığı. Küçük ekip ve yeni ürün için iyi modüllere ayrılmış bir monolitle başlamak çoğu zaman daha doğrudur.",
+    "source": "egitmen"
+  },
+  {
+    "id": "web-5",
+    "topic": "web",
+    "freq": 1,
+    "question": "CSS'te bir elemana gölge nasıl verilir, hangi parametreler kullanılır?",
+    "answer": "`box-shadow: x-kayma y-kayma bulanıklık yayılma renk;` ör. `box-shadow: 0 4px 12px 0 rgba(0,0,0,.25);`. Sırasıyla yatay kayma, dikey kayma, bulanıklık (blur), yayılma (spread, isteğe bağlı) ve renk. Başa `inset` yazarsan gölge içe düşer; virgülle birden fazla gölge verebilirsin. Yazıya gölge için `text-shadow`, şeffaf PNG ya da SVG'nin kendi şekline gölge için `filter: drop-shadow(...)` kullanılır.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e7",
+    "topic": "java",
+    "freq": 1,
+    "question": "CQRS (Command Query Responsibility Segregation) nedir, temel prensipleri nelerdir?",
+    "answer": "CQRS, veriyi değiştiren işlemlerle (command: oluştur, güncelle, sil) okuyan işlemleri (query) ayrı modellere ve ayrı yollara ayırmaktır. Temel fikir: bir metot ya durumu değiştirir ya da veri döndürür, ikisini birden yapmaz. Yazma tarafı iş kurallarına ve tutarlılığa, okuma tarafı hızlı ve ekrana uygun sorgulara odaklanır; gerekirse okuma için ayrı, denormalize bir veritabanı kullanılır ve ikisi olaylarla (event) senkronize edilir. Okuma ile yazma yükünün çok farklı olduğu büyük sistemlerde faydalıdır; basit CRUD uygulamalarına gereksiz karmaşıklık ekler. Sık sık Event Sourcing ile birlikte anılır.",
+    "source": "egitmen"
+  },
+  {
+    "id": "react-e4",
+    "topic": "react",
+    "freq": 2,
+    "question": "Server Side Rendering (SSR) nedir, avantajları nelerdir? Next.js nasıl bir çözüm sunar?",
+    "answer": "Klasik React (CSR) tarayıcıya boş bir HTML ve JavaScript gönderir, sayfayı tarayıcı oluşturur. SSR'da HTML her istekte sunucuda hazırlanıp dolu gelir, sonra tarayıcıda JavaScript bağlanır (hydration). Avantajları: ilk içerik daha hızlı görünür, arama motorları ve sosyal medya önizlemeleri sayfayı okuyabilir (SEO), yavaş cihazlarda daha iyi deneyim. Dezavantajı sunucu yükü ve daha karmaşık yapı. Next.js, React için hazır bir framework'tür: dosya tabanlı routing, sayfa bazında SSR, derleme anında statik üretim (SSG), belirli aralıklarla yenilenen statik sayfalar (ISR) ve App Router ile Server Components sunar; bunları elle kurmana gerek kalmaz.",
+    "source": "egitmen"
+  },
+  {
+    "id": "js-e2",
+    "topic": "js",
+    "freq": 2,
+    "question": "JavaScript ve DOM ile bir HTML elemanının konumunu ve boyutunu nasıl değiştirirsin?",
+    "answer": "1) Elemanı seç: `const kutu = document.querySelector('.kutu')`. 2) Boyut için `kutu.style.width = '200px'`, `kutu.style.height = '100px'`. 3) Konum için önce CSS'te `position: absolute` (ya da `relative`/`fixed`) olmalı, sonra `kutu.style.left = '50px'`, `kutu.style.top = '20px'`; animasyonlu hareketlerde `kutu.style.transform = 'translate(50px, 20px)'` daha performanslıdır. 4) Mevcut ölçüleri okumak için `kutu.getBoundingClientRect()` (ekrana göre x, y, width, height) ya da `offsetWidth`/`offsetHeight`. Stilleri tek tek yazmak yerine `classList.add('buyuk')` ile hazır bir CSS sınıfı eklemek genelde daha temizdir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "sql-e1",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Yoğun trafik alan bir sistemde kullanıcı etkileşimlerini kaydetmek için nasıl bir veritabanı tasarımı yaparsın?",
+    "answer": "Etkileşim kayıtları çok yazılan, az güncellenen, zamana göre büyüyen veridir. Tasarım: `events` tablosu (id BIGINT, user_id, event_type, payload JSONB, created_at TIMESTAMP); ekleme odaklı (append-only) tutulur. Sorgulara göre `(user_id, created_at)` ve `(event_type, created_at)` index'leri; az index, çünkü her index yazmayı yavaşlatır. Tablo tarihe göre partition'lanır (ör. aylık), eski partition'lar arşivlenir ya da silinir. Uygulama her etkileşimi doğrudan yazmak yerine kuyruğa (Kafka, RabbitMQ) atar, bir worker toplu (batch insert) yazar; ani yükte sistem çökmez. Raporlar ana tablodan değil, önceden özetlenmiş tablolardan ya da analitik veritabanından okunur; çok okunan veriler için cache (Redis) ve okuma replikaları kullanılır.",
+    "source": "egitmen"
+  },
+  {
+    "id": "node-2",
+    "topic": "node",
+    "freq": 2,
+    "question": "Node.js'te Streams nedir, büyük dosyaları işlemede nasıl kullanılır?",
+    "answer": "Stream, veriyi tek seferde belleğe almak yerine küçük parçalar (chunk) halinde okuyup yazmaktır. Dört türü var: Readable (okunan), Writable (yazılan), Duplex (ikisi birden, ör. socket), Transform (geçerken veriyi değiştiren, ör. sıkıştırma). 2 GB'lık bir log dosyasını `fs.readFile` ile okursan tamamı belleğe girer; `fs.createReadStream('log.txt')` ise parça parça okur, bellek kullanımı sabit kalır. `pipe` ya da `pipeline` ile zincirlenir: `pipeline(fs.createReadStream('a.csv'), zlib.createGzip(), fs.createWriteStream('a.csv.gz'), cb)`. Stream'ler yazma tarafı yavaşsa okumayı otomatik bekletir (backpressure). Dosya yükleme, video, CSV işleme ve HTTP yanıtları tipik kullanım alanlarıdır.",
+    "source": "egitmen"
+  },
+  {
+    "id": "node-3",
+    "topic": "node",
+    "freq": 3,
+    "question": "Express.js'te middleware nedir, hata yakalama middleware'i nasıl kullanılır?",
+    "answer": "Middleware, istek ile son route handler arasında sırayla çalışan `(req, res, next)` fonksiyonlarıdır: isteği okuyabilir ve değiştirebilir, yanıtı bitirebilir ya da `next()` ile sıradakine geçebilir. Örnekler: `express.json()` ile body okuma, loglama, CORS, kimlik doğrulama (token kontrolü). `app.use(...)` ile tümüne, route'a parametre olarak verilerek tek route'a uygulanır; sıra önemlidir. Hata middleware'i dört parametre alır: `app.use((err, req, res, next) => { console.error(err); res.status(err.status || 500).json({ message: err.message }); })` ve tüm route'lardan sonra en sona yazılır. Route içinde `next(err)` çağırınca ya da hata fırlatınca buraya düşer; Express 5'te async fonksiyonlardaki hatalar da otomatik yakalanır, Express 4'te try/catch içinde `next(err)` gerekir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e8",
+    "topic": "java",
+    "freq": 3,
+    "question": "Polymorphism ile abstract class arasındaki ilişki nedir? Örnekle açıkla.",
+    "answer": "Abstract class, polymorphism'i kurmanın yollarından biridir. `abstract class Sekil { abstract double alan(); }` tanımlarsın, `Daire` ve `Kare` bu metodu kendine göre override eder. Sonra `List<Sekil> sekiller = List.of(new Daire(2), new Kare(3));` ile hepsini üst tip üzerinden tutup `for (Sekil s : sekiller) s.alan();` dersin; hangi `alan()` metodunun çalışacağına çalışma anında nesnenin gerçek tipine göre karar verilir (runtime polymorphism, dynamic dispatch). Abstract class sözleşmeyi ve ortak kodu verir, alt sınıflar davranışı doldurur. Böylece yeni bir şekil eklemek için mevcut kodu değiştirmeden yeni bir sınıf yazman yeter (Open/Closed).",
+    "source": "egitmen"
+  },
+  {
+    "id": "react-e5",
+    "topic": "react",
+    "freq": 1,
+    "question": "Higher Order Component (HOC) nedir, avantaj ve dezavantajları nelerdir?",
+    "answer": "HOC, bir component'i parametre olarak alıp ona ek özellik kazandırılmış yeni bir component döndüren fonksiyondur: `const KorumaliSayfa = withAuth(Sayfa)`. Giriş kontrolü, yükleniyor ekranı, loglama gibi ortak davranışı tekrar kullanmak için kullanılır; Redux'taki eski `connect()` buna örnektir. Avantajı tekrar eden mantığı tek yerde toplamak. Dezavantajları: çok HOC iç içe geçince component ağacı karmaşıklaşır (wrapper hell), prop isimleri çakışabilir, verinin nereden geldiği zor anlaşılır. Bugün aynı ihtiyaç genelde custom hook'larla (`useAuth()`) daha sade çözülüyor.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e9",
+    "topic": "java",
+    "freq": 3,
+    "question": "Design pattern'ler hakkında ne biliyorsun? Hangileri var, hangi problemleri çözerler?",
+    "answer": "Design pattern, sık karşılaşılan tasarım problemlerine denenmiş, isimlendirilmiş çözüm kalıplarıdır. Üç grupta toplanır. Creational (nesne oluşturma): Singleton (tek nesne, ör. ayar yöneticisi), Factory (hangi sınıfın oluşturulacağını gizler), Builder (çok parametreli nesneyi adım adım kurar, ör. Lombok `@Builder`). Structural (yapı): Adapter (uyumsuz arayüzleri bağlar), Decorator (nesneye davranış ekler), Facade (karmaşık sisteme basit kapı), Proxy (Spring'in `@Transactional` gibi özellikleri proxy ile çalışır). Behavioral (davranış): Strategy (algoritmayı değiştirilebilir yapar, ör. farklı ödeme ya da puanlama yöntemleri), Observer (olay olunca abonelere haber verir), Template Method. Spring'in kendisi Dependency Injection, Singleton bean'ler ve Proxy üzerine kuruludur.",
+    "source": "egitmen"
+  },
+  {
+    "id": "node-4",
+    "topic": "node",
+    "freq": 3,
+    "question": "React ve Node.js ile geliştirilen bir uygulamada JWT ile kimlik doğrulama ve yetkilendirme nasıl yapılır?",
+    "answer": "1) Kullanıcı React'taki formdan e-posta ve şifre gönderir. 2) Node.js (Express) şifreyi veritabanındaki bcrypt hash'iyle karşılaştırır. 3) Doğruysa `jwt.sign({ sub: user.id, role: user.role }, SECRET, { expiresIn: '15m' })` ile token üretip döner; şifre gibi hassas bilgi token'a konmaz, çünkü JWT şifreli değil sadece imzalıdır. 4) React token'ı saklar (en güvenlisi httpOnly cookie; localStorage XSS'e açıktır) ve sonraki isteklerde `Authorization: Bearer <token>` ile gönderir. 5) Sunucuda bir middleware token'ı `jwt.verify` ile doğrular ve `req.user`'a koyar; geçersizse 401 döner (authentication). 6) Rol kontrolü ayrı bir middleware ile yapılır; yetkisi yoksa 403 (authorization). Kısa ömürlü access token ile uzun ömürlü refresh token birlikte kullanılır. React tarafında korumalı route'lar giriş yoksa login'e yönlendirir ama asıl güvenlik her zaman sunucudadır.",
+    "source": "egitmen"
+  },
+  {
+    "id": "react-e6",
+    "topic": "react",
+    "freq": 2,
+    "question": "React'ın avantajları ve sınırlamaları nelerdir?",
+    "answer": "Avantajları: component yapısı sayesinde tekrar kullanılabilir ve test edilebilir arayüz; bildirimsel yazım (state'e göre ekranı tarif edersin); virtual DOM ile verimli güncelleme; çok büyük ekosistem ve topluluk (React Router, Redux, Next.js); React Native ile mobile geçiş; iş ilanlarında en çok istenen frontend kütüphanesi. Sınırlamaları: tam bir framework değil, sadece arayüz katmanı; routing, state ve form için ek kütüphane seçmen gerekir. JSX ve hook kuralları başta öğrenme eğrisi yaratır. Varsayılan CSR yapısı SEO ve ilk yükleme için zayıftır, bunun için Next.js gibi çözümler gerekir. Ekosistem çok hızlı değiştiği için en iyi uygulamalar sık güncellenir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "sql-e2",
+    "topic": "sql",
+    "freq": 2,
+    "question": "Backend'de hangi SQL veri tipleriyle çalıştın? Kullanım alanlarıyla anlat.",
+    "answer": "Sayılar: `INT`/`INTEGER` (adet, yaş), `BIGINT` (büyüyecek id'ler), `DECIMAL(10,2)`/`NUMERIC` (para; `FLOAT` yuvarlama hatası yaptığı için parada kullanılmaz). Metin: `VARCHAR(n)` (ad, e-posta), `CHAR(n)` (ülke kodu gibi sabit uzunluk), `TEXT` (uzun açıklama). Tarih: `DATE` (doğum tarihi), `TIMESTAMP` (kayıt zamanı; PostgreSQL'de saat dilimiyle `TIMESTAMPTZ`). `BOOLEAN` (aktif mi), `UUID` (dışarıya açılan, tahmin edilemez id), PostgreSQL'de `JSONB` (esnek yapıdaki veri), `ENUM` ya da kontrol kısıtlı `VARCHAR` (sipariş durumu). Java tarafında `BigDecimal`, `LocalDate`, `LocalDateTime`, `UUID` karşılık gelir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "java-e10",
+    "topic": "java",
+    "freq": 2,
+    "question": "Value object ile reference object arasındaki fark nedir?",
+    "answer": "Value object, kimliğiyle değil değeriyle tanımlanan nesnedir: iki `Para(100, \"TRY\")` nesnesi aynı değere sahipse eşittir. Genelde immutable'dır (değiştirmek yerine yenisi oluşturulur), `equals` ve `hashCode` değere göre yazılır; Java'da `String`, `LocalDate` ve `record` tipleri buna örnektir. Reference (entity) object ise kimliğiyle tanımlanır: iki müşterinin adı aynı olsa da id'leri farklıysa farklı müşterilerdir; zamanla değişebilir. Java'da `==` referansın aynı nesneyi gösterip göstermediğini, `equals` değer eşitliğini kontrol eder. Bu ayrım DDD'de (Domain Driven Design) önemlidir: adres, para, tarih aralığı value object; kullanıcı ve sipariş entity'dir.",
+    "source": "egitmen"
+  },
+  {
+    "id": "react-e7",
+    "topic": "react",
+    "freq": 2,
+    "question": "React'ta 'her şey bir component'tir' ne demek?",
+    "answer": "Arayüz, kendi görünümünü ve davranışını taşıyan küçük, bağımsız parçalardan kurulur: bir buton, bir kart, bir form, bir sayfa ve tüm uygulama birer component'tir; büyük component'ler küçüklerin birleşimidir (composition). Her component props ile veri alır, kendi state'ini tutabilir ve JSX döndürür. Faydası: bir kez yazılan `Button` her yerde tekrar kullanılır, bir parçayı değiştirmek diğerlerini etkilemez, test ve bakım kolaylaşır, ekipte farklı kişiler farklı component'ler üzerinde çalışabilir. Pratikte iyi bir component tek bir işi yapar; çok büyüyorsa daha küçüklere bölünür.",
+    "source": "egitmen"
+  },
+  {
+    "id": "js-e3",
+    "topic": "js",
+    "freq": 3,
+    "question": "Üç ayrı API'ye istek atılacak ve hepsinden cevap bekleniyor. Ne kullanırsın, nasıl ilerlersin?",
+    "answer": "İstekleri sırayla `await` etmek yerine paralel başlatırım: `const [a, b, c] = await Promise.all([fetch(u1), fetch(u2), fetch(u3)]);` Toplam süre üçünün toplamı değil, en yavaş olanın süresi kadar olur. `Promise.all` biri bile hata verirse tamamen reject olur; bu yüzden try/catch içinde kullanırım. Bir API'nin hatası diğerlerini engellemesin, gelenlerle devam edilsin isteniyorsa `Promise.allSettled` kullanır, her sonucun `status` değerine bakıp hataları loglarım. Ayrıca `fetch` 404/500'de reject etmediği için `res.ok` kontrolü yaparım ve takılan bir API için `AbortController` ile zaman aşımı koyarım. Java tarafında aynı iş `CompletableFuture.allOf` ile yapılır.",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-0",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Bize biraz kendinden bahseder misin?",
+    "answer": "Neredeyse her mülakat bununla başlar; 1-2 dakikalık, iş odaklı bir özet hazırla: şimdi ne yapıyorsun, buraya nasıl geldin, neden bu pozisyon. Hayat hikayesi değil, pozisyonla ilgili bir hikaye anlat. Örnek: \"Yazılıma kariyer değişikliğiyle geldim. Bir full stack bootcamp'inde Java, Spring Boot, React ve SQL öğrendim. Bitirme projesi olarak bir e-ticaret uygulaması geliştirdim; React ile frontend'i, Spring Boot ile backend'ini yazdım. Önceki işimden gelen iletişim becerimi ekip çalışmasına taşıyorum. Şimdi backend ağırlıklı bir junior rolde gerçek ürünler üzerinde çalışmak istiyorum.\"",
+    "source": "hired"
+  },
+  {
+    "id": "dav-1",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Güçlü yönlerin, güçlü yetkinliklerin neler?",
+    "answer": "Pozisyonla ilgili 2-3 güçlü yön seç ve her birini somut bir örnekle destekle; sadece sıfat saymak ikna etmez. Önceki yönetici ya da eğitmenlerin seni nasıl tarif ettiğini de ekleyebilirsin. Örnek: \"Hızlı öğrenirim ve işi bitiririm. Bootcamp'te Spring Security'yi kısa sürede öğrenip projeme JWT ile giriş ekledim. İkincisi iletişim: önceki işimde müşterilerle çalışmam sayesinde teknik bir konuyu ekip arkadaşlarıma sade şekilde anlatabiliyorum; grup projesinde kod review'larda bunu çok kullandım.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-2",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Önceki iş, proje ya da dönem arkadaşların senin hakkında ne söylerler?",
+    "answer": "Gerçekten duyduğun geri bildirimlere dayan ve bunları örnekle anlat; abartılı övgü inandırıcı olmaz. Küçük bir gelişim alanını da eklemek dürüst görünür. Örnek: \"Grup projesindeki arkadaşlarım takıldıklarında bana rahatça sorabildiklerini, konuları sabırla açıkladığımı söylerdi. Bir de işleri takip edip toplantı notlarını paylaştığımı. Bazen bir işi gereğinden fazla mükemmelleştirmeye çalıştığımı da söylediler; artık işi önce çalışır hale getirip sonra iyileştiriyorum.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-3",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Maaş beklentin nedir?",
+    "answer": "Önceden araştır: aynı şehir ve seviye için junior maaşlarını (ilanlar, Glassdoor, Kariyer.net, bootcamp mezunlarının paylaşımları) öğren. Mümkünse önce şirketin pozisyon için ayırdığı aralığı sor; rakam vereceksen tek sayı yerine gerçekçi bir aralık ver ve yan hakları da göz önünde bulundurduğunu söyle. Örnek: \"Araştırmalarıma göre bu pozisyon için piyasa X ile Y arasında. Benim için öğrenme ortamı ve ekip de çok önemli; yan haklarla birlikte bu aralıkta konuşabiliriz. Sizin bu pozisyon için düşündüğünüz bir aralık var mı?\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-4",
+    "topic": "davranis",
+    "freq": 1,
+    "question": "Başka iş ilanlarına da başvuru yapıyor musun?",
+    "answer": "Dürüst ol ama şirket isimleri ve detay verme. Aktif aradığını söylemek normaldir ve seni değerli gösterir; asıl önemli olan bu şirkete neden ilgi duyduğunu vurgulamaktır. Örnek: \"Evet, birkaç şirketle görüşme sürecindeyim. Ama sizin ürününüz ve backend ağırlıklı yapınız beni özellikle heyecanlandırıyor; sizin süreciniz benim için öncelikli.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-5",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Şirketimiz hakkında neler biliyorsun, bizi neden tercih ediyorsun?",
+    "answer": "Mülakattan önce şirketin ürününü kullan, web sitesini, LinkedIn sayfasını, son haberlerini ve varsa teknik blogunu oku. Cevabın üç parçası olsun: ne yaptıklarını bildiğini göster, ilgini çeken somut bir şeyi söyle, bunu kendi hedefinle bağla. Örnek: \"Ödeme altyapısı geliştirdiğinizi ve geçen yıl yeni bir ürün çıkardığınızı gördüm. Teknik blogunuzda mikroservislere geçişinizi okudum; ben de Spring Boot ile backend geliştiriyorum ve bu ölçekte bir sistemde öğrenmek istiyorum.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-6",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Seni neden işe alalım? Bu pozisyon için neden uygunsun?",
+    "answer": "İlandaki 2-3 temel beklentiyi al ve her biri için sende karşılığı olan bir kanıt göster: proje, beceri, sonuç. Sonunda öğrenme isteğini ve takıma katkını vurgula. Örnek: \"İlanda Java, Spring Boot ve SQL istiyorsunuz; bitirme projemde bunlarla katmanlı bir REST API yazdım. Takım çalışması istiyorsunuz; bootcamp'te Git ve pull request'lerle grup projeleri yaptım. Kariyer değişikliği yapmış biri olarak hızlı öğreniyorum ve önceki işimden gelen iletişim becerisini de getiriyorum.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-7",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Zayıf yönlerin nelerdir? Bunları geliştirmek için ne yapıyorsun?",
+    "answer": "Gerçek ama işi yapmanı engellemeyen bir zayıf yön seç ve asıl ağırlığı onu nasıl geliştirdiğine ver. \"Mükemmeliyetçiyim\" gibi kalıp cevaplardan kaçın. Örnek: \"Bir iş verildiğinde hemen bitirmek istiyorum, bu yüzden eskiden bazı detayları kaçırıyordum. Artık başlamadan önce gereksinimleri madde madde yazıyor, bitince kendi kodumu bir checklist ile gözden geçiriyorum. Eğitmenlerimden de geri bildirim istiyorum ve son projelerimde bu hatalar belirgin şekilde azaldı.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-8",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Son bir yılda kendini hangi yönlerde geliştirdin? Güncel gelişmeleri nasıl takip ediyorsun?",
+    "answer": "Somut adımlar ver: ne öğrendin, nasıl öğrendin, ortaya ne çıktı. Takip ettiğin 2-3 kaynağı da söyle. Örnek: \"Bu yıl sıfırdan full stack geliştirmeyi öğrendim: Java, Spring Boot, React ve SQL. Öğrendiklerimi pekiştirmek için ders dışında kendi projemi geliştirdim. Resmi dokümantasyonları, Baeldung'u ve birkaç geliştiricinin bültenini takip ediyorum; yapay zeka araçlarını da kod review ve öğrenme için kullanıyorum.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-9",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Zamanında teslim ile yüksek kalite arasında nasıl bir denge kurarsın, hangisi daha önemli?",
+    "answer": "İkisinden birini mutlak seçme; dengeyi nasıl kurduğunu anlat. Ana fikir: kapsamı netleştir, kritik kaliteden (güvenlik, veri doğruluğu, çalışan temel akış) taviz verme, kapsamı ve önceliği ekip ile pazarlık et, riski erken bildir. Örnek: \"Önce olmazsa olmazları belirlerim. Teslim tarihi sabitse kapsamı küçültüp en önemli kısmı sağlam teslim ederim, kalan iyileştirmeleri bir sonraki adıma not ederim. Gecikme riski görürsem son güne bırakmadan ekibe söylerim.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-10",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Birden fazla iş üzerinde çalışırken görevlerini nasıl önceliklendirirsin?",
+    "answer": "Kullandığın yöntemi ve aracı söyle, bir örnekle bitir. Aciliyet ve önem matrisi (Eisenhower), işi küçük parçalara bölmek ve emin olmadığında öncelikleri yöneticine sormak iyi cevaplardır. Örnek: \"Her sabah işlerimi bir listede toplayıp aciliyet ve etkiye göre sıralarım; diğerlerini bekleten işleri öne alırım. Bootcamp'te aynı hafta hem proje teslimi hem sunum vardı; projeyi günlük küçük hedeflere böldüm, Trello'da takip ettim ve ikisini de zamanında bitirdim.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-11",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Aldığın eğitimde hangi konularda bilgi ve deneyim kazandın? Bu eğitimi başkalarına önerir misin?",
+    "answer": "Öğrendiğin teknolojileri saymanın ötesine geç: ne inşa ettiğini, nasıl çalıştığını (ekip, code review, teslim tarihleri) anlat. Eğitimin güçlü yönlerini ve kendi katkını dengeli anlat. Örnek: \"Bootcamp'te Java, Spring Boot, React, Redux ve SQL öğrendim; her modülün sonunda proje teslim ettik. En değerli kısmı grup projeleri ve kod review'lardı; Git ile ekip halinde çalışmayı orada öğrendim. Disiplinli çalışabilecek birine kesinlikle öneririm; ben ders dışında kendi projemi de geliştirerek öğrendiklerimi pekiştirdim.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-12",
+    "topic": "davranis",
+    "freq": 1,
+    "question": "Bu pozisyonla ilgili bir endişen var mı, bunu nasıl ele alırsın?",
+    "answer": "Ya gerçekten merak ettiğin bir konuyu nazikçe sor (mentorluk, ekip yapısı, onboarding) ya da kendi eksikliğini nasıl kapatacağını anlat. \"Hiç yok\" demek ilgisiz görünebilir. Örnek: \"Pozisyonda kullandığınız Kafka ile henüz çalışmadım. Başlamadan önce temel kavramlarını çalışmaya başladım; ilk haftalarda bir ekip arkadaşından destek alabilir miyim, onboarding süreciniz nasıl işliyor?\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-13",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Çalışırken seni en çok ne motive eder?",
+    "answer": "Samimi ve işle bağlantılı bir motivasyon anlat; para ya da sadece unvan merkezli cevaplardan kaçın. Örnek: \"Yazdığım bir şeyin gerçek bir kullanıcının işini kolaylaştırdığını görmek. Projemi arkadaşlarıma açtığımda birinin \"bu tam ihtiyacım olan şeydi\" demesi beni çok motive etti. Bir de zor bir hatayı çözüp nedenini gerçekten anladığım an.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-14",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Takımda yaşadığın bir zorluğu ya da anlaşmazlığı ve nasıl çözdüğünü anlatır mısın?",
+    "answer": "STAR yapısıyla anlat: Durum, Görev, Eylem, Sonuç. Kimseyi suçlama; dinlediğini, veriye dayandığını ve ortak karara vardığını göster. Sonucu ve ne öğrendiğini mutlaka söyle. Örnek: \"Grup projesinde API yapısı konusunda iki farklı fikir vardı (Durum). Projenin zamanında bitmesi gerekiyordu (Görev). Önce iki yaklaşımı kısa bir dokümanda artı ve eksileriyle karşılaştırdık, sonra küçük bir deneme yapıp ölçtük (Eylem). Veriye göre ortak karar verdik, proje zamanında bitti; tartışmayı kişisel değil teknik yürütmenin işe yaradığını öğrendim (Sonuç).\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-15",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Beklenmedik bir sorunla karşılaşıp çözdüğün bir durumu anlatır mısın?",
+    "answer": "STAR ile anlat ve çözüm adımlarını görünür kıl: sorunu nasıl teşhis ettin, hangi seçenekleri denedin, nasıl doğruladın, bir daha olmaması için ne yaptın. Örnek: \"Projemi yayına aldıktan sonra bir güncellemeyle kullanıcı verisinin okunamadığını fark ettim. Konsoldaki hatalardan ve kendi denemelerimden sorunun veri yapısını değiştirmemden kaynaklandığını buldum. Eski veriyi yeni yapıya çeviren küçük bir dönüştürme kodu yazdım, düzeltmeyi farklı tarayıcılarda test ettim. Sonrasında veri yapısına sürüm numarası ekledim.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-16",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Aldığın geri bildirimlerle nasıl başa çıkarsın? Olumsuz geri bildirimleri nasıl değerlendirirsin?",
+    "answer": "Geri bildirimi savunmaya geçmeden dinlediğini, anlamak için soru sorduğunu ve sonra somut bir değişiklik yaptığını göster. Gerçek bir örnek ver. Örnek: \"Bir kod review'da fonksiyonlarımın çok uzun olduğu ve isimlendirmenin belirsiz kaldığı söylendi. Önce örnekler istedim, sonra kodumu küçük ve isimleri açık fonksiyonlara böldüm. Sonraki review'larda aynı yorum gelmedi. Olumsuz geri bildirimi kişisel değil, kodumu iyileştiren bir bilgi olarak görüyorum.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-17",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Belirlenen sürede istenen sonucu alamadığında nasıl bir yol izlersin, ekiple nasıl iletişim kurarsın?",
+    "answer": "Ana mesaj: riski erken ve açıkça bildir, nedenini ve yeni bir plan sun, çözümün parçası ol. Son güne kadar sessiz kalmak en kötü cevaptır. Örnek: \"Bir özelliğin beklediğimden uzun süreceğini fark ettiğim gün yöneticime söyledim. Nerede takıldığımı, hangi kısmın bittiğini ve iki seçeneği anlattım: kapsamı küçültüp zamanında teslim etmek ya da iki gün ek süre. Kapsamı küçültmeye karar verdik, kalan kısmı sonraki sprint'e aldık.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-18",
+    "topic": "davranis",
+    "freq": 1,
+    "question": "Gün içinde ve ekip iletişiminde hangi araçları kullanıyorsun, neden?",
+    "answer": "Kategorilere göre say ve her birini neden kullandığını kısaca söyle. Örnek: \"Kod için Git ve GitHub (branch, pull request, code review), görev takibi için Trello ya da Jira, iletişim için Slack ve toplantılar için Zoom kullanıyorum. Notlarımı Notion'da tutuyorum. Geliştirmede IntelliJ ve VS Code, API denemek için Postman kullanıyorum. Önemli olan aracın kendisinden çok herkesin işin durumunu görebilmesi.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-19",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Kariyer hedeflerin neler?",
+    "answer": "Kısa vadede (1-2 yıl) ve uzun vadede gerçekçi hedefler söyle ve bunları başvurduğun pozisyonla bağla. Örnek: \"Kısa vadede backend tarafında, özellikle Java ve Spring Boot ile gerçek bir üründe sorumluluk alabilecek seviyeye gelmek istiyorum. Uzun vadede sistem tasarımı ve yapay zeka destekli servislerde derinleşmek, ileride yeni gelen junior'lara mentorluk yapmak istiyorum. Bu pozisyon tam olarak bu yolun başlangıcı.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-20",
+    "topic": "davranis",
+    "freq": 2,
+    "question": "Önceki iş deneyimlerinden bahseder misin?",
+    "answer": "Yazılım dışı bir geçmişin varsa onu saklama; oradan yazılıma taşıdığın becerileri öne çıkar (iletişim, problem çözme, müşteriyle çalışma, sorumluluk). Kronolojik değil, ilgili deneyimleri seçerek anlat. Örnek: \"Yazılıma geçmeden önce yıllarca eğitim alanında çalıştım (kendi alanını söyle: satış, muhasebe, öğretmenlik vb.). Bu bana karmaşık bir konuyu sadeleştirmeyi, farklı ihtiyaçları olan insanlarla çalışmayı ve kendi işimi planlamayı öğretti. Yazılımda da bu becerileri dokümantasyon yazarken, kod review yaparken ve ekiple iletişimde kullanıyorum.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-21",
+    "topic": "davranis",
+    "freq": 1,
+    "question": "Hayalindeki iş ve ideal çalışma ortamın nasıl?",
+    "answer": "Gerçekçi ol ve cevabını şirketin sunduklarıyla örtüştür (önceden araştır). Öğrenme, ekip ve ürün üzerine konuş. Örnek: \"Kullanıcıya gerçek değer üreten bir ürün üzerinde çalışmak, kod review'ların düzenli yapıldığı, soru sormanın teşvik edildiği bir ekipte olmak isterim. Zamanla daha fazla sorumluluk alabileceğim, deneyimli geliştiricilerden öğrenebileceğim bir ortam benim için ideal.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "dav-22",
+    "topic": "davranis",
+    "freq": 3,
+    "question": "Deneyimsiz bir aday olarak bu eksikliği nasıl telafi etmeyi düşünüyorsun?",
+    "answer": "Eksikliği kabul et ama projeler, öğrenme hızın ve önceki deneyimlerinden getirdiklerinle güçlü bir karşılık ver; somut bir plan sun. Örnek: \"Profesyonel yazılım deneyimim yok ama uçtan uca bir uygulama geliştirip yayına aldım. Kariyer değişikliği yaptığım için öğrenmeye çok açığım; ilk aylarda kod tabanını hızlı öğrenmek için dokümantasyonu okumayı, küçük görevlerle başlamayı ve review'lardan düzenli geri bildirim almayı planlıyorum. Önceki işimden gelen iletişim ve sorumluluk alışkanlıklarım da ekibe uyum sürecini hızlandırır.\"",
+    "source": "egitmen"
+  },
+  {
+    "id": "git-1",
+    "topic": "git",
+    "freq": 2,
+    "question": "Git ile GitHub arasındaki fark nedir?",
+    "answer": "Git, bilgisayarında çalışan dağıtık bir sürüm kontrol sistemidir: dosyalarındaki değişiklikleri commit'ler halinde kaydeder, branch'lerle paralel çalışmayı sağlar ve internet olmadan da çalışır. GitHub ise Git repository'lerini barındıran bir web platformudur; üzerine pull request, code review, issue, GitHub Actions (CI/CD) ve proje yönetimi gibi iş birliği özellikleri ekler. GitLab ve Bitbucket benzer platformlardır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-2",
+    "topic": "git",
+    "freq": 3,
+    "question": "Working directory, staging area ve repository nedir? `git add` ve `git commit` ne yapar?",
+    "answer": "Working directory, dosyaları düzenlediğin klasördür. Staging area (index), bir sonraki commit'e girecek değişiklikleri seçtiğin ara alandır: `git add dosya` değişikliği buraya alır. Repository (`.git` klasörü) commit geçmişinin saklandığı yerdir: `git commit -m \"mesaj\"` staging'deki değişiklikleri kalıcı bir anlık görüntü olarak kaydeder. Staging sayesinde aynı anda yaptığın farklı işleri ayrı, anlamlı commit'lere bölebilirsin. `git status` hangi dosyanın hangi alanda olduğunu gösterir.",
+    "source": "hired"
+  },
+  {
+    "id": "git-3",
+    "topic": "git",
+    "freq": 3,
+    "question": "`git fetch` ile `git pull` arasındaki fark nedir?",
+    "answer": "`git fetch`, uzak repository'deki yeni commit'leri indirir ama senin branch'ine dokunmaz; `origin/main` gibi uzak takip branch'lerini günceller. Değişiklikleri önce `git log main..origin/main` ya da `git diff` ile inceleyebilirsin. `git pull` ise `fetch` + `merge`'dür (ayarlarsan `fetch` + `rebase`): indirir ve hemen mevcut branch'ine birleştirir. Ne geleceğini görmek istediğinde fetch daha güvenlidir.",
+    "source": "hired"
+  },
+  {
+    "id": "git-4",
+    "topic": "git",
+    "freq": 3,
+    "question": "`git merge` ile `git rebase` arasındaki fark nedir?",
+    "answer": "İkisi de bir branch'teki değişiklikleri diğerine almaya yarar. `merge`, iki geçmişi birleştiren yeni bir merge commit oluşturur; mevcut commit'ler değişmez, geçmiş olduğu gibi korunur ama dallanmalar görünür kalır. `rebase` ise senin commit'lerini hedef branch'in ucuna taşıyıp yeniden uygular; geçmiş düz ve okunaklı olur ama commit hash'leri değişir. Altın kural: başkalarıyla paylaşılan (push edilmiş) branch'leri rebase etme. Kendi feature branch'ini main'e göre güncellemek için rebase, ortak branch'lere birleştirmek için merge yaygın kullanılır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-5",
+    "topic": "git",
+    "freq": 3,
+    "question": "Merge conflict nedir, nasıl çözersin?",
+    "answer": "İki branch aynı dosyanın aynı satırlarını farklı şekilde değiştirdiğinde Git hangisini alacağına karar veremez ve conflict oluşur. `git status` çakışan dosyaları gösterir. Dosyada `<<<<<<<`, `=======`, `>>>>>>>` işaretleri arasında iki versiyon yer alır. Doğru sonucu seçer ya da ikisini birleştirir, işaretleri silersin; sonra `git add dosya` ve `git commit` (rebase sırasındaysa `git rebase --continue`). VS Code ve IntelliJ'in conflict araçları işi kolaylaştırır. Emin değilsen kodu yazan kişiye sorarsın; çözümden sonra testleri çalıştırırsın. Conflict'leri azaltmak için branch'leri kısa ömürlü tutup sık sık main'den güncellemek gerekir.",
+    "source": "hired"
+  },
+  {
+    "id": "git-6",
+    "topic": "git",
+    "freq": 3,
+    "question": "Yanlış bir commit'i nasıl geri alırsın? `git reset` ile `git revert` farkı nedir?",
+    "answer": "`git revert <hash>`, hatalı commit'in değişikliklerini tersine çeviren yeni bir commit oluşturur; geçmiş silinmez. Push edilmiş, paylaşılan branch'lerde güvenli yol budur. `git reset` ise branch'i geçmişteki bir commit'e geri götürür: `--soft` değişiklikleri staging'de bırakır, `--mixed` (varsayılan) çalışma klasöründe bırakır, `--hard` tamamen siler. Reset geçmişi yeniden yazdığı için sadece henüz push etmediğin yerel commit'lerde kullanılmalı. Son commit mesajını düzeltmek için `git commit --amend`. Yanlışlıkla `--hard` yaptıysan `git reflog` ile kaybolan commit'i bulabilirsin.",
+    "source": "hired"
+  },
+  {
+    "id": "git-7",
+    "topic": "git",
+    "freq": 2,
+    "question": "`git stash` ne işe yarar?",
+    "answer": "Henüz commit etmeye hazır olmadığın değişiklikleri geçici olarak kenara kaydeder ve çalışma klasörünü temizler. Tipik senaryo: bir özellik üzerinde çalışırken acil bir hata düzeltmesi için başka branch'e geçmen gerekir. `git stash` (açıklama için `git stash push -m \"not\"`) ile saklarsın, işini bitirip dönünce `git stash pop` ile geri getirirsin. `git stash list` saklananları gösterir, `git stash apply` geri getirip listede de tutar. Yeni oluşturulmuş, takip edilmeyen dosyaları da saklamak için `-u` eklenir.",
+    "source": "hired"
+  },
+  {
+    "id": "git-8",
+    "topic": "git",
+    "freq": 3,
+    "question": "Branch nedir? Ekipte hangi branch stratejilerini kullanırsın?",
+    "answer": "Branch, ana koddan ayrılan, bağımsız bir geliştirme çizgisidir; teknik olarak bir commit'i gösteren hafif bir işaretçidir. Her yeni özellik ya da hata düzeltmesi için ayrı bir branch açılır (`git switch -c feature/login`), iş bitince pull request ile main'e birleştirilir; böylece main her zaman çalışır durumda kalır. Yaygın stratejiler: GitHub Flow (main + kısa ömürlü feature branch'leri, küçük ekipler için sade), Git Flow (main, develop, feature, release, hotfix; planlı sürüm çıkaran projeler için) ve trunk-based development (herkes çok sık ve küçük değişikliklerle main'e birleştirir, CI ile desteklenir). İsimlendirme için `feature/`, `fix/`, `chore/` gibi ön ekler kullanılır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-9",
+    "topic": "git",
+    "freq": 3,
+    "question": "Pull request nedir? Code review sürecinde nelere dikkat edersin?",
+    "answer": "Pull request (GitLab'da merge request), bir branch'teki değişikliklerin ana branch'e birleştirilmesi için açılan istektir. Ekip değişiklikleri satır satır inceler, yorum yapar, değişiklik ister ya da onaylar; CI testleri otomatik çalışır. İyi bir PR küçük ve tek amaçlıdır, açıklaması neyin neden değiştiğini ve nasıl test edileceğini anlatır. Review yaparken doğruluk, okunabilirlik, isimlendirme, tekrar eden kod, uç durumlar, güvenlik (ör. sızan şifre, doğrulanmayan girdi) ve testlere bakarım. Yorumları kişiye değil koda yönelik, yapıcı ve gerekçeli yazarım; kendi PR'ımdaki yorumları da savunmaya geçmeden değerlendiririm.",
+    "source": "hired"
+  },
+  {
+    "id": "git-10",
+    "topic": "git",
+    "freq": 2,
+    "question": "`.gitignore` dosyası ne işe yarar?",
+    "answer": "Git'in takip etmemesi gereken dosya ve klasörleri listeler: `node_modules/`, `target/` ya da `build/` gibi derleme çıktıları, `.env` gibi şifre ve API anahtarı içeren dosyalar, `.idea/` ve `.vscode/` gibi editör ayarları, log dosyaları, `.DS_Store`. Böylece repository küçük kalır ve gizli bilgiler yanlışlıkla paylaşılmaz. Dikkat: daha önce commit edilmiş bir dosyayı `.gitignore`'a eklemek onu takipten çıkarmaz; `git rm --cached dosya` gerekir. Örnek bir `.env.example` dosyası paylaşıp gerçek `.env`'i ignore etmek yaygın bir uygulamadır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-11",
+    "topic": "git",
+    "freq": 2,
+    "question": "İyi bir commit mesajı nasıl yazılır?",
+    "answer": "Kısa (yaklaşık 50 karakter) ve emir kipinde bir başlık: `Add login endpoint`, `Fix null check in cart total`. Gerekirse bir boş satırdan sonra neyin neden değiştiğini anlatan bir gövde. Her commit tek bir mantıksal değişiklik içermeli; \"update\", \"fix\", \"asdf\" gibi anlamsız mesajlardan kaçınılır. Birçok ekip Conventional Commits kullanır: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`. İyi mesajlar `git log` ve `git blame` ile geçmişi okumayı, hatanın ne zaman girdiğini bulmayı kolaylaştırır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-12",
+    "topic": "git",
+    "freq": 2,
+    "question": "`git clone` ile fork arasındaki fark nedir?",
+    "answer": "`git clone`, bir repository'nin tüm geçmişiyle yerel bir kopyasını bilgisayarına indirir. Fork ise GitHub gibi platformlarda başkasının repository'sinin kendi hesabına kopyasını oluşturmaktır; bir Git komutu değil, platform özelliğidir. Yazma yetkin olmayan açık kaynak bir projeye katkı vermek için önce fork'larsın, sonra kendi fork'unu clone'layıp değişiklik yapar, push eder ve orijinal projeye pull request açarsın. Orijinal projedeki güncellemeleri almak için onu `upstream` adıyla remote olarak eklersin.",
+    "source": "hired"
+  },
+  {
+    "id": "git-13",
+    "topic": "git",
+    "freq": 1,
+    "question": "HEAD nedir? Detached HEAD ne demek?",
+    "answer": "HEAD, şu anda üzerinde çalıştığın commit'i gösteren işaretçidir; normalde bir branch'i gösterir, o branch de en son commit'i. `git checkout <hash>` ile doğrudan bir commit'e geçersen HEAD artık bir branch'e değil bir commit'e bağlı olur: buna detached HEAD denir. Bu durumda yaptığın commit'ler hiçbir branch'e ait olmaz ve başka yere geçince kaybolabilir. Eski bir sürüme bakmak için sorun değildir; orada değişiklik yapacaksan `git switch -c yeni-branch` ile bir branch oluşturursun.",
+    "source": "hired"
+  },
+  {
+    "id": "git-14",
+    "topic": "git",
+    "freq": 2,
+    "question": "`git cherry-pick` ne işe yarar, ne zaman kullanırsın?",
+    "answer": "Başka bir branch'teki belirli bir commit'i (ya da birkaçını) tüm branch'i birleştirmeden mevcut branch'ine kopyalar: `git cherry-pick <hash>`. Tipik kullanım: geliştirme branch'inde yapılmış acil bir hata düzeltmesini, diğer özellikler henüz hazır değilken production branch'ine almak. Kopyalanan commit yeni bir hash alır. Çok sık kullanmak geçmişte aynı değişikliğin kopyalarına ve karışıklığa yol açar; asıl çözüm genelde düzgün bir branch akışıdır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-15",
+    "topic": "git",
+    "freq": 1,
+    "question": "Squash nedir? Commit'leri neden birleştiririz?",
+    "answer": "Squash, birden fazla commit'i tek bir commit'te birleştirmektir. Bir özellik geliştirilirken \"wip\", \"typo düzelt\" gibi çok sayıda küçük commit oluşur; main'e bunlar yerine tek ve anlamlı bir commit girmesi geçmişi okunaklı yapar. GitHub'daki \"Squash and merge\" seçeneği PR'ı tek commit olarak birleştirir. Yerelde `git rebase -i HEAD~3` ile son üç commit'i birleştirebilir, sıralayabilir ya da mesajlarını düzenleyebilirsin. Geçmişi yeniden yazdığı için paylaşılan branch'lerde dikkatli olunmalı.",
+    "source": "hired"
+  },
+  {
+    "id": "git-16",
+    "topic": "git",
+    "freq": 1,
+    "question": "`git log`, `git diff` ve `git blame` ne işe yarar?",
+    "answer": "`git log` commit geçmişini gösterir; `git log --oneline --graph` ile branch'ler kısa ve görsel olarak görünür. `git diff` değişiklikleri satır satır gösterir: argümansız hali henüz stage edilmemiş değişiklikleri, `git diff --staged` stage edilmişleri, `git diff main..feature` iki branch arasındaki farkı gösterir. `git blame dosya` her satırı en son kimin, hangi commit'te değiştirdiğini gösterir; bir kodun neden öyle yazıldığını anlamak için commit mesajına ulaşmanı sağlar. Hatanın hangi commit'le girdiğini bulmak için `git bisect` de kullanılır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-17",
+    "topic": "git",
+    "freq": 2,
+    "question": "Yanlışlıkla bir şifre ya da API anahtarını GitHub'a push ettin. Ne yaparsın?",
+    "answer": "İlk iş anahtarı hemen geçersiz kılıp yenisini üretmek (rotate): repo'dan silmek yetmez, çünkü anahtar geçmişte durur ve botlar açık repo'ları dakikalar içinde tarar. Sonra dosyayı kaldırıp `.gitignore`'a eklersin; geçmişten tamamen temizlemek için `git filter-repo` ya da BFG Repo-Cleaner kullanılır ve geçmiş yeniden yazıldığı için ekip bilgilendirilir. Ekibe ve gerekiyorsa güvenlik sorumlusuna haber verirsin. Önlem olarak gizli bilgiler `.env`'de ya da secret manager'da tutulur, GitHub secret scanning ve pre-commit kontrolleri açılır.",
+    "source": "hired"
+  },
+  {
+    "id": "git-18",
+    "topic": "git",
+    "freq": 2,
+    "question": "`git push --force` neden tehlikelidir? Ne zaman kullanılır?",
+    "answer": "Force push, uzak branch'teki geçmişi senin yerel geçmişinle zorla değiştirir; o arada başkasının push ettiği commit'ler kaybolur. Rebase ya da amend sonrası kendi feature branch'ini güncellemek için gerekebilir, ama main gibi paylaşılan branch'lerde kullanılmaz (çoğu ekip branch protection ile engeller). Daha güvenli seçenek `git push --force-with-lease`: uzak branch senin son bildiğin halden farklıysa, yani biri yeni bir şey push etmişse, işlemi reddeder.",
+    "source": "hired"
+  },
+  {
+    "id": "git-19",
+    "topic": "git",
+    "freq": 1,
+    "question": "GitHub Actions ya da CI/CD nedir?",
+    "answer": "CI (Continuous Integration), her push ya da pull request'te kodun otomatik olarak derlenip testlerin çalıştırılmasıdır; hatalar main'e girmeden yakalanır. CD (Continuous Delivery/Deployment), testleri geçen kodun otomatik olarak yayına hazırlanması ya da yayına alınmasıdır. GitHub Actions bunu repo içindeki `.github/workflows/*.yml` dosyalarıyla yapar: hangi olayda (push, pull_request) hangi adımların (checkout, kurulum, `mvn test`, `npm run build`, deploy) çalışacağını tanımlarsın. PR sayfasında testlerin geçip geçmediği görünür ve geçmeyen PR'ın birleştirilmesi engellenebilir.",
+    "source": "hired"
+  },
+  {
+    "id": "git-20",
+    "topic": "git",
+    "freq": 1,
+    "question": "`git tag` nedir? Sürümleme nasıl yapılır?",
+    "answer": "Tag, belirli bir commit'e kalıcı bir isim verir; genelde sürümleri işaretlemek için kullanılır: `git tag -a v1.2.0 -m \"Sürüm 1.2.0\"` ve `git push origin v1.2.0`. Branch ilerler ama tag hep aynı commit'i gösterir. Sürüm numaralarında yaygın standart Semantic Versioning'dir: MAJOR.MINOR.PATCH. Geriye uyumsuz değişiklikte MAJOR, geriye uyumlu yeni özellikte MINOR, hata düzeltmesinde PATCH artar. GitHub'da tag'lerden release notlarıyla birlikte Release oluşturulabilir.",
+    "source": "hired"
   }
 ]

@@ -43,7 +43,7 @@ export function renderAll() {
   renderMeters();
   if (view === "liste") renderList();
   if (view === "ilerleme") renderProg();
-  $("#sub").textContent = `Yazılım mülakatına hazırlık · JavaScript, React, Java ve SQL — ${Q.length} soru`;
+  $("#sub").textContent = `Yazılım mülakatına hazırlık · teknik ve davranışsal sorular · ${Q.length} soru`;
 }
 
 export function initRouter() {

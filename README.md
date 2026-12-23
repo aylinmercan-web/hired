@@ -2,13 +2,13 @@
 
 **If you get tired, you'll be hired.**
 
-Yazılım mülakatına hazırlık uygulaması. JavaScript, React, Java ve SQL soruları, süreli mülakat provası ve kod alıştırmaları içerir. Üyelik gerektirmez; tarayıcıda açılır, istenirse bilgisayara ve telefona uygulama olarak yüklenir, temel özellikleri internetsiz de çalışır.
+Yazılım mülakatına hazırlık uygulaması. JavaScript, React, Java, SQL, Node.js, HTML/CSS, Git ve davranışsal mülakat soruları, süreli mülakat provası ve kod alıştırmaları içerir. Üyelik gerektirmez; tarayıcıda açılır, istenirse bilgisayara ve telefona uygulama olarak yüklenir, temel özellikleri internetsiz de çalışır.
 
 **Uygulama:** https://aylinmercan-web.github.io/hired/
 
 ## Özellikler
 
-- **Çalış:** 250 soru, "Mutlaka çıkar / Sık çıkar / Ara sıra" diye üç sıklık grubuna ayrılmış. Bilmediğin sorular daha sık, bildiklerin daha seyrek karşına çıkar (aralıklı tekrar).
+- **Çalış:** 324 soru, "Mutlaka çıkar / Sık çıkar / Ara sıra" diye üç sıklık grubuna ayrılmış. Bilmediğin sorular daha sık, bildiklerin daha seyrek karşına çıkar (aralıklı tekrar).
 - **Prova:** Süreli mülakat provası. Sonunda cevaplarını örnek cevaplarla karşılaştırıp kendini değerlendirirsin.
 - **Kod yazma:** JavaScript çözümlerin testlerle, SQL sorguların örnek bir veritabanında çalıştırılıp kontrol edilir. Java sorularında örnek çözümle karşılaştırma yapılır.
 - **Sorular:** Arama ve filtreleme, kendi sorunu ekleme, "Bu soru bana mülakatta soruldu" işareti.
