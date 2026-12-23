@@ -77,7 +77,7 @@ Yayın sürümünü denemek için `npm run build` ve `npm run preview`. `main` d
 
 ## Uygulama olarak yükleme
 
-- **Bilgisayar (Chrome veya Edge):** Sayfayı aç, adres çubuğundaki yükleme simgesine bas.
+- **Bilgisayar (Chrome veya Edge):** Sayfayı aç, adres çubuğundaki yükleme simgesine ya da sayfanın üstündeki "Uygulama olarak yükle" butonuna bas.
 - **Android (Chrome):** Menü → "Uygulamayı yükle" veya "Ana ekrana ekle".
 - **iPhone (Safari):** Paylaş → "Ana Ekrana Ekle".
 

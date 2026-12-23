@@ -3,7 +3,7 @@ import {useApp} from "../context/AppContext.jsx";
 import {streak} from "../lib/format.js";
 import {Icon, Logo} from "./ui.jsx";
 import Tour from "./Tour.jsx";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 const NAV = [
   ["/", "Pratik", "pratik"],
@@ -29,10 +29,25 @@ export function Avatar({onClick}) {
   return <button type="button" className="avatar" onClick={onClick} title="Uygulamayı tanı" aria-label="Uygulamayı tanı">{ini}</button>;
 }
 
+// Chrome/Edge/Android fire beforeinstallprompt when the app can be installed; we keep it and show our own button.
+function useInstall() {
+  const [ev, setEv] = useState(null);
+  useEffect(() => {
+    const onPrompt = e => { e.preventDefault(); setEv(e); };
+    const onDone = () => setEv(null);
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onDone);
+    return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onDone); };
+  }, []);
+  if (!ev) return null;
+  return async () => { ev.prompt(); await ev.userChoice.catch(() => {}); setEv(null); };
+}
+
 export default function Layout() {
   const {S, actions} = useApp();
   const loc = useLocation();
   const [tour, setTour] = useState(!S.tourDone);
+  const install = useInstall();
   const focus = loc.pathname.startsWith("/mulakat/prova/run");
   const closeTour = () => { setTour(false); actions.setTourDone(true); };
 
@@ -46,7 +61,7 @@ export default function Layout() {
               <NavLink key={to} to={to} end={to === "/"} className={({isActive}) => "pill" + (isActive || (to === "/" && loc.pathname.startsWith("/pratik")) ? " on" : "")}>{label}</NavLink>
             ))}
           </nav>
-          <div className="me"><Streak /><Avatar onClick={() => setTour(true)} /></div>
+          <div className="me">{install && <button type="button" className="btn line sm install" onClick={install} aria-label="Uygulama olarak yükle"><span className="long">Uygulama olarak yükle</span><span className="short">Yükle</span></button>}<Streak /><Avatar onClick={() => setTour(true)} /></div>
         </header>
       )}
       <main className="main"><Outlet context={{openTour: () => setTour(true)}} /></main>

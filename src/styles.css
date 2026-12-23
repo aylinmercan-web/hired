@@ -57,6 +57,8 @@ kbd.dark { border-color: rgba(5,15,28,.35); color: var(--ink); }
 .pill.on { background: var(--inner); color: #fff; }
 .me { display: flex; align-items: center; gap: 12px; }
 .streak { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--pink); font-size: 14px; background: var(--panel); padding: 6px 12px; border-radius: 999px; cursor: help; }
+.install .short { display: none; }
+.streak { white-space: nowrap; }
 .avatar { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--inner); color: var(--sky); font-weight: 800; font-size: 14px; }
 .main { max-width: 1240px; margin: 0 auto; padding: 28px 32px 60px; }
 .tabbar { display: none; }
@@ -275,6 +277,9 @@ details.tables summary { cursor: pointer; font-weight: 600; color: var(--sky); }
   .kpis { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
+  .install { height: 32px; padding: 0 12px; font-size: 13px; }
+  .install .long { display: none; } .install .short { display: inline; }
+  .me { gap: 8px; }
   .top { padding: 12px 18px; }
   .pills { display: none; }
   .me { margin-left: auto; }
