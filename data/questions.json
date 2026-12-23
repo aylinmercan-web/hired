@@ -2462,5 +2462,13 @@
     "question": "`git tag` nedir? Sürümleme nasıl yapılır?",
     "answer": "Tag, belirli bir commit'e kalıcı bir isim verir; genelde sürümleri işaretlemek için kullanılır: `git tag -a v1.2.0 -m \"Sürüm 1.2.0\"` ve `git push origin v1.2.0`. Branch ilerler ama tag hep aynı commit'i gösterir. Sürüm numaralarında yaygın standart Semantic Versioning'dir: MAJOR.MINOR.PATCH. Geriye uyumsuz değişiklikte MAJOR, geriye uyumlu yeni özellikte MINOR, hata düzeltmesinde PATCH artar. GitHub'da tag'lerden release notlarıyla birlikte Release oluşturulabilir.",
     "source": "hired"
+  },
+  {
+    "id": "web-6",
+    "topic": "web",
+    "freq": 3,
+    "source": "hired",
+    "question": "Semantik HTML nedir, neden önemlidir?",
+    "answer": "Etiketi görünüşüne göre değil anlamına göre seçmektir: her şeyi `div` ile kurmak yerine `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, başlıklar için sırasıyla `h1`-`h6`, tıklanan işlem için `button`, sayfa değiştiren bağlantı için `a`. Faydaları: ekran okuyucular sayfanın yapısını anlar ve kullanıcı başlıklar ya da bölgeler arasında atlayabilir (erişilebilirlik); `button` klavyeyle kendiliğinden çalışır, `div` çalışmaz. Arama motorları içeriği daha iyi yorumlar (SEO). Kod da okunaklı ve bakımı kolay olur. Formlarda her input'un bir `label` ile bağlanması ve görsellerde anlamlı `alt` metni de bunun parçasıdır."
   }
 ]

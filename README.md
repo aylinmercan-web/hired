@@ -8,7 +8,7 @@ Yazılım mülakatına hazırlık uygulaması. JavaScript, React, Java, SQL, Nod
 
 ## Özellikler
 
-- **Çalış:** 324 soru, "Mutlaka çıkar / Sık çıkar / Ara sıra" diye üç sıklık grubuna ayrılmış. Bilmediğin sorular daha sık, bildiklerin daha seyrek karşına çıkar (aralıklı tekrar).
+- **Çalış:** 325 soru, "Mutlaka çıkar / Sık çıkar / Ara sıra" diye üç sıklık grubuna ayrılmış. Bilmediğin sorular daha sık, bildiklerin daha seyrek karşına çıkar (aralıklı tekrar).
 - **Prova:** Süreli mülakat provası. Sonunda cevaplarını örnek cevaplarla karşılaştırıp kendini değerlendirirsin.
 - **Kod yazma:** JavaScript çözümlerin testlerle, SQL sorguların örnek bir veritabanında çalıştırılıp kontrol edilir. Java sorularında örnek çözümle karşılaştırma yapılır.
 - **Sorular:** Arama ve filtreleme, kendi sorunu ekleme, "Bu soru bana mülakatta soruldu" işareti.
