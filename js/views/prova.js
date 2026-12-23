@@ -56,7 +56,7 @@ function saveResult() {
 
 function historyRow(s) {
   const date = new Date(s.at).toLocaleDateString("tr-TR", {day: "numeric", month: "short"});
-  const color = s.avg >= 7 ? "var(--ok)" : s.avg >= 5 ? "var(--mid)" : "var(--pink)";
+  const color = s.avg >= 7 ? "var(--ok)" : s.avg >= 5 ? "var(--mid)" : "var(--weak)";
   return `<div class="m"><span>${date} · ${s.t === "all" ? "Karışık" : TOPICS[s.t]} · ${s.n} soru</span>` +
     `<div class="bar"><i style="width:${(s.avg * 10).toFixed(0)}%;background:${color}"></i></div>` +
     `<span class="num">${s.avg.toFixed(1).replace(".", ",")} / 10</span></div>`;
